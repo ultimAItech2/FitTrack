@@ -17,26 +17,29 @@
 
 ### Color Palette
 
+> The generated palette for this category was orange and green. The owner replaced it with the
+> skill's "Map dark + route blue" palette (colors.csv, "Ride Hailing / Transportation").
+
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#F97316` | `--color-primary` |
-| On Primary | `#0F172A` | `--color-on-primary` |
-| Secondary | `#FB923C` | `--color-secondary` |
-| On Secondary | `#0F172A` | `--color-on-secondary` |
-| Accent/CTA | `#22C55E` | `--color-accent` |
-| On Accent/CTA | `#0F172A` | `--color-on-accent` |
-| Background | `#1F2937` | `--color-background` |
-| Foreground | `#F8FAFC` | `--color-foreground` |
-| Card | `#313742` | `--color-card` |
-| Card Foreground | `#F8FAFC` | `--color-card-foreground` |
-| Muted | `#37414F` | `--color-muted` |
-| Muted Foreground | `#CBD5E1` | `--color-muted-foreground` |
-| Border | `#374151` | `--color-border` |
-| Destructive | `#EF4444` | `--color-destructive` |
-| On Destructive | `#000000` | `--color-on-destructive` |
-| Ring | `#F97316` | `--color-ring` |
+| Primary | `#1E293B` | `--color-primary` |
+| On Primary | `#FFFFFF` | `--color-on-primary` |
+| Secondary | `#334155` | `--color-secondary` |
+| On Secondary | `#FFFFFF` | `--color-on-secondary` |
+| Accent/CTA | `#2563EB` | `--color-accent` |
+| On Accent/CTA | `#FFFFFF` | `--color-on-accent` |
+| Background | `#0F172A` | `--color-background` |
+| Foreground | `#FFFFFF` | `--color-foreground` |
+| Card | `#192134` | `--color-card` |
+| Card Foreground | `#FFFFFF` | `--color-card-foreground` |
+| Muted | `#10182B` | `--color-muted` |
+| Muted Foreground | `#94A3B8` | `--color-muted-foreground` |
+| Border | `rgba(255,255,255,0.08)` | `--color-border` |
+| Destructive | `#DC2626` | `--color-destructive` |
+| On Destructive | `#FFFFFF` | `--color-on-destructive` |
+| Ring | `#FFFFFF` | `--color-ring` |
 
-**Color Notes:** Energy orange + success green
+**Color Notes:** Map dark + route blue
 
 ### Typography
 
@@ -82,7 +85,7 @@
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #22C55E;
+  background: #2563EB;
   color: white;
   padding: 12px 24px;
   border-radius: 8px;
@@ -99,8 +102,8 @@
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #F97316;
-  border: 2px solid #F97316;
+  color: #2563EB;
+  border: 2px solid #2563EB;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -113,7 +116,7 @@
 
 ```css
 .card {
-  background: #1F2937;
+  background: #192134;
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -139,9 +142,9 @@
 }
 
 .input:focus {
-  border-color: #F97316;
+  border-color: #2563EB;
   outline: none;
-  box-shadow: 0 0 0 3px #F9731620;
+  box-shadow: 0 0 0 3px #2563EB20;
 }
 ```
 

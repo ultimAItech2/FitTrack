@@ -1,7 +1,7 @@
 /*
  * FitTrack styles.
- * Design system: design-system/fittrack/MASTER.md (UI UX Pro Max, "Fitness/Gym
- * App": energy orange + success green, Barlow type), adapted for this app in
+ * Design system: design-system/fittrack/MASTER.md (UI UX Pro Max: blue on
+ * slate palette, Barlow type), adapted for this app in
  * design-system/fittrack/IMPLEMENTATION.md.
  * Font sizes and control heights are in rem so they follow the user's text size.
  */
@@ -82,18 +82,21 @@
   --text-2: #475569;
   --border: #e2e8f0;
   --border-strong: #7c8aa0;
-  --primary: #f97316;
-  --primary-press: #ea580c;
-  --on-primary: #0f172a;
-  --primary-text: #c2410c;
-  --primary-wash: rgb(249 115 22 / 0.11);
+  --primary: #2563eb;
+  --primary-press: #1d4ed8;
+  --on-primary: #ffffff;
+  --primary-text: #1d4ed8;
+  --primary-wash: rgb(37 99 235 / 0.1);
+  /* Green is reserved for "improved" and "done" markers. */
   --good: #166534;
   --good-solid: #22c55e;
+  --on-good: #0f172a;
   --good-wash: rgb(34 197 94 / 0.16);
   --bad: #b91c1c;
-  --bad-solid: #ef4444;
-  --on-bad: #000000;
-  --bad-wash: rgb(239 68 68 / 0.12);
+  --bad-solid: #dc2626;
+  --bad-press: #b91c1c;
+  --on-bad: #ffffff;
+  --bad-wash: rgb(220 38 38 / 0.1);
   --scrim: rgb(15 23 42 / 0.5);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px rgb(0 0 0 / 0.1);
@@ -107,23 +110,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #1f2937;
-    --surface: #313742;
-    --surface-2: #37414f;
+    --bg: #0f172a;
+    --surface: #192134;
+    --surface-2: #10182b;
     --text: #f8fafc;
-    --text-2: #cbd5e1;
-    --border: rgb(203 213 225 / 0.16);
-    --border-strong: #8a94a6;
-    --primary-text: #fb923c;
-    --primary-wash: rgb(249 115 22 / 0.12);
+    --text-2: #94a3b8;
+    --border: rgb(255 255 255 / 0.12);
+    --border-strong: #7b8698;
+    --primary-text: #60a5fa;
+    --primary-wash: rgb(59 130 246 / 0.16);
     --good: #4ade80;
     --good-wash: rgb(34 197 94 / 0.14);
     --bad: #fca5a5;
-    --bad-wash: rgb(239 68 68 / 0.18);
+    --bad-wash: rgb(220 38 38 / 0.2);
     --scrim: rgb(0 0 0 / 0.6);
     --shadow-sm: none;
     --shadow-md: none;
-    --grid: #465061;
+    --grid: #2b3650;
     --axis: #64748b;
     --series: #338ced;
     --series-soft: #1b64be;
@@ -136,23 +139,23 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #1f2937;
-  --surface: #313742;
-  --surface-2: #37414f;
+  --bg: #0f172a;
+  --surface: #192134;
+  --surface-2: #10182b;
   --text: #f8fafc;
-  --text-2: #cbd5e1;
-  --border: rgb(203 213 225 / 0.16);
-  --border-strong: #8a94a6;
-  --primary-text: #fb923c;
-  --primary-wash: rgb(249 115 22 / 0.12);
+  --text-2: #94a3b8;
+  --border: rgb(255 255 255 / 0.12);
+  --border-strong: #7b8698;
+  --primary-text: #60a5fa;
+  --primary-wash: rgb(59 130 246 / 0.16);
   --good: #4ade80;
   --good-wash: rgb(34 197 94 / 0.14);
   --bad: #fca5a5;
-  --bad-wash: rgb(239 68 68 / 0.18);
+  --bad-wash: rgb(220 38 38 / 0.2);
   --scrim: rgb(0 0 0 / 0.6);
   --shadow-sm: none;
   --shadow-md: none;
-  --grid: #465061;
+  --grid: #2b3650;
   --axis: #64748b;
   --series: #338ced;
   --series-soft: #1b64be;
@@ -520,7 +523,7 @@ main:focus {
   flex: 1;
   height: 8px;
   border-radius: 2px;
-  background: rgb(15 23 42 / 0.22);
+  background: rgb(255 255 255 / 0.3);
 }
 
 .segment.is-done {
@@ -644,7 +647,7 @@ main:focus {
 
 .status-done {
   background: var(--good-solid);
-  color: var(--on-primary);
+  color: var(--on-good);
 }
 
 .badge {
@@ -718,7 +721,7 @@ main:focus {
 }
 
 .btn-danger:active:not(:disabled) {
-  background: #dc2626;
+  background: var(--bad-press);
 }
 
 .btn-danger-quiet {
@@ -806,7 +809,7 @@ main:focus {
   }
 
   .btn-danger:hover:not(:disabled) {
-    background: #dc2626;
+    background: var(--bad-press);
   }
 
   .tab:hover {
@@ -963,7 +966,7 @@ main:focus {
 
 .is-complete .set-index {
   background: var(--good-solid);
-  color: var(--on-primary);
+  color: var(--on-good);
 }
 
 .num {
@@ -1314,8 +1317,8 @@ main:focus {
 }
 
 .notice.is-ok {
-  background: var(--good-wash);
-  color: var(--good);
+  background: var(--primary-wash);
+  color: var(--primary-text);
 }
 
 .notice.is-error {

@@ -7,7 +7,7 @@ import { weekKeyOf } from './weeks';
 
 const STORAGE_KEY = 'fittrack:v1';
 /** Page background per theme, mirrored in index.html and the web manifest. */
-const THEME_COLOR = { light: '#f1f5f9', dark: '#1f2937' } as const;
+const THEME_COLOR = { light: '#f1f5f9', dark: '#0f172a' } as const;
 
 function load(): AppState {
   let raw: string | null = null;
