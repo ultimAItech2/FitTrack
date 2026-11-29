@@ -1,0 +1,233 @@
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { BarChart, type Bar } from '../components/BarChart';
+import { Icon, type IconName } from '../components/Icon';
+import { Sparkline } from '../components/Sparkline';
+import {
+  buildInsights,
+  buildProgress,
+  metric,
+  recordEvents,
+  summarize,
+  trendOf,
+  type ExerciseProgress,
+  type InsightKind,
+  type Trend,
+} from '../lib/analysis';
+import { useCurrentWeek, useStore } from '../lib/store';
+import type { Unit } from '../lib/types';
+import { formatCompact, formatInt, formatPct, formatWeight, toDisplay } from '../lib/units';
+import { relativeWeek, weekIndex, weekNumber, weekRange, weekShortDate } from '../lib/weeks';
+
+const INSIGHT_ICON: Record<InsightKind, IconName> = {
+  record: 'trophy',
+  up: 'trendUp',
+  down: 'trendDown',
+  stall: 'pause',
+  info: 'info',
+};
+
+const RECORD_WINDOW_WEEKS = 4;
+
+export function TrendBadge({ trend }: { trend: Trend }) {
+  if (trend.dir === 'new') return <span className="badge">New</span>;
+  const icon: IconName = trend.dir === 'up' ? 'trendUp' : trend.dir === 'down' ? 'trendDown' : 'flat';
+  const sign = trend.pct > 0 ? '+' : trend.pct < 0 ? '−' : '';
+  const word = trend.dir === 'up' ? 'Up' : trend.dir === 'down' ? 'Down' : 'Steady';
+  return (
+    <span className={`badge badge-${trend.dir}`}>
+      <Icon name={icon} size={14} />
+      <span className="sr-only">{word} </span>
+      {trend.dir === 'flat' ? 'Steady' : `${sign}${formatPct(trend.pct)}`}
+    </span>
+  );
+}
+
+function ExerciseCard({ p, unit }: { p: ExerciseProgress; unit: Unit }) {
+  const last = p.weeks[p.weeks.length - 1];
+  const trend = trendOf(p);
+  const points = p.weeks.slice(-12).map((w) => ({ x: w.index, value: metric(p, w) }));
+  return (
+    <Link className="row-card" to={`/exercise/${encodeURIComponent(p.key)}`}>
+      <div className="row-main">
+        <span className="row-title">{p.name}</span>
+        <span className="row-sub">
+          {p.bodyweight
+            ? `Best set ${last.maxReps} reps`
+            : `${formatWeight(last.bestSet.weight, unit)} ${unit} × ${last.bestSet.reps}`}
+          {p.archived ? ' · archived' : ''}
+        </span>
+      </div>
+      <Sparkline points={points} />
+      <TrendBadge trend={trend} />
+    </Link>
+  );
+}
+
+export function Dashboard() {
+  const { state } = useStore();
+  const currentWeek = useCurrentWeek();
+  const unit = state.settings.unit;
+
+  const progress = useMemo(() => buildProgress(state), [state]);
+  const summary = useMemo(() => summarize(state, currentWeek), [state, currentWeek]);
+  const insights = useMemo(
+    () => buildInsights(progress, summary, (kg) => `${formatWeight(kg, unit)} ${unit}`),
+    [progress, summary, unit],
+  );
+  const recentRecords = useMemo(() => {
+    const from = weekIndex(currentWeek) - RECORD_WINDOW_WEEKS + 1;
+    return recordEvents(progress).filter((e) => e.index >= from).length;
+  }, [progress, currentWeek]);
+
+  const withData = progress.filter((p) => p.weeks.length > 0);
+  const hasPlan = state.plan.days.length > 0;
+  const hasExercises = state.plan.days.some((d) => d.exercises.length > 0);
+
+  const header = (
+    <header className="page-head">
+      <h1>Progress</h1>
+      <p className="muted">
+        Week {weekNumber(currentWeek)} · {weekRange(currentWeek)}
+      </p>
+    </header>
+  );
+
+  if (summary.totalSessions === 0) {
+    return (
+      <>
+        {header}
+        <section className="empty">
+          <div className="empty-mark">
+            <Icon name="dashboard" size={28} />
+          </div>
+          {!hasPlan || !hasExercises ? (
+            <>
+              <h2>Start with your plan</h2>
+              <p>Set up your training days and the exercises you do. Your progress shows up here as soon as you log a workout.</p>
+              <Link className="btn btn-primary" to="/plan">
+                {hasPlan ? 'Add exercises' : 'Create plan'}
+              </Link>
+            </>
+          ) : (
+            <>
+              <h2>Log your first workout</h2>
+              <p>Your plan is ready. Enter the weight and reps for each set, and this page turns them into charts and trends.</p>
+              <Link className="btn btn-primary" to="/log">
+                Log a workout
+              </Link>
+            </>
+          )}
+        </section>
+      </>
+    );
+  }
+
+  const volumeText = (kg: number) => `${formatInt(toDisplay(kg, unit))} ${unit}`;
+  const bars: Bar[] = summary.weeklyVolume.map((w) => ({
+    tick: weekShortDate(w.weekKey),
+    caption: `${relativeWeek(w.weekKey, currentWeek)} · ${weekRange(w.weekKey)}`,
+    value: toDisplay(w.volume, unit),
+    soft: w.weekKey === currentWeek,
+  }));
+  const delta = summary.likeForLikePct;
+
+  return (
+    <>
+      {header}
+
+      <section className="tiles" aria-label="This week">
+        <div className="tile">
+          <span className="tile-label">Days trained</span>
+          <span className="tile-value">
+            {summary.daysDone}
+            <small> of {summary.daysPlanned}</small>
+          </span>
+          <span className="tile-sub">this week</span>
+        </div>
+        <div className="tile">
+          <span className="tile-label">Volume lifted</span>
+          <span className="tile-value">
+            {formatCompact(toDisplay(summary.volumeThisWeek, unit))}
+            <small> {unit}</small>
+          </span>
+          {delta !== null ? (
+            <span className={`tile-sub ${delta > 1 ? 'is-up' : delta < -1 ? 'is-down' : ''}`}>
+              <Icon name={delta > 1 ? 'trendUp' : delta < -1 ? 'trendDown' : 'flat'} size={14} />
+              {delta > 0 ? '+' : delta < 0 ? '−' : ''}
+              {formatPct(delta)} vs same days last week
+            </span>
+          ) : (
+            <span className="tile-sub">last week {formatCompact(toDisplay(summary.volumeLastWeek, unit))} {unit}</span>
+          )}
+        </div>
+        <div className="tile">
+          <span className="tile-label">Streak</span>
+          <span className="tile-value">
+            {summary.streak}
+            <small> {summary.streak === 1 ? 'week' : 'weeks'}</small>
+          </span>
+          <span className="tile-sub">in a row with a workout</span>
+        </div>
+        <div className="tile">
+          <span className="tile-label">New records</span>
+          <span className="tile-value">{recentRecords}</span>
+          <span className="tile-sub">in the last {RECORD_WINDOW_WEEKS} weeks</span>
+        </div>
+      </section>
+
+      {insights.length > 0 && (
+        <section className="card">
+          <h2 className="card-title">What stands out</h2>
+          <ul className="insights">
+            {insights.map((insight, i) => {
+              const body = (
+                <>
+                  <span className={`insight-icon is-${insight.kind}`}>
+                    <Icon name={INSIGHT_ICON[insight.kind]} size={16} />
+                  </span>
+                  <span>{insight.text}</span>
+                </>
+              );
+              return (
+                <li key={i}>
+                  {insight.exerciseKey ? (
+                    <Link className="insight" to={`/exercise/${encodeURIComponent(insight.exerciseKey)}`}>
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="insight">{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <section className="card">
+        <h2 className="card-title">Weekly volume</h2>
+        <p className="card-note">Weight × reps over all sets, last 12 weeks. The lighter bar is this week, still in progress.</p>
+        <BarChart
+          bars={bars}
+          format={(v) => `${formatInt(v)} ${unit}`}
+          formatTick={formatCompact}
+          valueLabel={`Volume (${unit})`}
+          ariaLabel={`Weekly volume for the last 12 weeks. This week ${volumeText(summary.volumeThisWeek)}`}
+        />
+      </section>
+
+      <section>
+        <h2 className="section-title">Exercises</h2>
+        <p className="section-note">
+          Trend compares your latest best set with about four weeks earlier. Tap an exercise for the full history.
+        </p>
+        <div className="row-list">
+          {withData.map((p) => (
+            <ExerciseCard key={p.key} p={p} unit={unit} />
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
