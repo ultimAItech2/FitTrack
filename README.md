@@ -35,6 +35,25 @@ npm run preview  # serve the production build
 
 Built with Vite, React and TypeScript. Charts are hand-written SVG. `vite-plugin-pwa` generates the manifest and service worker for offline use.
 
+## Android app
+
+The same app is wrapped as an Android app with [Capacitor](https://capacitorjs.com). The Android project is in `android/`; the web files are copied into it at build time, so the installed app needs no connection.
+
+- Download: the latest `FitTrack.apk` is on the repository's Releases page (`/releases/latest/download/FitTrack.apk`).
+- The app keeps its own data, separate from the browser version. To move data across, use **Settings → Export backup** in one and **Import backup** in the other.
+- In the Android app, "Export backup" opens the share sheet so the file can be saved to Drive or Files.
+
+Building: the workflow builds the APK on every push to the default branch. It signs and publishes a release only when the repository secret `ANDROID_KEYSTORE_BASE64` holds the signing key (a base64-encoded PKCS12 keystore, alias `fittrack`). Android installs an update only if it is signed with the same key as the installed version, so that secret must stay the same. If it is ever lost, a new key means uninstalling the app (export a backup first) and installing fresh.
+
+To build locally you need the Android SDK and JDK 21:
+
+```sh
+npm run build:android          # build the web files and copy them into android/
+cd android && ./gradlew assembleDebug
+```
+
+App icons and splash screens are generated from `assets/` with `npx @capacitor/assets generate --android`.
+
 ## Deployment
 
-`.github/workflows/deploy.yml` runs the tests and the build on every push and publishes the default branch to GitHub Pages. In the repository settings, Pages must be set to **Source: GitHub Actions**.
+`.github/workflows/deploy.yml` runs the tests and the build on every push, publishes the default branch to GitHub Pages and builds the Android app. In the repository settings, Pages must be set to **Source: GitHub Actions**.

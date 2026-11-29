@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon';
 import { ConfirmSheet } from '../components/Sheet';
 import { sessionTrained } from '../lib/analysis';
 import { BackupError, parseBackup, serialize } from '../lib/backup';
+import { isNative, shareBackup } from '../lib/native';
 import { useStore } from '../lib/store';
 import type { AppState, Theme, Unit } from '../lib/types';
 
@@ -26,14 +27,26 @@ export function SettingsPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const exportBackup = () => {
+  const exportBackup = async () => {
+    const d = new Date();
+    const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const fileName = `fittrack-backup-${stamp}.json`;
+    if (isNative) {
+      try {
+        await shareBackup(fileName, serialize(state));
+        setMessage({ ok: true, text: 'Backup handed over. Check that it arrived where you sent it.' });
+      } catch (err) {
+        // Closing the share sheet without choosing anything also ends up here.
+        const cancelled = err instanceof Error && /cancel/i.test(err.message);
+        setMessage(cancelled ? null : { ok: false, text: 'The backup could not be shared.' });
+      }
+      return;
+    }
     const blob = new Blob([serialize(state)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    const d = new Date();
-    const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     link.href = url;
-    link.download = `fittrack-backup-${stamp}.json`;
+    link.download = fileName;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -95,12 +108,12 @@ export function SettingsPage() {
       <section className="card">
         <h2 className="card-title">Backup</h2>
         <p className="card-note">
-          Your data lives only in this browser on this device: {state.plan.days.length}{' '}
+          Your data lives only in this {isNative ? 'app' : 'browser'} on this device: {state.plan.days.length}{' '}
           {state.plan.days.length === 1 ? 'day' : 'days'}, {countExercises(state)} exercises, {countWorkouts(state)}{' '}
           logged workouts. Export a backup now and then, and use it to move to a new phone.
         </p>
         <div className="stack">
-          <button type="button" className="btn" onClick={exportBackup}>
+          <button type="button" className="btn" onClick={() => void exportBackup()}>
             <Icon name="download" size={18} />
             Export backup
           </button>
@@ -111,7 +124,7 @@ export function SettingsPage() {
           <input
             ref={fileInput}
             type="file"
-            accept="application/json,.json"
+            accept={isNative ? undefined : 'application/json,.json'}
             hidden
             aria-label="Backup file"
             onChange={(e) => {
@@ -129,13 +142,15 @@ export function SettingsPage() {
         )}
       </section>
 
-      <section className="card">
-        <h2 className="card-title">Use it like an app</h2>
-        <p className="card-note">
-          Open the browser menu and choose “Add to Home Screen”. FitTrack then opens full screen, works without a
-          connection, and the phone keeps its data for as long as the app stays installed.
-        </p>
-      </section>
+      {!isNative && (
+        <section className="card">
+          <h2 className="card-title">Use it like an app</h2>
+          <p className="card-note">
+            Open the browser menu and choose “Add to Home Screen”. FitTrack then opens full screen, works without a
+            connection, and the phone keeps its data for as long as the app stays installed.
+          </p>
+        </section>
+      )}
 
       <section className="card">
         <h2 className="card-title">Delete everything</h2>

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState, type Dispatch, type ReactNode } from 'react';
 import { parseState } from './backup';
+import { syncSystemBars } from './native';
 import { reducer, type Action } from './state';
 import { emptyState, type AppState } from './types';
 import { weekKeyOf } from './weeks';
@@ -49,6 +50,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     if (state.settings.theme === 'system') delete root.dataset.theme;
     else root.dataset.theme = state.settings.theme;
+    syncSystemBars(state.settings.theme);
   }, [state.settings.theme]);
 
   useEffect(() => {

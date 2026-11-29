@@ -43,3 +43,73 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  android:
+    # Builds the Android app from the default branch. With the signing key in
+    # the repository secrets it publishes a release; without it, it only
+    # checks that the app still builds.
+    if: github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      # The key file is the secret. This only unlocks the container it is in.
+      ANDROID_KEYSTORE_PASSWORD: fittrack-key
+      ANDROID_KEY_ALIAS: fittrack
+      VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run build:android
+
+      - name: Prepare signing key
+        id: key
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret. Building a test APK only; nothing is published."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/fittrack.p12"
+          keytool -list -keystore "$RUNNER_TEMP/fittrack.p12" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > /dev/null
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/fittrack.p12" >> "$GITHUB_ENV"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then task=assembleRelease; else task=assembleDebug; fi
+          ./gradlew "$task" --no-daemon \
+            -PappVersionCode=${{ github.run_number }} \
+            -PappVersionName="$VERSION_NAME"
+          cp app/build/outputs/apk/*/app-*.apk "$RUNNER_TEMP/FitTrack.apk"
+
+      - name: Keep test APK
+        if: steps.key.outputs.signed != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: FitTrack-test-apk
+          path: ${{ runner.temp }}/FitTrack.apk
+          retention-days: 7
+
+      - name: Publish release
+        if: steps.key.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-v$VERSION_NAME" "$RUNNER_TEMP/FitTrack.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "FitTrack $VERSION_NAME for Android" \
+            --notes "Download FitTrack.apk on your Android phone and open it to install or update. Updates keep your data."

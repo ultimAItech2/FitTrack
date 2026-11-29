@@ -2,12 +2,17 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Set by `npm run build:android`.
+const native = process.env.CAPACITOR === '1';
+
 export default defineConfig({
   // Relative base so the build works under any GitHub Pages path.
   base: './',
   plugins: [
     react(),
     VitePWA({
+      // Inside the Android wrapper the files are already on the device.
+      disable: native,
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
