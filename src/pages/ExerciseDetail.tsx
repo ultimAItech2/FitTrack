@@ -29,7 +29,7 @@ export function ExerciseDetail() {
   const p = useMemo(() => buildProgress(state).find((x) => x.key === key), [state, key]);
 
   const back = (
-    <Link className="back" to="/">
+    <Link viewTransition className="back" to="/">
       <Icon name="back" size={18} />
       Progress
     </Link>
@@ -42,7 +42,7 @@ export function ExerciseDetail() {
         <section className="empty">
           <h2>Nothing logged yet</h2>
           <p>This exercise has no logged sets.</p>
-          <Link className="btn btn-primary" to="/log">
+          <Link viewTransition className="btn btn-primary" to="/log">
             Log a workout
           </Link>
         </section>
@@ -216,8 +216,7 @@ export function ExerciseDetail() {
         <h2 className="section-title">History</h2>
         <ul className="history">
           {p.weeks
-            .slice()
-            .reverse()
+            .toReversed()
             .map((w) => (
               <li key={w.weekKey}>
                 <span className="history-week">

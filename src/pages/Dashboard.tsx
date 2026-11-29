@@ -48,7 +48,7 @@ function ExerciseCard({ p, unit }: { p: ExerciseProgress; unit: Unit }) {
   const trend = trendOf(p);
   const points = p.weeks.slice(-12).map((w) => ({ x: w.index, value: metric(p, w) }));
   return (
-    <Link className="row-card" to={`/exercise/${encodeURIComponent(p.key)}`}>
+    <Link viewTransition className="row-card" to={`/exercise/${encodeURIComponent(p.key)}`}>
       <div className="row-main">
         <span className="row-title">{p.name}</span>
         <span className="row-sub">
@@ -105,7 +105,7 @@ export function Dashboard() {
             <>
               <h2>Start with your plan</h2>
               <p>Set up your training days and the exercises you do. Your progress shows up here as soon as you log a workout.</p>
-              <Link className="btn btn-primary" to="/plan">
+              <Link viewTransition className="btn btn-primary" to="/plan">
                 {hasPlan ? 'Add exercises' : 'Create plan'}
               </Link>
             </>
@@ -113,7 +113,7 @@ export function Dashboard() {
             <>
               <h2>Log your first workout</h2>
               <p>Your plan is ready. Enter the weight and reps for each set, and this page turns them into charts and trends.</p>
-              <Link className="btn btn-primary" to="/log">
+              <Link viewTransition className="btn btn-primary" to="/log">
                 Log a workout
               </Link>
             </>
@@ -137,13 +137,19 @@ export function Dashboard() {
       {header}
 
       <section className="tiles" aria-label="This week">
-        <div className="tile">
+        <div className="tile tile-hero">
           <span className="tile-label">Days trained</span>
           <span className="tile-value">
             {summary.daysDone}
             <small> of {summary.daysPlanned}</small>
           </span>
           <span className="tile-sub">this week</span>
+          {/* One block per planned day; the numbers above say the same in text. */}
+          <div className="segments" aria-hidden="true">
+            {Array.from({ length: summary.daysPlanned }, (_, i) => (
+              <span key={i} className={`segment${i < summary.daysDone ? ' is-done' : ''}`} />
+            ))}
+          </div>
         </div>
         <div className="tile">
           <span className="tile-label">Volume lifted</span>
@@ -192,7 +198,7 @@ export function Dashboard() {
               return (
                 <li key={i}>
                   {insight.exerciseKey ? (
-                    <Link className="insight" to={`/exercise/${encodeURIComponent(insight.exerciseKey)}`}>
+                    <Link viewTransition className="insight" to={`/exercise/${encodeURIComponent(insight.exerciseKey)}`}>
                       {body}
                     </Link>
                   ) : (

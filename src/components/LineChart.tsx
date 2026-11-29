@@ -18,7 +18,7 @@ interface Props {
 }
 
 const HEIGHT = 190;
-const M = { top: 10, right: 12, bottom: 22, left: 38 };
+const M = { top: 10, right: 12, bottom: 24, left: 42 };
 
 export function LineChart({ points, format, formatTick, xLabel, valueLabel, ariaLabel }: Props) {
   const [wrapRef, width] = useWidth<HTMLDivElement>();
@@ -108,8 +108,7 @@ export function LineChart({ points, format, formatTick, xLabel, valueLabel, aria
           </thead>
           <tbody>
             {points
-              .slice()
-              .reverse()
+              .toReversed()
               .map((p, i) => (
                 <tr key={i}>
                   <td>{p.caption}</td>

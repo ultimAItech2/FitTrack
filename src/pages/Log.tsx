@@ -52,7 +52,7 @@ export function Log() {
           </div>
           <h2>No plan yet</h2>
           <p>Create your training days first. They appear here every week, ready to fill in.</p>
-          <Link className="btn btn-primary" to="/plan">
+          <Link viewTransition className="btn btn-primary" to="/plan">
             Create plan
           </Link>
         </section>
@@ -62,7 +62,7 @@ export function Log() {
             const st = dayStatus(state, weekKey, day);
             const empty = day.exercises.length === 0;
             return (
-              <Link
+              <Link viewTransition
                 key={day.id}
                 className={`row-card day-row${empty ? ' is-disabled' : ''}`}
                 to={empty ? '/plan' : `/log/${weekKey}/${day.id}`}

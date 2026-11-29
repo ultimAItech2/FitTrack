@@ -23,6 +23,10 @@ On iPhone, add the app to the Home Screen: Safari may clear the storage of ordin
 - Exercises with the same name share one history, whichever day they are on.
 - Weeks are ISO weeks, Monday to Sunday.
 
+## Design
+
+The look follows a generated design system for fitness apps: energy orange and success green, Barlow and Barlow Condensed type, bold colour blocks. `design-system/fittrack/MASTER.md` holds the generated system and `IMPLEMENTATION.md` next to it records how the app applies it and where it differs. Light and dark themes are both supported, text sizes follow the device's text size setting, and motion is reduced when the device asks for it.
+
 ## Development
 
 ```sh
@@ -33,7 +37,7 @@ npm run build    # type-check and build to dist/
 npm run preview  # serve the production build
 ```
 
-Built with Vite, React and TypeScript. Charts are hand-written SVG. `vite-plugin-pwa` generates the manifest and service worker for offline use.
+Built with Vite, React and TypeScript. Charts are hand-written SVG. Fonts are bundled so the app works offline. `vite-plugin-pwa` generates the manifest and service worker for offline use.
 
 ## Android app
 

@@ -91,7 +91,7 @@ function ExerciseLog({ exercise, stored, previous, previousLabel, unit, onChange
 
       <div className="sets" role="group" aria-label={`Sets for ${exercise.name}`}>
         <div className="set-row set-head" aria-hidden="true">
-          <span>Set</span>
+          <span>#</span>
           <span>Weight ({unit})</span>
           <span>Reps</span>
           <span />
@@ -174,7 +174,7 @@ export function LogDay() {
 
   return (
     <>
-      <Link className="back" to={backTo}>
+      <Link viewTransition className="back" to={backTo}>
         <Icon name="back" size={18} />
         {relativeWeek(weekKey, currentWeek)}
       </Link>
@@ -210,7 +210,7 @@ export function LogDay() {
       })}
 
       <p className="muted saved-note">Leave the weight empty for bodyweight exercises. Saved automatically.</p>
-      <Link className="btn btn-primary" to={backTo}>
+      <Link viewTransition className="btn btn-primary" to={backTo}>
         Done
       </Link>
     </>

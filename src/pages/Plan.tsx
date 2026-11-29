@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Icon } from '../components/Icon';
-import { ConfirmSheet, Sheet } from '../components/Sheet';
+import { ConfirmSheet, Sheet, useSheetDismiss } from '../components/Sheet';
 import { newId } from '../lib/ids';
 import { useStore } from '../lib/store';
 import { MAX_DAYS, MIN_DAYS, type AppState, type Day, type Exercise } from '../lib/types';
@@ -18,8 +18,18 @@ interface EditorProps {
   onDelete: (exercise: Exercise) => void;
 }
 
-function ExerciseEditor({ day, exercise, onClose, onDelete }: EditorProps) {
+function ExerciseEditor(props: EditorProps) {
+  const { day, exercise, onClose } = props;
+  return (
+    <Sheet title={exercise ? 'Edit exercise' : `Add exercise to ${day.name}`} onClose={onClose}>
+      <EditorForm {...props} />
+    </Sheet>
+  );
+}
+
+function EditorForm({ day, exercise, onDelete }: EditorProps) {
   const { dispatch } = useStore();
+  const dismiss = useSheetDismiss();
   const [name, setName] = useState(exercise?.name ?? '');
   const [sets, setSets] = useState(exercise?.targetSets ?? DEFAULT_SETS);
   const [reps, setReps] = useState(exercise?.targetReps ?? '');
@@ -36,77 +46,79 @@ function ExerciseEditor({ day, exercise, onClose, onDelete }: EditorProps) {
       targetReps: reps.trim(),
       note: note.trim(),
     };
-    dispatch(exercise ? { type: 'updateExercise', dayId: day.id, exercise: next } : { type: 'addExercise', dayId: day.id, exercise: next });
-    onClose();
+    dispatch(
+      exercise
+        ? { type: 'updateExercise', dayId: day.id, exercise: next }
+        : { type: 'addExercise', dayId: day.id, exercise: next },
+    );
+    dismiss();
   };
 
   return (
-    <Sheet title={exercise ? 'Edit exercise' : `Add exercise to ${day.name}`} onClose={onClose}>
-      <form className="form" onSubmit={submit}>
-        <label className="field">
-          <span>Name</span>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Bench press"
-            maxLength={60}
-            autoFocus={!exercise}
-            autoComplete="off"
-            autoCapitalize="sentences"
-            required
-          />
-        </label>
-        <div className="field-row">
-          <div className="field">
-            <span id="sets-label">Sets</span>
-            <div className="stepper" role="group" aria-labelledby="sets-label">
-              <button type="button" onClick={() => setSets((n) => Math.max(1, n - 1))} disabled={sets <= 1} aria-label="One set fewer">
-                −
-              </button>
-              <output aria-live="polite">{sets}</output>
-              <button type="button" onClick={() => setSets((n) => Math.min(12, n + 1))} disabled={sets >= 12} aria-label="One set more">
-                +
-              </button>
-            </div>
-          </div>
-          <label className="field">
-            <span>Target reps (optional)</span>
-            <input
-              type="text"
-              inputMode="text"
-              value={reps}
-              onChange={(e) => setReps(e.target.value)}
-              placeholder="e.g. 8–12"
-              maxLength={12}
-              autoComplete="off"
-            />
-          </label>
-        </div>
-        <label className="field">
-          <span>Note (optional)</span>
-          <input
-            type="text"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="e.g. Incline, seat position 4"
-            maxLength={120}
-            autoComplete="off"
-          />
-        </label>
-        <div className="sheet-actions">
-          <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
-            {exercise ? 'Save' : 'Add exercise'}
-          </button>
-          {exercise && (
-            <button type="button" className="btn btn-danger-quiet" onClick={() => onDelete(exercise)}>
-              <Icon name="trash" size={18} />
-              Delete exercise
+    <form className="form" onSubmit={submit}>
+      <label className="field">
+        <span>Name</span>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g. Bench press"
+          maxLength={60}
+          autoFocus={!exercise}
+          autoComplete="off"
+          autoCapitalize="sentences"
+          required
+        />
+      </label>
+      <div className="field-row">
+        <div className="field">
+          <span id="sets-label">Sets</span>
+          <div className="stepper" role="group" aria-labelledby="sets-label">
+            <button type="button" onClick={() => setSets((n) => Math.max(1, n - 1))} disabled={sets <= 1} aria-label="One set fewer">
+              −
             </button>
-          )}
+            <output aria-live="polite">{sets}</output>
+            <button type="button" onClick={() => setSets((n) => Math.min(12, n + 1))} disabled={sets >= 12} aria-label="One set more">
+              +
+            </button>
+          </div>
         </div>
-      </form>
-    </Sheet>
+        <label className="field">
+          <span>Target reps (optional)</span>
+          <input
+            type="text"
+            inputMode="text"
+            value={reps}
+            onChange={(e) => setReps(e.target.value)}
+            placeholder="e.g. 8–12"
+            maxLength={12}
+            autoComplete="off"
+          />
+        </label>
+      </div>
+      <label className="field">
+        <span>Note (optional)</span>
+        <input
+          type="text"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="e.g. Incline, seat position 4"
+          maxLength={120}
+          autoComplete="off"
+        />
+      </label>
+      <div className="sheet-actions">
+        <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
+          {exercise ? 'Save' : 'Add exercise'}
+        </button>
+        {exercise && (
+          <button type="button" className="btn btn-danger-quiet" onClick={() => onDelete(exercise)}>
+            <Icon name="trash" size={18} />
+            Delete exercise
+          </button>
+        )}
+      </div>
+    </form>
   );
 }
 

@@ -21,12 +21,12 @@ interface Props {
   ariaLabel: string;
 }
 
-const HEIGHT = 176;
-const M = { top: 8, right: 4, bottom: 22, left: 38 };
+const HEIGHT = 180;
+const M = { top: 8, right: 4, bottom: 24, left: 42 };
 const MAX_BAR = 24;
-const TICK_LABEL_WIDTH = 46;
+const TICK_LABEL_WIDTH = 54;
 /** Half the width of the widest tick label, to keep edge labels inside the chart. */
-const TICK_HALF = 20;
+const TICK_HALF = 24;
 
 /** Rounded at the data end, square on the baseline. */
 function barPath(x: number, y: number, w: number, h: number): string {
@@ -117,8 +117,7 @@ export function BarChart({ bars, format, formatTick, valueLabel, ariaLabel }: Pr
           </thead>
           <tbody>
             {bars
-              .slice()
-              .reverse()
+              .toReversed()
               .map((b, i) => (
                 <tr key={i}>
                   <td>{b.caption}</td>

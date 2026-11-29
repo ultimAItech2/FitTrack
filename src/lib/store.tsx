@@ -6,6 +6,8 @@ import { emptyState, type AppState } from './types';
 import { weekKeyOf } from './weeks';
 
 const STORAGE_KEY = 'fittrack:v1';
+/** Page background per theme, mirrored in index.html and the web manifest. */
+const THEME_COLOR = { light: '#f1f5f9', dark: '#1f2937' } as const;
 
 function load(): AppState {
   let raw: string | null = null;
@@ -50,6 +52,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     if (state.settings.theme === 'system') delete root.dataset.theme;
     else root.dataset.theme = state.settings.theme;
+    // The two theme-color tags follow the system setting through their media
+    // attribute; a forced theme has to override both.
+    const forced = state.settings.theme === 'system' ? null : state.settings.theme;
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+      const own = meta.media.includes('dark') ? 'dark' : 'light';
+      meta.content = THEME_COLOR[forced ?? own];
+    });
     syncSystemBars(state.settings.theme);
   }, [state.settings.theme]);
 

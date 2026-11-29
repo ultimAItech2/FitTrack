@@ -15,6 +15,8 @@ export default defineConfig({
       disable: native,
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      // Fonts and icons are needed offline too, not just scripts and styles.
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
       manifest: {
         name: 'FitTrack',
         short_name: 'FitTrack',
@@ -23,8 +25,8 @@ export default defineConfig({
         scope: '.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#0b0b0b',
-        theme_color: '#0b0b0b',
+        background_color: '#1f2937',
+        theme_color: '#1f2937',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

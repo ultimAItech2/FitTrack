@@ -135,7 +135,7 @@ export function SettingsPage() {
           />
         </div>
         {message && (
-          <p className={`notice ${message.ok ? 'is-ok' : 'is-error'}`} role="status">
+          <p className={`notice ${message.ok ? 'is-ok' : 'is-error'}`} role={message.ok ? 'status' : 'alert'}>
             <Icon name={message.ok ? 'check' : 'info'} size={16} />
             {message.text}
           </p>

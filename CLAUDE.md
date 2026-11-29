@@ -1,0 +1,29 @@
+# FitTrack
+
+Mobile-first workout tracker: plan (1–7 days), weekly per-set logging, progress dashboard. Vite + React + TypeScript, no backend; data lives in `localStorage`. Shipped as a website (GitHub Pages) and as an Android app (Capacitor, `android/`). See `README.md` for behaviour and formulas.
+
+## Commands
+
+- `npm test` – unit tests (Vitest) for `src/lib` and chart helpers
+- `npm run build` – type-check and build the website into `dist/`
+- `npm run build:android` – build without the service worker and copy into `android/`
+- `npm run dev` / `npm run preview` – local servers
+
+Pushing to the default branch runs tests, deploys the website and publishes a signed APK release (`.github/workflows/deploy.yml`).
+
+## Design
+
+- The visual design follows `design-system/fittrack/MASTER.md` as adapted in `design-system/fittrack/IMPLEMENTATION.md`. Read both before changing how something looks.
+- All colours, radii, motion and fonts are tokens at the top of `src/styles.css`. Use the tokens; do not hard-code values in components.
+- Font sizes and control heights are in `rem`; do not set a font size on `html` or `:root` (the page opts into OS text scaling).
+- Chart colours (`--series`, `--series-soft`) are validated separately and are not brand colours. Keep them unless you re-validate.
+- Check both themes, 320px width and 200% text size after any layout change. Text contrast must stay at or above 4.5:1 (3:1 for large text).
+
+## Browser support
+
+Targets: current iPhone Safari and the Android System WebView inside the APK. Newly available web features are fine as progressive enhancement only: the app must stay fully usable where they are missing (see the fallbacks in `src/components/Sheet.tsx` and the transition rules in `src/styles.css`).
+
+## Skills in this repo
+
+- `.claude/skills/ui-ux-pro-max` – design recommendations and a UX checklist (local Python search, no network).
+- `.claude/skills/modern-web-guidance` – current web platform guidance via `npx modern-web-guidance`. Its CLI sends anonymous usage data, including search queries, unless `DISABLE_TELEMETRY=1` is set; `.claude/settings.json` sets it for this project. Keep it set, and keep queries generic (no personal or project details).
