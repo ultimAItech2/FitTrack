@@ -9,7 +9,7 @@ Mobile-first workout tracker: plan (1–7 days), weekly per-set logging, progres
 - `npm run build:android` – build without the service worker and copy into `android/`
 - `npm run dev` / `npm run preview` – local servers
 
-Pushing to the default branch runs tests, deploys the website and publishes a signed APK release (`.github/workflows/deploy.yml`).
+Pushing to the default branch runs tests, deploys the website and publishes a signed app bundle for Google Play as a GitHub release (`.github/workflows/deploy.yml`).
 
 ## Design
 
@@ -19,13 +19,13 @@ Pushing to the default branch runs tests, deploys the website and publishes a si
 - Chart colours (`--series`, `--series-soft`) are validated separately and are not brand colours. Keep them unless you re-validate.
 - Check both themes, 320px width and 200% text size after any layout change. Text contrast must stay at or above 4.5:1 (3:1 for large text).
 
-## Android updates
+## Android releases
 
-`src/lib/update.ts` checks this repository's latest GitHub release and, on request, downloads `FitTrack.apk` and hands it to Android's installer through the small native plugin in `android/app/src/main/java/.../ApkInstallerPlugin.java`. This is the app's only network request. The release tag (`android-v1.0.N`) and the app's version name (`1.0.N`) both come from the workflow run number, so keep them in step if the workflow changes. The native part cannot be run in a browser; `npm test` covers the version logic only.
+The Android app is distributed through Google Play (internal testing). The workflow builds a signed `.aab` and attaches it to a GitHub release; the owner uploads it in the Play Console by hand (`docs/play-console.md`). The version code is the workflow run number and must keep increasing. Do not add self-update code or the `REQUEST_INSTALL_PACKAGES` permission: Play forbids apps updating themselves, and it caused Play Protect warnings when the app was sideloaded. The app makes no network requests; `public/privacy.html` says so, so update it if that ever changes.
 
 ## Browser support
 
-Targets: current iPhone Safari and the Android System WebView inside the APK. Newly available web features are fine as progressive enhancement only: the app must stay fully usable where they are missing (see the fallbacks in `src/components/Sheet.tsx` and the transition rules in `src/styles.css`).
+Targets: current iPhone Safari and the Android System WebView inside the Android app. Newly available web features are fine as progressive enhancement only: the app must stay fully usable where they are missing (see the fallbacks in `src/components/Sheet.tsx` and the transition rules in `src/styles.css`).
 
 ## Skills in this repo
 

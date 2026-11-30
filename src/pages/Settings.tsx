@@ -5,7 +5,6 @@ import { sessionTrained } from '../lib/analysis';
 import { BackupError, parseBackup, serialize } from '../lib/backup';
 import { isNative, shareBackup } from '../lib/native';
 import { useStore } from '../lib/store';
-import { checkForUpdate, downloadAndInstall, installedVersion, useUpdateState } from '../lib/update';
 import type { AppState, Theme, Unit } from '../lib/types';
 
 const UNITS: { id: Unit; label: string }[] = [
@@ -18,16 +17,16 @@ const THEMES: { id: Theme; label: string }[] = [
   { id: 'dark', label: 'Dark' },
 ];
 
-/** Installed version and a manual update check. Only shown inside the Android app. */
+/** Installed version. Only shown inside the Android app, which Google Play keeps up to date. */
 function AppVersionCard() {
-  const update = useUpdateState();
   const [installed, setInstalled] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    void installedVersion()
-      .then((v) => {
-        if (!cancelled) setInstalled(v);
+    void import('@capacitor/app')
+      .then(({ App }) => App.getInfo())
+      .then((info) => {
+        if (!cancelled) setInstalled(info.version);
       })
       .catch(() => undefined);
     return () => {
@@ -35,34 +34,12 @@ function AppVersionCard() {
     };
   }, []);
 
-  const busy = update.phase === 'checking' || update.phase === 'downloading' || update.phase === 'installing';
   return (
     <section className="card">
       <h2 className="card-title">App version</h2>
-      <p className="card-note" role="status">
-        {installed ? `Version ${installed} is installed. ` : ''}
-        {update.phase === 'checking' && 'Checking for updates…'}
-        {update.phase === 'current' && 'You have the latest version.'}
-        {update.phase === 'available' && `Version ${update.release.version} is available.`}
-        {update.phase === 'downloading' &&
-          (update.fraction === null
-            ? 'Downloading the update…'
-            : `Downloading the update… ${Math.round(update.fraction * 100)}%`)}
-        {update.phase === 'installing' && 'Confirm the update in Android’s prompt.'}
-        {update.phase === 'error' && update.message}
+      <p className="card-note">
+        {installed ? `Version ${installed}. ` : ''}Updates come from the Google Play Store.
       </p>
-      {update.phase === 'downloading' && (
-        <progress className="update-progress" aria-label="Download progress" value={update.fraction ?? undefined} />
-      )}
-      {update.phase === 'available' ? (
-        <button type="button" className="btn btn-primary" onClick={() => void downloadAndInstall(update.release)}>
-          Update to {update.release.version}
-        </button>
-      ) : (
-        <button type="button" className="btn" disabled={busy} onClick={() => void checkForUpdate(true)}>
-          Check for updates
-        </button>
-      )}
     </section>
   );
 }

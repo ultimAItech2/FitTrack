@@ -1,14 +1,5 @@
 package io.github.ultimaitech2.fittrack;
 
-import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 
-public class MainActivity extends BridgeActivity {
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        // App-specific plugins must be registered before the bridge starts.
-        registerPlugin(ApkInstallerPlugin.class);
-        super.onCreate(savedInstanceState);
-    }
-}
+public class MainActivity extends BridgeActivity {}

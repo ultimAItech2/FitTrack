@@ -41,24 +41,23 @@ Built with Vite, React and TypeScript. Charts are hand-written SVG. Fonts are bu
 
 ## Android app
 
-The same app is wrapped as an Android app with [Capacitor](https://capacitorjs.com). The Android project is in `android/`; the web files are copied into it at build time, so the installed app needs no connection.
+The same app is wrapped as an Android app with [Capacitor](https://capacitorjs.com). The Android project is in `android/`; the web files are copied into it at build time, so the app works offline and makes no network requests.
 
-- Download: the latest `FitTrack.apk` is on the repository's Releases page (`/releases/latest/download/FitTrack.apk`).
-- The app keeps its own data, separate from the browser version. To move data across, use **Settings → Export backup** in one and **Import backup** in the other.
-- In the Android app, "Export backup" opens the share sheet so the file can be saved to Drive or Files.
-- **Updates.** The Android app looks for a newer release when it starts (at most every 6 hours) and offers it in a banner; Settings has a manual "Check for updates". Tapping Update downloads the APK into the app's cache and opens Android's installer, which asks for confirmation and only accepts a file signed with the same key. The check is a request to GitHub's public API for this repository's latest release; it sends no data about the user. A browser link cannot start an installation on Android, so the first install is still: download, open, confirm.
-
-Building: the workflow builds the APK on every push to the default branch. It signs and publishes a release only when the repository secret `ANDROID_KEYSTORE_BASE64` holds the signing key (a base64-encoded PKCS12 keystore, alias `fittrack`). Android installs an update only if it is signed with the same key as the installed version, so that secret must stay the same. If it is ever lost, a new key means uninstalling the app (export a backup first) and installing fresh.
+- **Distribution:** Google Play, internal testing track. Play installs and updates the app. Earlier versions were sideloaded APKs with an in-app updater; that was dropped because Play Protect flags self-updating apps from outside the store.
+- **Releasing:** every push to the default branch builds a signed Android App Bundle and publishes it as `FitTrack.aab` in a GitHub release (`android-v1.0.N`). Upload that file in the Play Console. Step-by-step answers for the console are in `docs/play-console.md`.
+- **Signing:** the GitHub build signs with the key in the repository secret `ANDROID_KEYSTORE_BASE64` (a base64-encoded PKCS12 keystore, alias `fittrack`). On Play this is the *upload key*; Google signs what it installs with its own app signing key.
+- **Data:** the app keeps its own data, separate from the browser version. Move data with **Settings → Export backup** and **Import backup**. In the app, Export backup opens the share sheet.
+- **Privacy policy:** `public/privacy.html`, served at `https://ultimaitech2.github.io/FitTrack/privacy.html`.
 
 To build locally you need the Android SDK and JDK 21:
 
 ```sh
 npm run build:android          # build the web files and copy them into android/
-cd android && ./gradlew assembleDebug
+cd android && ./gradlew bundleDebug
 ```
 
 App icons and splash screens are generated from `assets/` with `npx @capacitor/assets generate --android`.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs the tests and the build on every push, publishes the default branch to GitHub Pages and builds the Android app. In the repository settings, Pages must be set to **Source: GitHub Actions**.
+`.github/workflows/deploy.yml` runs the tests and the build on every push, publishes the default branch to GitHub Pages and builds the Android app bundle for Google Play. In the repository settings, Pages must be set to **Source: GitHub Actions**.
