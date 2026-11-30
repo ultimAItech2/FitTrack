@@ -19,6 +19,10 @@ Pushing to the default branch runs tests, deploys the website and publishes a si
 - Chart colours (`--series`, `--series-soft`) are validated separately and are not brand colours. Keep them unless you re-validate.
 - Check both themes, 320px width and 200% text size after any layout change. Text contrast must stay at or above 4.5:1 (3:1 for large text).
 
+## Android updates
+
+`src/lib/update.ts` checks this repository's latest GitHub release and, on request, downloads `FitTrack.apk` and hands it to Android's installer through the small native plugin in `android/app/src/main/java/.../ApkInstallerPlugin.java`. This is the app's only network request. The release tag (`android-v1.0.N`) and the app's version name (`1.0.N`) both come from the workflow run number, so keep them in step if the workflow changes. The native part cannot be run in a browser; `npm test` covers the version logic only.
+
 ## Browser support
 
 Targets: current iPhone Safari and the Android System WebView inside the APK. Newly available web features are fine as progressive enhancement only: the app must stay fully usable where they are missing (see the fallbacks in `src/components/Sheet.tsx` and the transition rules in `src/styles.css`).

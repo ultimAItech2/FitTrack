@@ -46,6 +46,7 @@ The same app is wrapped as an Android app with [Capacitor](https://capacitorjs.c
 - Download: the latest `FitTrack.apk` is on the repository's Releases page (`/releases/latest/download/FitTrack.apk`).
 - The app keeps its own data, separate from the browser version. To move data across, use **Settings → Export backup** in one and **Import backup** in the other.
 - In the Android app, "Export backup" opens the share sheet so the file can be saved to Drive or Files.
+- **Updates.** The Android app looks for a newer release when it starts (at most every 6 hours) and offers it in a banner; Settings has a manual "Check for updates". Tapping Update downloads the APK into the app's cache and opens Android's installer, which asks for confirmation and only accepts a file signed with the same key. The check is a request to GitHub's public API for this repository's latest release; it sends no data about the user. A browser link cannot start an installation on Android, so the first install is still: download, open, confirm.
 
 Building: the workflow builds the APK on every push to the default branch. It signs and publishes a release only when the repository secret `ANDROID_KEYSTORE_BASE64` holds the signing key (a base64-encoded PKCS12 keystore, alias `fittrack`). Android installs an update only if it is signed with the same key as the installed version, so that secret must stay the same. If it is ever lost, a new key means uninstalling the app (export a backup first) and installing fresh.
 

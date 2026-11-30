@@ -359,6 +359,60 @@ main:focus {
   font-weight: 600;
 }
 
+/* ---------- Update offer (Android app) ---------- */
+.update {
+  display: grid;
+  gap: 12px;
+  padding: 14px var(--space-md);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.update.is-error {
+  border-color: var(--bad-solid);
+}
+
+.update-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.update-text strong {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.update-text span {
+  font-size: 0.9375rem;
+  color: var(--text-2);
+}
+
+.update-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.update-actions .btn-quiet {
+  width: auto;
+  flex: none;
+}
+
+/* Native progress bar; only its colour and size are changed. */
+.update-progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.card > .update-progress {
+  margin-top: 12px;
+}
+
 /* ---------- Tab bar ---------- */
 .tabbar {
   position: fixed;

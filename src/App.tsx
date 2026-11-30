@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { Icon, type IconName } from './components/Icon';
+import { UpdateBanner } from './components/UpdateBanner';
 import { useStore } from './lib/store';
+import { checkForUpdate } from './lib/update';
 
 const TABS: { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Progress', icon: 'dashboard' },
@@ -42,6 +44,17 @@ export function App() {
     document.title = heading ? `${heading} · FitTrack` : 'FitTrack';
   }, [pathname, navigationType]);
 
+  // Android app only: look for a newer version on start and whenever the app
+  // comes back to the foreground. The check throttles itself.
+  useEffect(() => {
+    const check = () => {
+      if (document.visibilityState === 'visible') void checkForUpdate();
+    };
+    check();
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
+  }, []);
+
   return (
     <div className="app">
       {saveFailed && (
@@ -50,6 +63,7 @@ export function App() {
         </p>
       )}
       <main className="page" ref={main} tabIndex={-1}>
+        <UpdateBanner />
         <Outlet />
       </main>
       <nav className="tabbar" aria-label="Main">
