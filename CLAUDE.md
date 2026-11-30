@@ -23,6 +23,10 @@ Pushing to the default branch runs tests, deploys the website and publishes a si
 
 The Android app is distributed through Google Play (internal testing). The workflow builds a signed `.aab` and attaches it to a GitHub release; the owner uploads it in the Play Console by hand (`docs/play-console.md`). For now the release also carries `FitTrack.apk`, signed with the same key, for phones that still run the sideloaded version; remove it from the workflow once they have moved to Play. The version code is the workflow run number and must keep increasing. Do not add self-update code or the `REQUEST_INSTALL_PACKAGES` permission: Play forbids apps updating themselves, and it caused Play Protect warnings when the app was sideloaded. The app makes no network requests; `public/privacy.html` says so, so update it if that ever changes.
 
+## Rest timer on the lock screen
+
+`src/lib/rest.tsx` mirrors the running rest to the native `RestTimer` plugin in the Android app (`RestTimerPlugin.java`, `RestTimerNotifications.java`, `RestTimerReceiver.java`): an ongoing countdown notification and an alarm that vibrates at the end (vibration only, no sound, by the owner's choice). It cancels the native timer only when a rest that was running in the page ends, so a cold start does not clear a countdown still on the lock screen. Notification channel settings are fixed once created on a phone; changing their sound or vibration needs new channel ids. Keep `public/privacy.html` in line with the permissions. The native part cannot run in a browser; test the plugin calls with a simulated bridge.
+
 ## Browser support
 
 Targets: current iPhone Safari and the Android System WebView inside the Android app. Newly available web features are fine as progressive enhancement only: the app must stay fully usable where they are missing (see the fallbacks in `src/components/Sheet.tsx` and the transition rules in `src/styles.css`).

@@ -1,6 +1,6 @@
 // Everything that differs when the app runs inside the Android wrapper
 // (Capacitor) instead of a browser.
-import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import type { Theme } from './types';
 
 export const isNative = Capacitor.isNativePlatform();
@@ -41,3 +41,24 @@ export async function initNative(): Promise<void> {
     else void App.exitApp();
   });
 }
+
+export interface RestTimerStatus {
+  /** "prompt": Android can still ask. "denied": only the system settings can change it. */
+  notifications: 'granted' | 'prompt' | 'denied';
+  /** Whether the end-of-rest vibration can come exactly on time. */
+  exactAlarms: boolean;
+  /** Android 16+: whether the countdown may show as a Live Update. Missing on older Android. */
+  liveUpdates?: boolean;
+}
+
+/** The native rest timer: lock-screen countdown and end-of-rest vibration (Android app only). */
+export interface RestTimerPlugin {
+  start(options: { endsAt: number; title: string }): Promise<void>;
+  cancel(): Promise<void>;
+  status(): Promise<RestTimerStatus>;
+  requestNotifications(): Promise<RestTimerStatus>;
+  openNotificationSettings(): Promise<RestTimerStatus>;
+  openExactAlarmSettings(): Promise<RestTimerStatus>;
+}
+
+export const NativeRestTimer = registerPlugin<RestTimerPlugin>('RestTimer');

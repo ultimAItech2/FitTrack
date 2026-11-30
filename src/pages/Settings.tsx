@@ -4,7 +4,7 @@ import { RestSelect } from '../components/RestSelect';
 import { ConfirmSheet } from '../components/Sheet';
 import { sessionTrained } from '../lib/analysis';
 import { BackupError, parseBackup, serialize } from '../lib/backup';
-import { isNative, shareBackup } from '../lib/native';
+import { isNative, NativeRestTimer, shareBackup, type RestTimerStatus } from '../lib/native';
 import { useStore } from '../lib/store';
 import type { AppState, Theme, Unit } from '../lib/types';
 
@@ -42,6 +42,78 @@ function AppVersionCard() {
         {installed ? `Version ${installed}. ` : ''}Updates come from the Google Play Store.
       </p>
     </section>
+  );
+}
+
+/** Android app: whether the lock-screen countdown and the on-time vibration can work. */
+function LockScreenStatus() {
+  const [status, setStatus] = useState<RestTimerStatus | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => {
+      if (document.visibilityState !== 'visible') return;
+      NativeRestTimer.status()
+        .then((s) => {
+          if (alive) setStatus(s);
+        })
+        .catch(() => undefined);
+    };
+    refresh();
+    // Coming back from Android's settings screens.
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      alive = false;
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
+
+  if (!status) return null;
+  const run = (action: () => Promise<RestTimerStatus>) => {
+    action()
+      .then(setStatus)
+      .catch(() => undefined);
+  };
+
+  return (
+    <div className="lock-status">
+      <p className="lock-line">
+        <Icon name={status.notifications === 'granted' ? 'check' : 'info'} size={16} />
+        <span>
+          {status.notifications === 'granted'
+            ? 'The countdown shows on the lock screen.'
+            : 'Notifications are off, so the countdown can’t show on the lock screen.'}
+        </span>
+      </p>
+      {status.notifications !== 'granted' && (
+        <button
+          type="button"
+          className="btn"
+          onClick={() =>
+            run(() =>
+              status.notifications === 'prompt'
+                ? NativeRestTimer.requestNotifications()
+                : NativeRestTimer.openNotificationSettings(),
+            )
+          }
+        >
+          Allow notifications
+        </button>
+      )}
+      <p className="lock-line">
+        <Icon name={status.exactAlarms ? 'check' : 'info'} size={16} />
+        <span>
+          {status.exactAlarms
+            ? 'The vibration comes on time, also when the phone is locked.'
+            : 'Without “Alarms & reminders”, Android may vibrate a little late when the phone is locked.'}
+        </span>
+      </p>
+      {!status.exactAlarms && (
+        <button type="button" className="btn" onClick={() => run(() => NativeRestTimer.openExactAlarmSettings())}>
+          Allow alarms &amp; reminders
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -155,6 +227,7 @@ export function SettingsPage() {
             <span>Play a short tone when the rest is over. The phone also vibrates where it can.</span>
           </label>
         </div>
+        {isNative && <LockScreenStatus />}
       </section>
 
       <section className="card">

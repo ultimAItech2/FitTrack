@@ -27,6 +27,8 @@
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
+        <!-- Ends the rest timer: vibrates and shows "Rest over". -->
+        <receiver android:name=".RestTimerReceiver" android:exported="false" />
     </application>
 
     <!-- Permissions -->
@@ -34,4 +36,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Lets the rest timer vibrate when the rest is over. Granted at install, no prompt. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Rest timer on the lock screen: the countdown notification (asked at the first rest), an
+         on-time end even when the phone sleeps ("Alarms & reminders"), and Android 16 Live Updates. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 </manifest>

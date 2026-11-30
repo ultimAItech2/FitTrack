@@ -372,6 +372,24 @@ main:focus {
   font-weight: 600;
 }
 
+/* Rest timer status in Settings (Android app) */
+.lock-status {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lock-line {
+  display: flex;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+.lock-line .icon {
+  margin-top: 3px;
+}
+
 /* ---------- Tab bar ---------- */
 .tabbar {
   position: fixed;

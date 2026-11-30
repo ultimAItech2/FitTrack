@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { isNative, NativeRestTimer } from './native';
 import { playRestOver, primeSound } from './sound';
 import { useStore } from './store';
 
@@ -20,6 +21,20 @@ interface RestTimer {
 }
 
 const RestContext = createContext<RestTimer | null>(null);
+
+let askedForNotifications = false;
+
+/** The first rest in the Android app asks for notifications, which the lock screen needs. */
+async function askForNotificationsOnce() {
+  if (askedForNotifications) return;
+  askedForNotifications = true;
+  try {
+    const status = await NativeRestTimer.status();
+    if (status.notifications === 'prompt') await NativeRestTimer.requestNotifications();
+  } catch {
+    /* not critical: the timer works in the app either way */
+  }
+}
 
 /** A finished timer stays visible this long, counting up, before it goes away by itself. */
 export const OVERTIME_MS = 5 * 60_000;
@@ -47,6 +62,7 @@ export function RestTimerProvider({ children }: { children: ReactNode }) {
     (seconds: number, label: string) => {
       if (seconds <= 0) return;
       if (sound) primeSound();
+      if (isNative) void askForNotificationsOnce();
       alerted.current = false;
       setRest({ endsAt: Date.now() + seconds * 1000, total: seconds, label });
     },
@@ -82,10 +98,13 @@ export function RestTimerProvider({ children }: { children: ReactNode }) {
         alerted.current = true;
         if (over <= ALERT_WINDOW_MS) {
           if (sound) playRestOver();
-          try {
-            navigator.vibrate?.([200, 100, 200]);
-          } catch {
-            /* not available */
+          // In the Android app the lock-screen alarm vibrates; don't buzz twice.
+          if (!isNative) {
+            try {
+              navigator.vibrate?.([200, 100, 200]);
+            } catch {
+              /* not available */
+            }
           }
         }
       }
@@ -99,6 +118,22 @@ export function RestTimerProvider({ children }: { children: ReactNode }) {
       document.removeEventListener('visibilitychange', check);
     };
   }, [rest, sound]);
+
+  // Android app: mirror the rest on the lock screen as a countdown notification,
+  // with an alarm that vibrates at the end even while the app sleeps. Only a
+  // rest that was running here is cancelled: after the app restarts, a
+  // countdown still on the lock screen is left alone until it ends.
+  const mirrored = useRef(false);
+  useEffect(() => {
+    if (!isNative) return;
+    if (rest) {
+      mirrored.current = true;
+      NativeRestTimer.start({ endsAt: rest.endsAt, title: rest.label }).catch(() => undefined);
+    } else if (mirrored.current) {
+      mirrored.current = false;
+      NativeRestTimer.cancel().catch(() => undefined);
+    }
+  }, [rest]);
 
   // Keep the screen on while a rest is counting down, so the phone does not
   // lock and silence the end of it. Not every browser offers this; without it
