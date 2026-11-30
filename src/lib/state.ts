@@ -1,6 +1,7 @@
 import {
   emptyState,
   MAX_DAYS,
+  MAX_EXTRAS,
   MIN_DAYS,
   sessionKey,
   type AppState,
@@ -8,6 +9,7 @@ import {
   type Day,
   type Exercise,
   type Session,
+  type SessionExercise,
   type SetEntry,
   type Settings,
 } from './types';
@@ -23,6 +25,10 @@ export type Action =
   | { type: 'deleteExercise'; dayId: string; exerciseId: string; deleteHistory: boolean }
   | { type: 'deleteHistory'; exerciseIds: string[] }
   | { type: 'setSets'; weekKey: string; dayId: string; exerciseId: string; sets: SetEntry[]; at: string }
+  | { type: 'addExtra'; weekKey: string; dayId: string; exercise: SessionExercise; at: string }
+  | { type: 'removeExtra'; weekKey: string; dayId: string; exerciseId: string; at: string }
+  | { type: 'setBodyWeight'; date: string; kg: number }
+  | { type: 'deleteBodyWeight'; date: string }
   | { type: 'setSettings'; settings: Partial<Settings> }
   | { type: 'replace'; state: AppState }
   | { type: 'reset' };
@@ -41,15 +47,30 @@ function mapDay(state: AppState, dayId: string, fn: (day: Day) => Day): AppState
 
 const isBlank = (s: SetEntry) => s.weight == null && s.reps == null;
 
-/** Removes logged sets for the given exercises and drops sessions left empty. */
+/** A session is worth keeping while it holds logged sets or one-off exercises. */
+function withSession(sessions: AppState['sessions'], session: Session): AppState['sessions'] {
+  const next = { ...sessions };
+  const key = sessionKey(session.weekKey, session.dayId);
+  const extras = session.extras ?? [];
+  if (Object.keys(session.entries).length === 0 && extras.length === 0) {
+    delete next[key];
+    return next;
+  }
+  const { extras: _dropped, ...rest } = session;
+  next[key] = extras.length > 0 ? { ...rest, extras } : rest;
+  return next;
+}
+
+/** Removes logged sets and one-off exercises for the given ids and drops sessions left empty. */
 function stripHistory(sessions: AppState['sessions'], ids: Set<string>): AppState['sessions'] {
-  const next: AppState['sessions'] = {};
-  for (const [key, session] of Object.entries(sessions)) {
+  let next: AppState['sessions'] = {};
+  for (const session of Object.values(sessions)) {
     const entries: Session['entries'] = {};
     for (const [exerciseId, sets] of Object.entries(session.entries)) {
       if (!ids.has(exerciseId)) entries[exerciseId] = sets;
     }
-    if (Object.keys(entries).length > 0) next[key] = { ...session, entries };
+    const extras = session.extras?.filter((e) => !ids.has(e.id));
+    next = withSession(next, { ...session, entries, extras });
   }
   return next;
 }
@@ -66,8 +87,20 @@ function retire(state: AppState, day: Day, exercises: Exercise[], deleteHistory:
   }
   const archived: ArchivedExercise[] = exercises
     .filter((e) => hasHistory(state.sessions, e.id))
-    .map((e) => ({ id: e.id, name: e.name, dayName: day.name }));
+    .map((e) => ({ id: e.id, name: e.name, dayName: day.name, ...(e.bodyweight ? { bodyweight: true } : {}) }));
   return { ...state, archived: [...state.archived, ...archived] };
+}
+
+/** The stored session for a week and day, or an empty one to build on. */
+function sessionOf(state: AppState, at: { weekKey: string; dayId: string }): Session {
+  return (
+    state.sessions[sessionKey(at.weekKey, at.dayId)] ?? {
+      weekKey: at.weekKey,
+      dayId: at.dayId,
+      updatedAt: new Date(0).toISOString(),
+      entries: {},
+    }
+  );
 }
 
 export function reducer(state: AppState, action: Action): AppState {
@@ -124,16 +157,36 @@ export function reducer(state: AppState, action: Action): AppState {
       };
     }
     case 'setSets': {
-      const key = sessionKey(action.weekKey, action.dayId);
-      const existing = state.sessions[key];
-      const entries = { ...(existing?.entries ?? {}) };
+      const existing = sessionOf(state, action);
+      const entries = { ...existing.entries };
       if (action.sets.every(isBlank)) delete entries[action.exerciseId];
       else entries[action.exerciseId] = action.sets;
-      const sessions = { ...state.sessions };
-      if (Object.keys(entries).length === 0) delete sessions[key];
-      else sessions[key] = { weekKey: action.weekKey, dayId: action.dayId, updatedAt: action.at, entries };
-      return { ...state, sessions };
+      return { ...state, sessions: withSession(state.sessions, { ...existing, updatedAt: action.at, entries }) };
     }
+    case 'addExtra': {
+      const existing = sessionOf(state, action);
+      const extras = existing.extras ?? [];
+      const { exercise } = action;
+      const taken = extras.some((e) => e.id === exercise.id || (exercise.replaces && e.replaces === exercise.replaces));
+      if (taken || extras.length >= MAX_EXTRAS) return state;
+      const session = { ...existing, updatedAt: action.at, extras: [...extras, exercise] };
+      return { ...state, sessions: withSession(state.sessions, session) };
+    }
+    case 'removeExtra': {
+      const existing = sessionOf(state, action);
+      const entries = { ...existing.entries };
+      delete entries[action.exerciseId];
+      const extras = existing.extras?.filter((e) => e.id !== action.exerciseId);
+      const session = { ...existing, updatedAt: action.at, entries, extras };
+      return { ...state, sessions: withSession(state.sessions, session) };
+    }
+    case 'setBodyWeight': {
+      const others = state.bodyWeights.filter((b) => b.date !== action.date);
+      const bodyWeights = [...others, { date: action.date, kg: action.kg }].sort((a, b) => a.date.localeCompare(b.date));
+      return { ...state, bodyWeights };
+    }
+    case 'deleteBodyWeight':
+      return { ...state, bodyWeights: state.bodyWeights.filter((b) => b.date !== action.date) };
     case 'setSettings':
       return { ...state, settings: { ...state.settings, ...action.settings } };
     case 'replace':

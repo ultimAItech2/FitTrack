@@ -4,9 +4,11 @@ import {
   buildProgress,
   dayStatus,
   e1rm,
+  exerciseTemplates,
   lastPerformance,
   recordEvents,
   recordsOf,
+  sessionSlots,
   summarize,
   trendOf,
   weeksSinceBest,
@@ -296,3 +298,143 @@ describe('insights', () => {
     expect(buildInsights(buildProgress(s), summarize(s, NOW), load)).toEqual([]);
   });
 });
+
+describe('body weight as load', () => {
+  // 2026-11-23 is the Monday of the current week (W48).
+  const weigh = (s: AppState, date: string, kg: number) => reducer(s, { type: 'setBodyWeight', date, kg });
+
+  it('counts body weight × reps for sets without a weight', () => {
+    let s = plan();
+    s = log(s, 0, 'push', 'bench', [set(100, 5)]);
+    s = log(s, 0, 'push', 'dips', [set(null, 10), set(null, 8)]);
+    expect(summarize(s, NOW).volumeThisWeek).toBe(500);
+    s = weigh(s, '2026-11-23', 80);
+    expect(summarize(s, NOW).volumeThisWeek).toBe(500 + 80 * 18);
+    expect(dayStatus(s, NOW, s.plan.days[0]).volume).toBe(500 + 80 * 18);
+    const dips = find(s, 'dips');
+    expect(dips.bodyweight).toBe(true);
+    expect(dips.bodyLoad).toBe(true);
+    expect(dips.weeks[0].volume).toBe(80 * 18);
+    expect(find(s, 'bench press').bodyLoad).toBe(false);
+  });
+
+  it('leaves added weight alone unless the exercise is a body weight exercise', () => {
+    let s = plan();
+    s = log(s, 0, 'push', 'dips', [set(10, 8)]);
+    s = weigh(s, '2026-11-23', 80);
+    expect(summarize(s, NOW).volumeThisWeek).toBe(80);
+    s = reducer(s, {
+      type: 'updateExercise',
+      dayId: 'push',
+      exercise: { id: 'dips', name: 'Dips', targetSets: 3, targetReps: '8', note: '', bodyweight: true },
+    });
+    expect(summarize(s, NOW).volumeThisWeek).toBe(90 * 8);
+    expect(find(s, 'dips').weeks[0].volume).toBe(90 * 8);
+    // The strength measure stays the entered weight.
+    expect(find(s, 'dips').weeks[0].topWeight).toBe(10);
+  });
+
+  it('uses the weight of the time, and the first entry for weeks before it', () => {
+    let s = plan();
+    s = log(s, 3, 'push', 'dips', [set(null, 10)]);
+    s = log(s, 1, 'push', 'dips', [set(null, 10)]);
+    s = log(s, 0, 'push', 'dips', [set(null, 10)]);
+    s = weigh(s, '2026-11-16', 82); // last week
+    s = weigh(s, '2026-11-25', 80); // this week
+    expect(find(s, 'dips').weeks.map((w) => w.volume)).toEqual([820, 820, 800]);
+  });
+
+  it('keeps the setting when a body weight exercise is archived', () => {
+    let s = plan();
+    s = reducer(s, {
+      type: 'updateExercise',
+      dayId: 'push',
+      exercise: { id: 'dips', name: 'Dips', targetSets: 3, targetReps: '8', note: '', bodyweight: true },
+    });
+    s = log(s, 0, 'push', 'dips', [set(10, 8)]);
+    s = weigh(s, '2026-11-23', 80);
+    s = reducer(s, { type: 'deleteExercise', dayId: 'push', exerciseId: 'dips', deleteHistory: false });
+    expect(s.archived).toEqual([{ id: 'dips', name: 'Dips', dayName: 'Push', bodyweight: true }]);
+    expect(find(s, 'dips').weeks[0].volume).toBe(90 * 8);
+  });
+});
+
+describe('one-off exercises', () => {
+  const extra = (id: string, name: string, replaces?: string) => ({
+    id,
+    name,
+    targetSets: 3,
+    targetReps: '8',
+    note: '',
+    ...(replaces ? { replaces } : {}),
+  });
+  const add = (s: AppState, weeksAgo: number, dayId: string, exercise: ReturnType<typeof extra>) =>
+    reducer(s, { type: 'addExtra', weekKey: addWeeks(NOW, -weeksAgo), dayId, exercise, at: '2026-11-29T10:00:00.000Z' });
+
+  it('puts a stand-in where the planned exercise was and added ones last', () => {
+    let s = plan();
+    s = add(s, 0, 'push', extra('x-pull', 'Face pulls'));
+    s = add(s, 0, 'push', extra('x-db', 'Dumbbell press', 'bench'));
+    const slots = sessionSlots(s.plan.days[0], s.sessions[`${NOW}|push`]);
+    expect(slots.map((slot) => [slot.exercise.name, slot.replaces?.name ?? null, slot.extra])).toEqual([
+      ['Dumbbell press', 'Bench press', true],
+      ['Dips', null, false],
+      ['Face pulls', null, true],
+    ]);
+    expect(sessionSlots(s.plan.days[0], undefined).map((slot) => slot.exercise.id)).toEqual(['bench', 'dips']);
+  });
+
+  it('counts a stand-in towards the day, and an added exercise as a start', () => {
+    let s = plan();
+    s = add(s, 0, 'push', extra('x-db', 'Dumbbell press', 'bench'));
+    expect(dayStatus(s, NOW, s.plan.days[0])).toMatchObject({ status: 'open', done: 0, total: 2 });
+    s = log(s, 0, 'push', 'x-db', [set(30, 10)]);
+    expect(dayStatus(s, NOW, s.plan.days[0])).toMatchObject({ status: 'partial', done: 1, total: 2, volume: 300 });
+    s = log(s, 0, 'push', 'dips', [set(null, 10)]);
+    expect(dayStatus(s, NOW, s.plan.days[0])).toMatchObject({ status: 'done', done: 2, total: 2 });
+
+    let t = plan();
+    t = add(t, 0, 'legs', extra('x-calf', 'Calf raises'));
+    t = log(t, 0, 'legs', 'x-calf', [set(60, 12)]);
+    expect(dayStatus(t, NOW, t.plan.days[1])).toMatchObject({ status: 'partial', done: 0, total: 1 });
+    expect(summarize(t, NOW).daysDone).toBe(1);
+  });
+
+  it('shares history with a planned exercise of the same name', () => {
+    let s = plan();
+    s = log(s, 1, 'legs', 'squat', [set(100, 5)]);
+    s = add(s, 0, 'push', extra('x-squat', 'squat'));
+    expect(lastPerformance(s, 'x-squat', NOW)).toEqual({ weekKey: addWeeks(NOW, -1), sets: [{ weight: 100, reps: 5 }] });
+    s = log(s, 0, 'push', 'x-squat', [set(105, 5)]);
+    const squat = find(s, 'squat');
+    expect(squat.archived).toBe(false);
+    expect(squat.weeks.map((w) => w.topWeight)).toEqual([100, 105]);
+  });
+
+  it('gets its own history when it is not in the plan, and remembers it next time', () => {
+    let s = plan();
+    s = add(s, 1, 'push', extra('x1', 'Face pulls'));
+    s = log(s, 1, 'push', 'x1', [set(20, 15)]);
+    s = add(s, 0, 'push', extra('x2', 'Face pulls'));
+    expect(lastPerformance(s, 'x2', NOW)?.sets).toEqual([{ weight: 20, reps: 15 }]);
+    const pulls = find(s, 'face pulls');
+    expect(pulls.archived).toBe(true);
+    expect(pulls.ids).toEqual(['x1', 'x2']);
+    expect(buildProgress(s).map((p) => p.key)).toEqual(['bench press', 'dips', 'squat', 'face pulls']);
+  });
+
+  it('offers known names once each, plan first', () => {
+    let s = plan();
+    s = add(s, 1, 'push', extra('x1', 'Face pulls'));
+    s = add(s, 0, 'push', { ...extra('x2', 'face pulls'), targetSets: 4 });
+    s = log(s, 0, 'legs', 'squat', [set(100, 5)]);
+    s = reducer(s, { type: 'deleteExercise', dayId: 'legs', exerciseId: 'squat', deleteHistory: false });
+    expect(exerciseTemplates(s)).toEqual([
+      { name: 'Bench press', planned: true, targetSets: 3, targetReps: '8' },
+      { name: 'Dips', planned: true, targetSets: 3, targetReps: '8' },
+      { name: 'face pulls', planned: false, targetSets: 4, targetReps: '8' },
+      { name: 'Squat', planned: false },
+    ]);
+  });
+});
+

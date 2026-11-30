@@ -90,7 +90,7 @@ export function ExerciseDetail() {
           {trend.dir === 'new'
             ? 'Log a second week to see a trend'
             : `over ${trend.span} ${trend.span === 1 ? 'week' : 'weeks'}`}
-          {p.archived ? ' · no longer in your plan' : ''}
+          {p.archived ? ' · not in your plan' : ''}
         </p>
       </header>
 
@@ -128,7 +128,11 @@ export function ExerciseDetail() {
           <section className="card">
             <h2 className="card-title">{p.bodyweight ? 'Total reps per week' : 'Volume per week'}</h2>
             <p className="card-note">
-              {p.bodyweight ? 'All reps over all sets.' : 'Weight × reps over all sets.'}
+              {p.bodyweight
+                ? 'All reps over all sets.'
+                : p.bodyLoad
+                  ? 'Weight × reps over all sets, your body weight included.'
+                  : 'Weight × reps over all sets.'}
             </p>
             <BarChart
               bars={bars}
@@ -235,7 +239,7 @@ export function ExerciseDetail() {
 
       {p.archived && (
         <section className="card">
-          <p className="muted">This exercise is no longer in your plan. Its history is kept until you delete it.</p>
+          <p className="muted">This exercise is not in your plan. Its history is kept until you delete it.</p>
           <button type="button" className="btn btn-danger-quiet" onClick={() => setConfirmDelete(true)}>
             <Icon name="trash" size={18} />
             Delete history

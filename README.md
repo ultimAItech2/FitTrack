@@ -4,8 +4,11 @@ A mobile-first web app for planning workouts, logging sets every week and watchi
 
 - **Plan** – 1 to 7 training days. Add, rename, reorder and delete days and exercises.
 - **Log** – each week, enter weight and reps for every set. Last week's numbers are shown and can be filled in with one tap. Earlier weeks can be opened and corrected.
-- **Progress** – a dashboard computed from the log: days trained, weekly volume, streak, new records, plain-language findings, and a trend per exercise. Each exercise has a detail page with estimated one-rep max, volume, records and full history.
-- **Settings** – kilograms or pounds, light or dark, backup export and import.
+  - A **suggestion** per exercise says whether to add weight or reps today.
+  - A **rest timer** starts when a set gets its reps.
+  - An exercise can be **swapped** for another one, or an extra one **added**, for a single workout without touching the plan.
+- **Progress** – a dashboard computed from the log: days trained, weekly volume, streak, new records, plain-language findings, and a trend per exercise. Each exercise has a detail page with estimated one-rep max, volume, records and full history. **Body weight** has its own page with a trend chart.
+- **Settings** – kilograms or pounds, light or dark, rest timer, backup export and import.
 
 ## Where the data lives
 
@@ -20,8 +23,15 @@ On iPhone, add the app to the Home Screen: Safari may clear the storage of ordin
 - Strength is the best set of the week converted to an estimated one-rep max with the Epley formula, `weight × (1 + reps / 30)`. Bodyweight exercises use the most reps in a set instead.
 - The trend compares the latest week with the most recent result at least four weeks older (or the first result when the history is shorter). Changes within ±1% count as steady.
 - A record is a week that beats every earlier week of the same exercise.
-- Exercises with the same name share one history, whichever day they are on.
+- Exercises with the same name share one history, whichever day they are on. That includes exercises swapped in or added for a single workout.
 - Weeks are ISO weeks, Monday to Sunday.
+
+## Suggestions, rest timer and body weight
+
+- **Suggestion.** Needs target reps that read as a number or a range ("8", "8–12"). It looks at the sets of the last time the exercise was logged: when every planned set reached the top of the range, it suggests more weight (2.5 kg or 5 lb; 1 kg or 2.5 lb up to 10 kg / 20 lb); when a set was below the bottom of the range, it says to stay until every set reaches it; otherwise it says to add a rep.
+- **Rest timer.** Starts when a set in the current week gets its reps, not when an earlier week is corrected. The default time is in Settings (90 seconds, or off) and each exercise can have its own. When the rest is over the bar turns blue and counts up, with a short tone (optional) and a vibration where the device supports them. While a rest counts down the app asks the phone to keep the screen on, because a locked phone pauses the page and nothing would sound. The app sends no notifications, so there is no alert when it is closed or the screen is off.
+- **Swapped and added exercises.** They are stored with the logged day, not in the plan. A stand-in counts as its planned exercise for "day done". A planned exercise can only be swapped while it has no sets logged that week, so nothing that was entered is ever hidden.
+- **Body weight.** One entry per calendar day. A set without a weight counts body weight × reps towards volume. For an exercise marked as a body weight exercise in the plan, the entered weight is added on top (a pull-up with 10 kg counts body weight + 10). Each week uses the latest entry up to the end of that week; weeks before the first entry use the first entry. Estimated one-rep max and records keep using the entered weight only.
 
 ## Design
 
@@ -46,6 +56,7 @@ The same app is wrapped as an Android app with [Capacitor](https://capacitorjs.c
 - **Distribution:** Google Play, internal testing track. Play installs and updates the app. Earlier versions were sideloaded APKs with an in-app updater; that was dropped because Play Protect flags self-updating apps from outside the store.
 - **Releasing:** every push to the default branch builds a signed Android App Bundle and publishes it as `FitTrack.aab` in a GitHub release (`android-v1.0.N`). Upload that file in the Play Console. Step-by-step answers for the console are in `docs/play-console.md`.
 - **Signing:** the GitHub build signs with the key in the repository secret `ANDROID_KEYSTORE_BASE64` (a base64-encoded PKCS12 keystore, alias `fittrack`). On Play this is the *upload key*; Google signs what it installs with its own app signing key.
+- **Permissions:** `INTERNET` (required by the Capacitor WebView; the app makes no requests) and `VIBRATE` (rest timer). Neither prompts the user.
 - **Data:** the app keeps its own data, separate from the browser version. Move data with **Settings → Export backup** and **Import backup**. In the app, Export backup opens the share sheet.
 - **Privacy policy:** `public/privacy.html`, served at `https://ultimaitech2.github.io/FitTrack/privacy.html`.
 

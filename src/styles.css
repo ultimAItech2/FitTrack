@@ -73,6 +73,8 @@
   /* Smallest comfortable tap target */
   --target: 2.75rem;
   --tabbar-h: 4rem;
+  /* Height of the rest timer bar, which sits on top of the tab bar while it runs */
+  --rest-h: 3.75rem;
 
   /* Light theme */
   --bg: #f1f5f9;
@@ -175,6 +177,11 @@ html {
   scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 1rem);
 }
 
+/* ...and clear of the rest timer while one is running. */
+html:has(.rest) {
+  scroll-padding-bottom: calc(var(--tabbar-h) + var(--rest-h) + env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -210,7 +217,8 @@ ul {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
@@ -225,6 +233,7 @@ label:has(input[type='checkbox']) {
 a,
 button,
 input,
+select,
 summary,
 label {
   touch-action: manipulation;
@@ -235,7 +244,7 @@ a {
   text-decoration: none;
 }
 
-:where(a, button, input, summary, [tabindex]):focus-visible {
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--primary-text);
   outline-offset: 2px;
 }
@@ -297,6 +306,10 @@ main:focus {
   gap: var(--space-md);
   padding: calc(env(safe-area-inset-top, 0px) + 20px) max(16px, env(safe-area-inset-right, 0px))
     calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 28px) max(16px, env(safe-area-inset-left, 0px));
+}
+
+.has-rest .page {
+  padding-bottom: calc(var(--tabbar-h) + var(--rest-h) + env(safe-area-inset-bottom, 0px) + 28px);
 }
 
 .page-head h1 {
@@ -440,7 +453,8 @@ main:focus {
 
 .card > .segmented,
 .card > .btn,
-.card > .stack {
+.card > .stack,
+.card > .form {
   margin-top: 12px;
 }
 
@@ -765,6 +779,11 @@ main:focus {
   font-weight: 600;
 }
 
+.chip-quiet {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
 .segmented {
   display: grid;
   grid-auto-flow: column;
@@ -917,6 +936,47 @@ main:focus {
   min-width: 0;
 }
 
+/* What to aim for today, worked out from last time and the target reps. */
+.next-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.next-step p {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.next-step > .icon {
+  color: var(--text-2);
+}
+
+.next-step.is-raise {
+  background: var(--primary-wash);
+  color: var(--primary-text);
+}
+
+.next-step.is-raise > .icon {
+  color: inherit;
+}
+
+.next-step .chip-btn {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.next-step .chip-btn:active:not(:disabled) {
+  background: var(--primary-press);
+}
+
 .sets {
   display: grid;
   gap: 8px;
@@ -1007,6 +1067,12 @@ main:focus {
   justify-content: space-between;
   gap: 10px;
   margin-top: 12px;
+}
+
+.log-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .verdict {
@@ -1255,6 +1321,91 @@ main:focus {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 12px;
+}
+
+/* Two equal fields side by side; they stack when the text is too large for that. */
+.field-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 12px;
+}
+
+.field-hint {
+  margin-top: -6px;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+/* iOS draws date fields as its own pill and ignores the width; this makes
+   them match the other fields. The phone's date picker still opens. */
+.field input[type='date'] {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+.field input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* A native select, so the phone shows its own list of options. */
+.field > .select {
+  position: relative;
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+.select select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 2.5rem 0 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.select select:focus-visible {
+  outline: 3px solid var(--primary-wash);
+  outline-offset: 0;
+  border-color: var(--primary);
+}
+
+.select .icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  translate: 0 -50%;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+/* Names to pick from while typing. */
+.suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.suggest .chip-btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.form > .check,
+.stack > .check {
+  margin-top: 0;
 }
 
 .stepper {
@@ -1525,6 +1676,139 @@ main:focus {
   font-variant-numeric: tabular-nums;
 }
 
+/* A flex row rather than the history grid, so date and weight can wrap at large text sizes. */
+.body-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  padding: 4px 0;
+}
+
+.body-history .history-week {
+  flex: 1 1 auto;
+}
+
+/* ---------- Rest timer ---------- */
+.rest {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 9;
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  /* Stays in place while the screen behind it changes, like the tab bar. */
+  view-transition-name: rest;
+  /* Lets the time and the buttons size themselves from the bar's width (cqi units). */
+  container-type: inline-size;
+}
+
+.rest-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--rest-h);
+  padding: 4px max(8px, env(safe-area-inset-right, 0px)) 4px max(16px, env(safe-area-inset-left, 0px));
+}
+
+.rest-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Follows the text size setting, but the time always stays on one line. */
+.rest-time {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-size: min(1.875rem, 11cqi);
+  line-height: 1.05;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rest .icon-btn {
+  width: min(var(--target), max(44px, 14cqi));
+}
+
+.rest .chip-btn {
+  white-space: nowrap;
+}
+
+/* The exercise name is a reminder only, so it may be cut short. */
+.rest-label {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rest-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0 solid;
+  background: var(--surface-2);
+  overflow: clip;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.rest-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.rest-progress::-webkit-progress-value {
+  background: var(--primary);
+  transition: inline-size 250ms linear;
+}
+
+.rest-progress::-moz-progress-bar {
+  background: var(--primary);
+}
+
+/* Time is up: the bar turns into a solid block of the brand colour. */
+.rest.is-over {
+  border-top-color: transparent;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.rest.is-over .rest-label,
+.rest.is-over .icon-btn {
+  color: var(--on-primary);
+}
+
+.rest.is-over .icon-btn:active {
+  background: var(--primary-press);
+}
+
+@media (hover: hover) {
+  .rest.is-over .icon-btn:hover {
+    background: var(--primary-press);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rest {
+    transition:
+      translate var(--dur-enter) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+
+  @starting-style {
+    .rest {
+      translate: 0 100%;
+    }
+  }
+}
+
 /* ---------- Screen transitions ---------- */
 /* Screens deeper in a tab slide in from the right, going back reverses it, and
    switching tabs cross-fades. The direction is set on <html data-nav> by App. */
@@ -1601,6 +1885,10 @@ main:focus {
   .sheet,
   .sheet::backdrop {
     transition-duration: 100ms;
+  }
+
+  .rest-progress::-webkit-progress-value {
+    transition: none;
   }
 
   :where(.btn, .chip-btn, .icon-btn, .row-card, .plan-item, .segmented button, .stepper button, .tab-icon):active {

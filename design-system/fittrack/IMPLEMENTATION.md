@@ -15,6 +15,9 @@
 - **Colours for text on surfaces.** Blue as text is `#1D4ED8` (light) / `#60A5FA` (dark); red is `#B91C1C` / `#FCA5A5`. Every text/background pair in the app measures at least 4.5:1 (3:1 for large text) in both themes.
 - **Green, for one job only.** The palette has no green. By the owner's choice it is kept for "improved" and "done" markers and nothing else: trend badges, the up icon in the findings list, "Beat last time", the volume change line, and the tick on a completed set or day. Solid `#22C55E` with `#0F172A` on top; as text `#166534` (light) / `#4ADE80` (dark).
 - **Motion tokens:** 120ms press, 200ms state change, 280ms enter, 180ms exit.
+- **Rest timer bar.** Sits on top of the tab bar on every screen while a rest runs: card colour with a thin blue progress line while counting down, a solid block of the accent blue once the time is up. Blue rather than green, because green stays reserved for "improved" and "done".
+- **Suggestion line in the log.** A muted block on the card; when it says to add weight it uses the blue wash with blue text (the same pair as the "saved" notice) and a solid blue chip for the suggested weight.
+- **Body weight change.** Shown in the neutral badge, never green or red: whether up or down is good depends on the person's goal.
 
 ## Deliberate differences
 

@@ -1,12 +1,17 @@
+import { isDateKey } from './bodyweight';
 import {
   emptyState,
   MAX_DAYS,
+  MAX_EXTRAS,
+  MAX_REST_SECONDS,
   sessionKey,
   type AppState,
   type ArchivedExercise,
+  type BodyWeightEntry,
   type Day,
   type Exercise,
   type Session,
+  type SessionExercise,
   type SetEntry,
 } from './types';
 import { isWeekKey } from './weeks';
@@ -25,13 +30,47 @@ function numberOrNull(v: unknown): number | null {
 function readExercise(raw: unknown): Exercise | null {
   if (!isObject(raw) || typeof raw.id !== 'string' || raw.id === '') return null;
   const sets = typeof raw.targetSets === 'number' ? Math.round(raw.targetSets) : 3;
-  return {
+  const exercise: Exercise = {
     id: raw.id,
     name: text(raw.name, 'Exercise'),
     targetSets: Math.min(12, Math.max(1, sets || 3)),
     targetReps: text(raw.targetReps),
     note: text(raw.note),
   };
+  const rest = readRest(raw.restSeconds);
+  if (rest !== null) exercise.restSeconds = rest;
+  if (raw.bodyweight === true) exercise.bodyweight = true;
+  return exercise;
+}
+
+function readRest(v: unknown): number | null {
+  const n = numberOrNull(v);
+  return n === null ? null : Math.min(MAX_REST_SECONDS, Math.round(n));
+}
+
+function readExtras(raw: unknown): SessionExercise[] {
+  if (!Array.isArray(raw)) return [];
+  const extras: SessionExercise[] = [];
+  const seen = new Set<string>();
+  for (const item of raw) {
+    const exercise = readExercise(item);
+    if (!exercise || seen.has(exercise.id) || extras.length >= MAX_EXTRAS) continue;
+    seen.add(exercise.id);
+    const replaces = isObject(item) && typeof item.replaces === 'string' && item.replaces !== '' ? item.replaces : null;
+    extras.push(replaces ? { ...exercise, replaces } : exercise);
+  }
+  return extras;
+}
+
+function readBodyWeights(raw: unknown): BodyWeightEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const byDate = new Map<string, number>();
+  for (const item of raw) {
+    if (!isObject(item) || !isDateKey(item.date)) continue;
+    const kg = numberOrNull(item.kg);
+    if (kg !== null && kg > 0 && kg <= 1000) byDate.set(item.date, kg);
+  }
+  return [...byDate.entries()].map(([date, kg]) => ({ date, kg })).sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function readDay(raw: unknown): Day | null {
@@ -59,13 +98,16 @@ function readSession(raw: unknown): Session | null {
       if (parsed.length > 0) entries[exerciseId] = parsed;
     }
   }
-  if (Object.keys(entries).length === 0) return null;
-  return {
+  const extras = readExtras(raw.extras);
+  if (Object.keys(entries).length === 0 && extras.length === 0) return null;
+  const session: Session = {
     weekKey: raw.weekKey,
     dayId: raw.dayId,
     updatedAt: text(raw.updatedAt, new Date(0).toISOString()),
     entries,
   };
+  if (extras.length > 0) session.extras = extras;
+  return session;
 }
 
 /**
@@ -101,13 +143,25 @@ export function parseState(raw: unknown): AppState {
     state.archived = raw.archived
       .filter(isObject)
       .filter((a) => typeof a.id === 'string' && a.id !== '')
-      .map((a): ArchivedExercise => ({ id: a.id as string, name: text(a.name, 'Exercise'), dayName: text(a.dayName) }));
+      .map(
+        (a): ArchivedExercise => ({
+          id: a.id as string,
+          name: text(a.name, 'Exercise'),
+          dayName: text(a.dayName),
+          ...(a.bodyweight === true ? { bodyweight: true } : {}),
+        }),
+      );
   }
+
+  state.bodyWeights = readBodyWeights(raw.bodyWeights);
 
   if (isObject(raw.settings)) {
     if (raw.settings.unit === 'kg' || raw.settings.unit === 'lb') state.settings.unit = raw.settings.unit;
     const theme = raw.settings.theme;
     if (theme === 'system' || theme === 'light' || theme === 'dark') state.settings.theme = theme;
+    const rest = readRest(raw.settings.restSeconds);
+    if (rest !== null) state.settings.restSeconds = rest;
+    if (typeof raw.settings.restSound === 'boolean') state.settings.restSound = raw.settings.restSound;
   }
   return state;
 }

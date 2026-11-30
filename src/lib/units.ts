@@ -17,6 +17,12 @@ export function formatWeight(kg: number, unit: Unit, decimals = 2): string {
   return String(Math.round(v * factor) / factor);
 }
 
+/** A change in weight with its sign and one decimal: "+0.8", "−1.2" (a real minus sign) or "0". */
+export function formatSignedWeight(kg: number, unit: Unit): string {
+  const value = Math.round(toDisplay(kg, unit) * 10) / 10;
+  return `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)}`;
+}
+
 const whole = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
 const oneDecimal = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
 

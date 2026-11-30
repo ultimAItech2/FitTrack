@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Icon } from '../components/Icon';
+import { RestSelect } from '../components/RestSelect';
+import { SetsStepper } from '../components/SetsStepper';
 import { ConfirmSheet, Sheet, useSheetDismiss } from '../components/Sheet';
 import { newId } from '../lib/ids';
 import { useStore } from '../lib/store';
@@ -28,12 +30,14 @@ function ExerciseEditor(props: EditorProps) {
 }
 
 function EditorForm({ day, exercise, onDelete }: EditorProps) {
-  const { dispatch } = useStore();
+  const { state, dispatch } = useStore();
   const dismiss = useSheetDismiss();
   const [name, setName] = useState(exercise?.name ?? '');
   const [sets, setSets] = useState(exercise?.targetSets ?? DEFAULT_SETS);
   const [reps, setReps] = useState(exercise?.targetReps ?? '');
   const [note, setNote] = useState(exercise?.note ?? '');
+  const [rest, setRest] = useState<number | null>(exercise?.restSeconds ?? null);
+  const [bodyweight, setBodyweight] = useState(exercise?.bodyweight === true);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -46,6 +50,8 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
       targetReps: reps.trim(),
       note: note.trim(),
     };
+    if (rest !== null) next.restSeconds = rest;
+    if (bodyweight) next.bodyweight = true;
     dispatch(
       exercise
         ? { type: 'updateExercise', dayId: day.id, exercise: next }
@@ -71,18 +77,7 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
         />
       </label>
       <div className="field-row">
-        <div className="field">
-          <span id="sets-label">Sets</span>
-          <div className="stepper" role="group" aria-labelledby="sets-label">
-            <button type="button" onClick={() => setSets((n) => Math.max(1, n - 1))} disabled={sets <= 1} aria-label="One set fewer">
-              −
-            </button>
-            <output aria-live="polite">{sets}</output>
-            <button type="button" onClick={() => setSets((n) => Math.min(12, n + 1))} disabled={sets >= 12} aria-label="One set more">
-              +
-            </button>
-          </div>
-        </div>
+        <SetsStepper value={sets} onChange={setSets} />
         <label className="field">
           <span>Target reps (optional)</span>
           <input
@@ -93,9 +88,13 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
             placeholder="e.g. 8–12"
             maxLength={12}
             autoComplete="off"
+            aria-describedby="reps-hint"
           />
         </label>
       </div>
+      <p className="field-hint" id="reps-hint">
+        With a target such as 8–12, the log tells you when it is time to add weight.
+      </p>
       <label className="field">
         <span>Note (optional)</span>
         <input
@@ -106,6 +105,14 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
           maxLength={120}
           autoComplete="off"
         />
+      </label>
+      <RestSelect label="Rest between sets" value={rest} onChange={setRest} defaultSeconds={state.settings.restSeconds} />
+      <label className="check">
+        <input type="checkbox" name="bodyweight" checked={bodyweight} onChange={(e) => setBodyweight(e.target.checked)} />
+        <span>
+          Body weight exercise, such as pull-ups or dips. Your body weight counts as load, and the weight you enter is
+          what you add on top.
+        </span>
       </label>
       <div className="sheet-actions">
         <button type="submit" className="btn btn-primary" disabled={!name.trim()}>

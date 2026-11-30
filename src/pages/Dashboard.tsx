@@ -14,9 +14,10 @@ import {
   type InsightKind,
   type Trend,
 } from '../lib/analysis';
+import { bodyWeightChange, dateKeyOf, dayIndex, relativeDay } from '../lib/bodyweight';
 import { useCurrentWeek, useStore } from '../lib/store';
-import type { Unit } from '../lib/types';
-import { formatCompact, formatInt, formatPct, formatWeight, toDisplay } from '../lib/units';
+import type { BodyWeightEntry, Unit } from '../lib/types';
+import { formatCompact, formatInt, formatPct, formatSignedWeight, formatWeight, toDisplay } from '../lib/units';
 import { relativeWeek, weekIndex, weekNumber, weekRange, weekShortDate } from '../lib/weeks';
 
 const INSIGHT_ICON: Record<InsightKind, IconName> = {
@@ -55,11 +56,52 @@ function ExerciseCard({ p, unit }: { p: ExerciseProgress; unit: Unit }) {
           {p.bodyweight
             ? `Best set ${last.maxReps} reps`
             : `${formatWeight(last.bestSet.weight, unit)} ${unit} × ${last.bestSet.reps}`}
-          {p.archived ? ' · archived' : ''}
+          {p.archived ? ' · not in plan' : ''}
         </span>
       </div>
       <Sparkline points={points} />
       <TrendBadge trend={trend} />
+    </Link>
+  );
+}
+
+const BODY_SPARK_ENTRIES = 12;
+
+/** Latest body weight with its recent course, or an invitation to start logging it. */
+function BodyWeightCard({ entries, unit }: { entries: BodyWeightEntry[]; unit: Unit }) {
+  const latest = entries[entries.length - 1];
+  if (!latest) {
+    return (
+      <section className="card">
+        <h2 className="card-title">Body weight</h2>
+        <p className="card-note">
+          Follow your weight over time. Once it is logged, pull-ups, dips and other sets without a weight count towards
+          your volume.
+        </p>
+        <Link viewTransition className="btn" to="/body">
+          Log body weight
+        </Link>
+      </section>
+    );
+  }
+  const change = bodyWeightChange(entries);
+  const points = entries.slice(-BODY_SPARK_ENTRIES).map((e) => ({ x: dayIndex(e.date), value: e.kg }));
+  return (
+    <Link viewTransition className="row-card" to="/body">
+      <div className="row-main">
+        <span className="row-title">Body weight</span>
+        <span className="row-sub">
+          {formatWeight(latest.kg, unit, 1)} {unit} · {relativeDay(latest.date, dateKeyOf(new Date())).toLowerCase()}
+        </span>
+      </div>
+      <Sparkline points={points} />
+      {/* Neutral on purpose: whether up or down is good depends on the goal. */}
+      {change && (
+        <span className="badge">
+          <span className="sr-only">Change </span>
+          {formatSignedWeight(change.deltaKg, unit)} {unit}
+        </span>
+      )}
     </Link>
   );
 }
@@ -119,6 +161,7 @@ export function Dashboard() {
             </>
           )}
         </section>
+        <BodyWeightCard entries={state.bodyWeights} unit={unit} />
       </>
     );
   }
@@ -213,7 +256,11 @@ export function Dashboard() {
 
       <section className="card">
         <h2 className="card-title">Weekly volume</h2>
-        <p className="card-note">Weight × reps over all sets, last 12 weeks. The lighter bar is this week, still in progress.</p>
+        <p className="card-note">
+          Weight × reps over all sets, last 12 weeks.
+          {state.bodyWeights.length > 0 ? ' Sets without a weight count your body weight.' : ''} The lighter bar is this
+          week, still in progress.
+        </p>
         <BarChart
           bars={bars}
           format={(v) => `${formatInt(v)} ${unit}`}
@@ -222,6 +269,8 @@ export function Dashboard() {
           ariaLabel={`Weekly volume for the last 12 weeks. This week ${volumeText(summary.volumeThisWeek)}`}
         />
       </section>
+
+      <BodyWeightCard entries={state.bodyWeights} unit={unit} />
 
       <section>
         <h2 className="section-title">Exercises</h2>

@@ -15,12 +15,14 @@ interface Props {
   xLabel: (x: number) => string;
   valueLabel: string;
   ariaLabel: string;
+  /** Heading of the first column in the table view. */
+  xHeading?: string;
 }
 
 const HEIGHT = 190;
 const M = { top: 10, right: 12, bottom: 24, left: 42 };
 
-export function LineChart({ points, format, formatTick, xLabel, valueLabel, ariaLabel }: Props) {
+export function LineChart({ points, format, formatTick, xLabel, valueLabel, ariaLabel, xHeading = 'Week' }: Props) {
   const [wrapRef, width] = useWidth<HTMLDivElement>();
   const plotW = Math.max(0, width - M.left - M.right);
   const plotH = HEIGHT - M.top - M.bottom;
@@ -102,7 +104,7 @@ export function LineChart({ points, format, formatTick, xLabel, valueLabel, aria
         <table>
           <thead>
             <tr>
-              <th scope="col">Week</th>
+              <th scope="col">{xHeading}</th>
               <th scope="col">{valueLabel}</th>
             </tr>
           </thead>

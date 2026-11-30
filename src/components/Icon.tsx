@@ -21,6 +21,7 @@ const PATHS = {
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01',
   download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
   upload: 'M12 16V5M7 9l5-5 5 5M5 20h14',
+  swap: 'M7 4 3 8l4 4M3 8h18M17 12l4 4-4 4M21 16H3',
 } as const;
 
 export type IconName = keyof typeof PATHS;

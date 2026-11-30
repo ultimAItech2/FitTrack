@@ -32,4 +32,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the rest timer vibrate when the rest is over. Granted at install, no prompt. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

@@ -1,4 +1,13 @@
-import { sessionKey, type AppState, type Day, type Session, type SetEntry } from './types';
+import { bodyWeightByWeek } from './bodyweight';
+import {
+  sessionKey,
+  type AppState,
+  type Day,
+  type Exercise,
+  type Session,
+  type SessionExercise,
+  type SetEntry,
+} from './types';
 import { weekIndex, weekKeyFromIndex } from './weeks';
 
 export interface CompleteSet {
@@ -26,6 +35,54 @@ export function nameKey(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
+interface Known {
+  id: string;
+  name: string;
+  /** Part of the current plan. */
+  planned: boolean;
+  bodyweight: boolean;
+}
+
+/** Every exercise that can have logged sets: the plan, archived ones and one-off exercises of single days. */
+function knownExercises(state: AppState): Known[] {
+  const out: Known[] = [];
+  for (const day of state.plan.days) {
+    for (const e of day.exercises) out.push({ id: e.id, name: e.name, planned: true, bodyweight: e.bodyweight === true });
+  }
+  for (const a of state.archived) out.push({ id: a.id, name: a.name, planned: false, bodyweight: a.bodyweight === true });
+  for (const session of Object.values(state.sessions)) {
+    for (const e of session.extras ?? []) {
+      out.push({ id: e.id, name: e.name, planned: false, bodyweight: e.bodyweight === true });
+    }
+  }
+  return out;
+}
+
+/** What is needed to turn a logged set into the weight that was actually moved. */
+export interface Loads {
+  /** Body weight in kilograms for a week, 0 when none is logged. */
+  bodyAt: (weekKey: string) => number;
+  /** Exercises whose entered weight comes on top of the body weight. */
+  onBody: Set<string>;
+}
+
+const NO_BODY: Loads = { bodyAt: () => 0, onBody: new Set() };
+
+export function loadsOf(state: AppState): Loads {
+  if (state.bodyWeights.length === 0) return NO_BODY;
+  const onBody = new Set<string>();
+  for (const e of knownExercises(state)) if (e.bodyweight) onBody.add(e.id);
+  return { bodyAt: bodyWeightByWeek(state.bodyWeights), onBody };
+}
+
+/**
+ * Body weight to count for a set: always for a set without weight, and for
+ * weighted sets of exercises marked as body weight exercises.
+ */
+function bodyShare(set: CompleteSet, body: number, onBody: boolean): number {
+  return onBody || set.weight === 0 ? body : 0;
+}
+
 export interface WeekStat {
   weekKey: string;
   index: number;
@@ -41,7 +98,8 @@ export interface WeekStat {
   totalReps: number;
 }
 
-export function weekStat(weekKey: string, sets: CompleteSet[]): WeekStat {
+/** `bodyVolume` is the part of the volume that comes from body weight, if any. */
+export function weekStat(weekKey: string, sets: CompleteSet[], bodyVolume = 0): WeekStat {
   let bestSet = sets[0];
   let bestE1rm = -1;
   let topWeight = -1;
@@ -74,7 +132,7 @@ export function weekStat(weekKey: string, sets: CompleteSet[]): WeekStat {
     topWeight,
     topWeightReps,
     maxReps,
-    volume,
+    volume: volume + bodyVolume,
     totalReps,
   };
 }
@@ -87,6 +145,8 @@ export interface ExerciseProgress {
   archived: boolean;
   /** Every logged set was without added weight, so reps are the measure. */
   bodyweight: boolean;
+  /** The volume includes body weight. */
+  bodyLoad: boolean;
   /** Weeks with at least one logged set, oldest first. */
   weeks: WeekStat[];
 }
@@ -102,32 +162,35 @@ interface Group {
   ids: Set<string>;
   archived: boolean;
   byWeek: Map<string, CompleteSet[]>;
+  bodyVolume: Map<string, number>;
 }
 
-/** One progress history per exercise name, plan order first, then archived ones. */
+/**
+ * One progress history per exercise name, plan order first, then the ones
+ * outside the plan (archived, or only ever done as a one-off).
+ */
 export function buildProgress(state: AppState): ExerciseProgress[] {
   const groups = new Map<string, Group>();
   const byId = new Map<string, Group>();
+  const loads = loadsOf(state);
 
-  const add = (id: string, name: string, archived: boolean) => {
-    const key = nameKey(name);
+  for (const e of knownExercises(state)) {
+    const key = nameKey(e.name);
     let group = groups.get(key);
     if (!group) {
-      group = { key, name, ids: new Set(), archived, byWeek: new Map() };
+      group = { key, name: e.name, ids: new Set(), archived: !e.planned, byWeek: new Map(), bodyVolume: new Map() };
       groups.set(key, group);
     }
-    if (!archived && group.archived) {
+    if (e.planned && group.archived) {
       group.archived = false;
-      group.name = name;
+      group.name = e.name;
     }
-    group.ids.add(id);
-    byId.set(id, group);
-  };
-
-  for (const day of state.plan.days) for (const e of day.exercises) add(e.id, e.name, false);
-  for (const a of state.archived) add(a.id, a.name, true);
+    group.ids.add(e.id);
+    byId.set(e.id, group);
+  }
 
   for (const session of Object.values(state.sessions)) {
+    const body = loads.bodyAt(session.weekKey);
     for (const [exerciseId, sets] of Object.entries(session.entries)) {
       const group = byId.get(exerciseId);
       const done = completeSets(sets);
@@ -135,12 +198,15 @@ export function buildProgress(state: AppState): ExerciseProgress[] {
       const list = group.byWeek.get(session.weekKey);
       if (list) list.push(...done);
       else group.byWeek.set(session.weekKey, done);
+      const onBody = loads.onBody.has(exerciseId);
+      const extra = done.reduce((sum, s) => sum + bodyShare(s, body, onBody) * s.reps, 0);
+      if (extra > 0) group.bodyVolume.set(session.weekKey, (group.bodyVolume.get(session.weekKey) ?? 0) + extra);
     }
   }
 
   const all = [...groups.values()].map((g): ExerciseProgress => {
     const weeks = [...g.byWeek.entries()]
-      .map(([weekKey, sets]) => weekStat(weekKey, sets))
+      .map(([weekKey, sets]) => weekStat(weekKey, sets, g.bodyVolume.get(weekKey)))
       .sort((a, b) => a.index - b.index);
     return {
       key: g.key,
@@ -148,6 +214,7 @@ export function buildProgress(state: AppState): ExerciseProgress[] {
       ids: [...g.ids],
       archived: g.archived,
       bodyweight: weeks.length > 0 && weeks.every((w) => w.topWeight === 0),
+      bodyLoad: g.bodyVolume.size > 0,
       weeks,
     };
   });
@@ -279,10 +346,13 @@ export function recordEvents(progress: ExerciseProgress[]): RecordEvent[] {
   return events.sort((a, b) => b.index - a.index);
 }
 
-export function sessionVolume(session: Session): number {
+/** Weight × reps over every set of the session, body weight included where it applies. */
+export function sessionVolume(session: Session, loads: Loads = NO_BODY): number {
+  const body = loads.bodyAt(session.weekKey);
   let total = 0;
-  for (const sets of Object.values(session.entries)) {
-    for (const s of completeSets(sets)) total += s.weight * s.reps;
+  for (const [exerciseId, sets] of Object.entries(session.entries)) {
+    const onBody = loads.onBody.has(exerciseId);
+    for (const s of completeSets(sets)) total += (s.weight + bodyShare(s, body, onBody)) * s.reps;
   }
   return total;
 }
@@ -292,9 +362,34 @@ export function sessionTrained(session: Session | undefined): boolean {
   return Object.values(session.entries).some((sets) => completeSets(sets).length > 0);
 }
 
+export interface Slot {
+  exercise: Exercise | SessionExercise;
+  /** The planned exercise this one is done instead of. */
+  replaces?: Exercise;
+  /** Belongs to this logged day only, not to the plan. */
+  extra: boolean;
+}
+
+/**
+ * What a day consists of in one particular week: the planned exercises in
+ * order, each possibly swapped for another one, then the ones added on the spot.
+ */
+export function sessionSlots(day: Day, session: Session | undefined): Slot[] {
+  const extras = session?.extras ?? [];
+  const used = new Set<string>();
+  const slots: Slot[] = day.exercises.map((planned) => {
+    const swap = extras.find((x) => x.replaces === planned.id && !used.has(x.id));
+    if (!swap) return { exercise: planned, extra: false };
+    used.add(swap.id);
+    return { exercise: swap, replaces: planned, extra: true };
+  });
+  for (const x of extras) if (!used.has(x.id)) slots.push({ exercise: x, extra: true });
+  return slots;
+}
+
 export interface DayStatus {
   status: 'open' | 'partial' | 'done';
-  /** Exercises of the day with at least one logged set. */
+  /** Planned exercises of the day (or their stand-ins) with at least one logged set. */
   done: number;
   total: number;
   volume: number;
@@ -302,10 +397,13 @@ export interface DayStatus {
 
 export function dayStatus(state: AppState, weekKey: string, day: Day): DayStatus {
   const session = state.sessions[sessionKey(weekKey, day.id)];
-  const done = day.exercises.filter((e) => completeSets(session?.entries[e.id]).length > 0).length;
-  const total = day.exercises.length;
-  const status = done === 0 ? 'open' : done >= total ? 'done' : 'partial';
-  return { status, done, total, volume: session ? sessionVolume(session) : 0 };
+  const logged = (slot: Slot) => completeSets(session?.entries[slot.exercise.id]).length > 0;
+  const slots = sessionSlots(day, session);
+  const planned = slots.filter((slot) => !slot.extra || slot.replaces);
+  const done = planned.filter(logged).length;
+  const total = planned.length;
+  const status = total > 0 && done >= total ? 'done' : slots.some(logged) ? 'partial' : 'open';
+  return { status, done, total, volume: session ? sessionVolume(session, loadsOf(state)) : 0 };
 }
 
 export interface WeekVolume {
@@ -335,6 +433,7 @@ const CHART_WEEKS = 12;
 
 export function summarize(state: AppState, currentWeek: string): Summary {
   const current = weekIndex(currentWeek);
+  const loads = loadsOf(state);
   const byIndex = new Map<number, { volume: number; sessions: number }>();
   let totalSessions = 0;
   for (const session of Object.values(state.sessions)) {
@@ -342,7 +441,7 @@ export function summarize(state: AppState, currentWeek: string): Summary {
     totalSessions++;
     const index = weekIndex(session.weekKey);
     const bucket = byIndex.get(index) ?? { volume: 0, sessions: 0 };
-    bucket.volume += sessionVolume(session);
+    bucket.volume += sessionVolume(session, loads);
     bucket.sessions++;
     byIndex.set(index, bucket);
   }
@@ -357,8 +456,8 @@ export function summarize(state: AppState, currentWeek: string): Summary {
     daysDone++;
     const before = state.sessions[sessionKey(lastWeek, day.id)];
     if (before && sessionTrained(before)) {
-      sameDaysNow += sessionVolume(now);
-      sameDaysBefore += sessionVolume(before);
+      sameDaysNow += sessionVolume(now, loads);
+      sameDaysBefore += sessionVolume(before, loads);
     }
   }
 
@@ -400,17 +499,12 @@ export interface LastPerformance {
 
 /** The most recent earlier week in which this exercise (or one with the same name) was logged. */
 export function lastPerformance(state: AppState, exerciseId: string, beforeWeek: string): LastPerformance | null {
-  let name: string | undefined;
-  for (const day of state.plan.days) {
-    for (const e of day.exercises) if (e.id === exerciseId) name = e.name;
-  }
+  const known = knownExercises(state);
+  const name = known.find((e) => e.id === exerciseId)?.name;
   if (name === undefined) return null;
   const key = nameKey(name);
   const ids = new Set<string>([exerciseId]);
-  for (const day of state.plan.days) {
-    for (const e of day.exercises) if (nameKey(e.name) === key) ids.add(e.id);
-  }
-  for (const a of state.archived) if (nameKey(a.name) === key) ids.add(a.id);
+  for (const e of known) if (nameKey(e.name) === key) ids.add(e.id);
 
   const before = weekIndex(beforeWeek);
   let best: { index: number; own: boolean; weekKey: string; sets: CompleteSet[] } | null = null;
@@ -427,6 +521,38 @@ export function lastPerformance(state: AppState, exerciseId: string, beforeWeek:
     }
   }
   return best ? { weekKey: best.weekKey, sets: best.sets } : null;
+}
+
+/** A starting point for an exercise picked by name. */
+export interface Template {
+  name: string;
+  /** Part of the current plan. */
+  planned: boolean;
+  /** Missing when only the name is known (archived exercises). */
+  targetSets?: number;
+  targetReps?: string;
+  restSeconds?: number;
+  bodyweight?: boolean;
+}
+
+/** Every exercise name the app has seen, once each, plan first. Used to suggest names while typing. */
+export function exerciseTemplates(state: AppState): Template[] {
+  const byKey = new Map<string, Template>();
+  const add = (e: Pick<Exercise, 'name'> & Partial<Exercise>, planned: boolean) => {
+    const key = nameKey(e.name);
+    if (key === '' || byKey.has(key)) return;
+    const template: Template = { name: e.name, planned };
+    if (e.targetSets !== undefined) template.targetSets = e.targetSets;
+    if (e.targetReps !== undefined) template.targetReps = e.targetReps;
+    if (e.restSeconds !== undefined) template.restSeconds = e.restSeconds;
+    if (e.bodyweight) template.bodyweight = true;
+    byKey.set(key, template);
+  };
+  for (const day of state.plan.days) for (const e of day.exercises) add(e, true);
+  const sessions = Object.values(state.sessions).sort((a, b) => weekIndex(b.weekKey) - weekIndex(a.weekKey));
+  for (const session of sessions) for (const e of session.extras ?? []) add(e, false);
+  for (const a of state.archived) add(a, false);
+  return [...byKey.values()];
 }
 
 export type InsightKind = 'record' | 'up' | 'stall' | 'down' | 'info';

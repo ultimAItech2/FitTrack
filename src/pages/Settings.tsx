@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { RestSelect } from '../components/RestSelect';
 import { ConfirmSheet } from '../components/Sheet';
 import { sessionTrained } from '../lib/analysis';
 import { BackupError, parseBackup, serialize } from '../lib/backup';
@@ -133,6 +134,30 @@ export function SettingsPage() {
       </section>
 
       <section className="card">
+        <h2 className="card-title">Rest timer</h2>
+        <p className="card-note">
+          Starts when you enter the reps of a set in this week's log, and counts down above the tab bar. An exercise can
+          have its own time in the plan.
+        </p>
+        <div className="stack">
+          <RestSelect
+            label="Rest between sets"
+            value={state.settings.restSeconds}
+            onChange={(seconds) => dispatch({ type: 'setSettings', settings: { restSeconds: seconds ?? 0 } })}
+          />
+          <label className="check">
+            <input
+              type="checkbox"
+              name="rest-sound"
+              checked={state.settings.restSound}
+              onChange={(e) => dispatch({ type: 'setSettings', settings: { restSound: e.target.checked } })}
+            />
+            <span>Play a short tone when the rest is over. The phone also vibrates where it can.</span>
+          </label>
+        </div>
+      </section>
+
+      <section className="card">
         <h2 className="card-title">Backup</h2>
         <p className="card-note">
           Your data lives only in this {isNative ? 'app' : 'browser'} on this device: {state.plan.days.length}{' '}
@@ -183,7 +208,7 @@ export function SettingsPage() {
 
       <section className="card">
         <h2 className="card-title">Delete everything</h2>
-        <p className="card-note">Removes your plan and every logged workout from this device.</p>
+        <p className="card-note">Removes your plan, every logged workout and your body weight entries from this device.</p>
         <button type="button" className="btn btn-danger-quiet" onClick={() => setConfirmReset(true)}>
           <Icon name="trash" size={18} />
           Delete all data
@@ -207,7 +232,7 @@ export function SettingsPage() {
       {confirmReset && (
         <ConfirmSheet
           title="Delete all data?"
-          message="Your plan and all logged workouts will be removed from this device. This cannot be undone. Export a backup first if you might want them back."
+          message="Your plan, all logged workouts and your body weight entries will be removed from this device. This cannot be undone. Export a backup first if you might want them back."
           confirmLabel="Delete everything"
           onClose={() => setConfirmReset(false)}
           onConfirm={() => {

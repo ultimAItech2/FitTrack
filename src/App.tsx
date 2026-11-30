@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { Icon, type IconName } from './components/Icon';
+import { RestBar } from './components/RestBar';
+import { useRestTimer } from './lib/rest';
 import { useStore } from './lib/store';
 
 const TABS: { to: string; label: string; icon: IconName }[] = [
@@ -13,11 +15,12 @@ const TABS: { to: string; label: string; icon: IconName }[] = [
 /** How deep a screen sits below its tab: tab roots are 1, their sub-screens 2. */
 function depth(pathname: string): number {
   const parts = pathname.split('/').filter(Boolean);
-  return parts[0] === 'exercise' || (parts[0] === 'log' && parts.length >= 3) ? 2 : 1;
+  return parts[0] === 'exercise' || parts[0] === 'body' || (parts[0] === 'log' && parts.length >= 3) ? 2 : 1;
 }
 
 export function App() {
   const { saveFailed } = useStore();
+  const resting = useRestTimer().rest !== null;
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
   const previous = useRef(pathname);
@@ -43,7 +46,7 @@ export function App() {
   }, [pathname, navigationType]);
 
   return (
-    <div className="app">
+    <div className={resting ? 'app has-rest' : 'app'}>
       {saveFailed && (
         <p className="banner" role="alert">
           Your last change could not be saved. The phone's storage may be full or blocked.
@@ -52,6 +55,7 @@ export function App() {
       <main className="page" ref={main} tabIndex={-1}>
         <Outlet />
       </main>
+      <RestBar />
       <nav className="tabbar" aria-label="Main">
         {TABS.map((tab) => (
           <NavLink key={tab.to} to={tab.to} end={tab.to === '/'} className="tab" viewTransition>

@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { createHashRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { App } from './App';
 import { initNative } from './lib/native';
+import { RestTimerProvider } from './lib/rest';
 import { StoreProvider } from './lib/store';
+import { BodyWeightPage } from './pages/BodyWeight';
 import { Dashboard } from './pages/Dashboard';
 import { ExerciseDetail } from './pages/ExerciseDetail';
 import { Log } from './pages/Log';
@@ -32,6 +34,7 @@ const router = createHashRouter([
     children: [
       { path: '/', element: <Dashboard /> },
       { path: '/exercise/:key', element: <ExerciseDetail /> },
+      { path: '/body', element: <BodyWeightPage /> },
       { path: '/log', element: <Log /> },
       { path: '/log/:weekKey', element: <Log /> },
       { path: '/log/:weekKey/:dayId', element: <LogDay /> },
@@ -45,7 +48,9 @@ const router = createHashRouter([
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>
-      <RouterProvider router={router} />
+      <RestTimerProvider>
+        <RouterProvider router={router} />
+      </RestTimerProvider>
     </StoreProvider>
   </StrictMode>,
 );
