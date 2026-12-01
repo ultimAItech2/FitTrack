@@ -43,4 +43,4 @@ For later versions only steps 3, 5 and 7 are needed. Play rejects a bundle whose
 
 ## App category (only if a store listing is requested)
 
-Health & Fitness. Short description: "Plan workouts, log sets each week and track your progress." Contact email: your own choice.
+Health & Fitness. The store listing text (English and German, within Play's length limits) is in `docs/play-store-listing.md`. Contact email: your own choice.
