@@ -121,7 +121,12 @@ final class RestTimerNotifications {
             .setCategory(Notification.CATEGORY_STOPWATCH);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) builder.setChronometerCountDown(true);
         // Android 16: ask to show as a Live Update (status bar chip, top of the lock screen).
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) builder.setRequestPromotedOngoing(true);
+        // This is Notification.EXTRA_REQUEST_PROMOTED_ONGOING. The constant and
+        // Builder.setRequestPromotedOngoing() only exist from SDK 36.1; the project
+        // compiles against 36, so the extra is set by its value. Older Android ignores it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+            builder.getExtras().putBoolean("android.requestPromotedOngoing", true);
+        }
         return builder.build();
     }
 
