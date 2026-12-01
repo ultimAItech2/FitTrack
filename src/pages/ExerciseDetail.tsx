@@ -4,11 +4,30 @@ import { BarChart, type Bar } from '../components/BarChart';
 import { Icon } from '../components/Icon';
 import { LineChart, type Point } from '../components/LineChart';
 import { ConfirmSheet } from '../components/Sheet';
-import { buildProgress, metric, recordsOf, trendOf, type WeekStat } from '../lib/analysis';
+import { buildProgress, metric, recordsOf, trendOf, weekOverWeek, type WeekChange, type WeekStat } from '../lib/analysis';
 import { useCurrentWeek, useStore } from '../lib/store';
-import { formatCompact, formatInt, formatWeight, toDisplay } from '../lib/units';
+import { formatCompact, formatInt, formatPct, formatWeight, toDisplay } from '../lib/units';
 import { relativeWeek, weekIndex, weekKeyFromIndex, weekLongDate, weekNumber, weekRange, weekShortDate } from '../lib/weeks';
 import { TrendBadge } from './Dashboard';
+
+/** "+2.5 kg (+3.1%)", "−2 reps (−10%)" or "Same". */
+function ChangeCell({ row, bodyweight, unit }: { row: WeekChange; bodyweight: boolean; unit: 'kg' | 'lb' }) {
+  if (row.change === null) return <span className="muted">First week</span>;
+  const dir = row.change > 0 ? 'up' : row.change < 0 ? 'down' : 'flat';
+  const amount = bodyweight
+    ? `${Math.abs(row.change)} ${Math.abs(row.change) === 1 ? 'rep' : 'reps'}`
+    : `${formatWeight(Math.abs(row.change), unit)} ${unit}`;
+  const sign = row.change > 0 ? '+' : row.change < 0 ? '−' : '';
+  return (
+    <span className={`wow-change${dir === 'up' ? ' is-up' : dir === 'down' ? ' is-down' : ''}`}>
+      <Icon name={dir === 'up' ? 'trendUp' : dir === 'down' ? 'trendDown' : 'flat'} size={14} />
+      <span className="sr-only">{dir === 'up' ? 'Up' : dir === 'down' ? 'Down' : 'No change'} </span>
+      {dir === 'flat' ? 'Same' : `${sign}${amount}`}
+      {row.changePct !== null && dir !== 'flat' && <span className="wow-pct"> ({sign}{formatPct(row.changePct)})</span>}
+      {row.gap !== null && row.gap > 1 && <span className="wow-gap"> · {row.gap} wks</span>}
+    </span>
+  );
+}
 
 const RANGES = [
   { id: '8w', label: '8 weeks', weeks: 8 },
@@ -65,6 +84,13 @@ export function ExerciseDetail() {
     value: p.bodyweight ? w.maxReps : Math.round(toDisplay(metric(p, w), unit) * 10) / 10,
   }));
 
+  const changes = weekOverWeek(p).filter((c) => c.index >= from);
+  const heaviestPoints: Point[] = changes.map((c) => ({
+    x: c.index,
+    caption: `${relativeWeek(c.weekKey, currentWeek)} · ${weekRange(c.weekKey)}`,
+    value: p.bodyweight ? c.value : Math.round(toDisplay(c.value, unit) * 100) / 100,
+  }));
+
   const byIndex = new Map(weeks.map((w) => [w.index, w]));
   const bars: Bar[] = [];
   if (weeks.length > 0) {
@@ -108,6 +134,51 @@ export function ExerciseDetail() {
         </section>
       ) : (
         <>
+          <section className="card">
+            <h2 className="card-title">{p.bodyweight ? 'Most reps, week over week' : 'Heaviest set, week over week'}</h2>
+            <p className="card-note">
+              {p.bodyweight
+                ? 'Most reps in one set each week, and the change from the previous week you did this exercise.'
+                : 'The heaviest weight you lifted each week, and the change from the previous week you did this exercise.'}
+            </p>
+            <LineChart
+              points={heaviestPoints}
+              format={(v) => (p.bodyweight ? `${v} reps` : `${v} ${unit}`)}
+              formatTick={(v) => String(v)}
+              xLabel={(x) => weekShortDate(weekKeyFromIndex(x))}
+              valueLabel={p.bodyweight ? 'Most reps' : `Heaviest (${unit})`}
+              ariaLabel={`${p.bodyweight ? 'Most reps' : 'Heaviest weight'} per week for ${p.name}`}
+            />
+            <table className="table wow-table">
+              <thead>
+                <tr>
+                  <th scope="col">Week</th>
+                  <th scope="col">{p.bodyweight ? 'Most reps' : 'Heaviest'}</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                {changes.toReversed().map((c) => (
+                  <tr key={c.weekKey}>
+                    <td>
+                      Week {weekNumber(c.weekKey)}
+                      <small className="wow-date">{weekShortDate(c.weekKey)}</small>
+                    </td>
+                    <td>
+                      {p.bodyweight ? `${c.value} reps` : `${formatWeight(c.value, unit)}\u00a0${unit}\u00a0×\u00a0${c.reps}`}
+                    </td>
+                    <td>
+                      <ChangeCell row={c} bodyweight={p.bodyweight} unit={unit} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {changes.some((c) => c.gap !== null && c.gap > 1) && (
+              <p className="card-note">“2 wks” means the previous time was two weeks earlier.</p>
+            )}
+          </section>
+
           <section className="card">
             <h2 className="card-title">{p.bodyweight ? 'Best set' : 'Estimated 1-rep max'}</h2>
             <p className="card-note">

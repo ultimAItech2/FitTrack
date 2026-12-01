@@ -658,3 +658,110 @@ export function buildInsights(
 
   return out;
 }
+
+// ---------- Week over week, per exercise ----------
+
+export interface WeekChange {
+  weekKey: string;
+  index: number;
+  /** Heaviest weight that week (kg), or the most reps in a set for bodyweight exercises. */
+  value: number;
+  /** Reps done at that weight; equal to `value` for bodyweight exercises. */
+  reps: number;
+  /** Against the previous week this exercise was logged. Null for the first logged week. */
+  change: number | null;
+  /** The same change in percent; null when there is nothing to compare with. */
+  changePct: number | null;
+  /** Weeks since that previous logged week (1 = the week before). */
+  gap: number | null;
+}
+
+/** Heaviest set per logged week and how it changed from the previous logged week, oldest first. */
+export function weekOverWeek(p: ExerciseProgress): WeekChange[] {
+  return p.weeks.map((w, i) => {
+    const value = p.bodyweight ? w.maxReps : w.topWeight;
+    const reps = p.bodyweight ? w.maxReps : w.topWeightReps;
+    const prev = p.weeks[i - 1];
+    if (!prev) return { weekKey: w.weekKey, index: w.index, value, reps, change: null, changePct: null, gap: null };
+    const before = p.bodyweight ? prev.maxReps : prev.topWeight;
+    const change = value - before;
+    return {
+      weekKey: w.weekKey,
+      index: w.index,
+      value,
+      reps,
+      change,
+      changePct: before > 0 ? (change / before) * 100 : null,
+      gap: w.index - prev.index,
+    };
+  });
+}
+
+// ---------- Volume per workout day ----------
+
+export interface WorkoutVolume {
+  dayId: string;
+  /** The day's name in the plan, or "Workout" for a day no longer in it. */
+  dayName: string;
+  weekKey: string;
+  volume: number;
+  /** The same day the last time it was trained before this week. */
+  previous: { weekKey: string; volume: number } | null;
+  /** Change against `previous` in percent. */
+  changePct: number | null;
+}
+
+function dayNames(state: AppState): Map<string, { name: string; order: number }> {
+  return new Map(state.plan.days.map((d, i) => [d.id, { name: d.name, order: i }]));
+}
+
+function workoutVolume(state: AppState, session: Session, loads: Loads): WorkoutVolume {
+  const volume = sessionVolume(session, loads);
+  const index = weekIndex(session.weekKey);
+  let previous: Session | null = null;
+  for (const other of Object.values(state.sessions)) {
+    if (other.dayId !== session.dayId || !sessionTrained(other)) continue;
+    const i = weekIndex(other.weekKey);
+    if (i < index && (!previous || i > weekIndex(previous.weekKey))) previous = other;
+  }
+  const before = previous ? sessionVolume(previous, loads) : 0;
+  return {
+    dayId: session.dayId,
+    dayName: dayNames(state).get(session.dayId)?.name ?? 'Workout',
+    weekKey: session.weekKey,
+    volume,
+    previous: previous ? { weekKey: previous.weekKey, volume: before } : null,
+    changePct: previous && before > 0 ? ((volume - before) / before) * 100 : null,
+  };
+}
+
+/**
+ * The most recent workout: the latest week with a logged set, and within it
+ * the day changed last. Correcting an older week does not make it "latest".
+ */
+export function lastWorkout(state: AppState): WorkoutVolume | null {
+  const names = dayNames(state);
+  let latest: Session | null = null;
+  const rank = (s: Session) => [weekIndex(s.weekKey), Date.parse(s.updatedAt) || 0, names.get(s.dayId)?.order ?? -1];
+  for (const session of Object.values(state.sessions)) {
+    if (!sessionTrained(session)) continue;
+    if (!latest) {
+      latest = session;
+      continue;
+    }
+    const [a, b] = [rank(session), rank(latest)];
+    const newer = a[0] !== b[0] ? a[0] > b[0] : a[1] !== b[1] ? a[1] > b[1] : a[2] > b[2];
+    if (newer) latest = session;
+  }
+  return latest ? workoutVolume(state, latest, loadsOf(state)) : null;
+}
+
+/** Every day trained in a week with its volume, in plan order; days no longer planned last. */
+export function workoutsInWeek(state: AppState, weekKey: string): WorkoutVolume[] {
+  const names = dayNames(state);
+  const loads = loadsOf(state);
+  return Object.values(state.sessions)
+    .filter((s) => s.weekKey === weekKey && sessionTrained(s))
+    .sort((a, b) => (names.get(a.dayId)?.order ?? 99) - (names.get(b.dayId)?.order ?? 99))
+    .map((s) => workoutVolume(state, s, loads));
+}

@@ -7,7 +7,7 @@ A mobile-first web app for planning workouts, logging sets every week and watchi
   - A **suggestion** per exercise says whether to add weight or reps today.
   - A **rest timer** starts when a set gets its reps.
   - An exercise can be **swapped** for another one, or an extra one **added**, for a single workout without touching the plan.
-- **Progress** – a dashboard computed from the log: days trained, weekly volume, streak, new records, plain-language findings, and a trend per exercise. Each exercise has a detail page with estimated one-rep max, volume, records and full history. **Body weight** has its own page with a trend chart.
+- **Progress** – a dashboard computed from the log: days trained, the volume of the last workout against the same day last time, weekly volume with a per-day breakdown of this week, streak, new records, plain-language findings, and a trend per exercise. Each exercise has a detail page with the heaviest set week over week, estimated one-rep max, volume, records and full history. **Body weight** has its own page with a trend chart.
 - **Settings** – kilograms or pounds, light or dark, rest timer, backup export and import.
 
 ## Where the data lives
@@ -21,6 +21,8 @@ On iPhone, add the app to the Home Screen: Safari may clear the storage of ordin
 - A set counts once it has reps. An empty weight is read as bodyweight.
 - Volume is weight × reps, summed over sets.
 - Strength is the best set of the week converted to an estimated one-rep max with the Epley formula, `weight × (1 + reps / 30)`. Bodyweight exercises use the most reps in a set instead.
+- **Week over week** (exercise page): the heaviest weight of each logged week (the most reps in a set for bodyweight exercises) and its change in kg and % from the previous week the exercise was logged; a gap of more than one week is shown as "· 2 wks".
+- **Workout volume** (dashboard): the "Last workout" tile is the most recent workout day (latest week, then the day changed last; correcting an older week doesn't count) compared with the same day the last time it was trained. Under the weekly chart, each day trained this week is listed with its volume and the same comparison.
 - The trend compares the latest week with the most recent result at least four weeks older (or the first result when the history is shorter). Changes within ±1% count as steady.
 - A record is a week that beats every earlier week of the same exercise.
 - Exercises with the same name share one history, whichever day they are on. That includes exercises swapped in or added for a single workout.

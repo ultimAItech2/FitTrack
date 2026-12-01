@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  lastWorkout,
+  weekOverWeek,
+  workoutsInWeek,
   buildInsights,
   buildProgress,
   dayStatus,
@@ -438,3 +441,78 @@ describe('one-off exercises', () => {
   });
 });
 
+
+describe('weekOverWeek', () => {
+  it('compares the heaviest set with the previous logged week', () => {
+    let s = plan();
+    s = log(s, 3, 'push', 'bench', [set(80, 8), set(80, 7)]);
+    s = log(s, 2, 'push', 'bench', [set(82.5, 6), set(80, 8)]);
+    s = log(s, 0, 'push', 'bench', [set(80, 10)]);
+    const rows = weekOverWeek(find(s, 'bench press'));
+    expect(rows.map((r) => [r.value, r.reps, r.change, r.gap])).toEqual([
+      [80, 8, null, null],
+      [82.5, 6, 2.5, 1],
+      [80, 10, -2.5, 2],
+    ]);
+    expect(rows[1].changePct).toBeCloseTo(3.125, 5);
+    expect(rows[2].changePct).toBeCloseTo(-3.03, 2);
+  });
+
+  it('uses the most reps for bodyweight exercises', () => {
+    let s = plan();
+    s = log(s, 1, 'push', 'dips', [set(null, 10), set(null, 8)]);
+    s = log(s, 0, 'push', 'dips', [set(null, 12)]);
+    const rows = weekOverWeek(find(s, 'dips'));
+    expect(rows.map((r) => [r.value, r.change])).toEqual([
+      [10, null],
+      [12, 2],
+    ]);
+    expect(rows[1].changePct).toBeCloseTo(20, 5);
+  });
+
+  it('reports no change for an unchanged weight', () => {
+    let s = plan();
+    s = log(s, 1, 'legs', 'squat', [set(100, 5)]);
+    s = log(s, 0, 'legs', 'squat', [set(100, 6)]);
+    expect(weekOverWeek(find(s, 'squat'))[1]).toMatchObject({ change: 0, changePct: 0, reps: 6 });
+  });
+});
+
+describe('workout volume per day', () => {
+  const at = (s: AppState, weeksAgo: number, dayId: string, exerciseId: string, sets: SetEntry[], time: string) =>
+    reducer(s, { type: 'setSets', weekKey: addWeeks(NOW, -weeksAgo), dayId, exerciseId, sets, at: time });
+
+  it('finds the most recent workout and compares it with the same day before', () => {
+    let s = plan();
+    s = at(s, 2, 'legs', 'squat', [set(100, 10)], '2026-11-12T10:00:00Z'); // 1000
+    s = at(s, 1, 'push', 'bench', [set(80, 10)], '2026-11-20T10:00:00Z'); // 800
+    s = at(s, 0, 'legs', 'squat', [set(110, 10)], '2026-11-26T10:00:00Z'); // 1100
+    s = at(s, 0, 'push', 'bench', [set(85, 10)], '2026-11-24T10:00:00Z'); // 850
+    const last = lastWorkout(s)!;
+    expect(last).toMatchObject({ dayId: 'legs', dayName: 'Legs', weekKey: NOW, volume: 1100 });
+    expect(last.previous).toEqual({ weekKey: addWeeks(NOW, -2), volume: 1000 });
+    expect(last.changePct).toBeCloseTo(10, 5);
+  });
+
+  it('does not treat a correction to an older week as the latest workout', () => {
+    let s = plan();
+    s = at(s, 0, 'push', 'bench', [set(85, 10)], '2026-11-24T10:00:00Z');
+    s = at(s, 3, 'legs', 'squat', [set(100, 5)], '2026-11-28T10:00:00Z');
+    expect(lastWorkout(s)).toMatchObject({ dayId: 'push', previous: null, changePct: null });
+  });
+
+  it('lists the days trained in a week in plan order', () => {
+    let s = plan();
+    s = at(s, 1, 'push', 'bench', [set(80, 10)], '2026-11-20T10:00:00Z');
+    s = at(s, 0, 'legs', 'squat', [set(100, 10)], '2026-11-24T10:00:00Z');
+    s = at(s, 0, 'push', 'bench', [set(88, 10)], '2026-11-26T10:00:00Z');
+    const days = workoutsInWeek(s, NOW);
+    expect(days.map((d) => [d.dayName, d.volume, d.previous?.volume ?? null])).toEqual([
+      ['Push', 880, 800],
+      ['Legs', 1000, null],
+    ]);
+    expect(days[0].changePct).toBeCloseTo(10, 5);
+    expect(workoutsInWeek(s, addWeeks(NOW, -5))).toEqual([]);
+    expect(lastWorkout(plan())).toBeNull();
+  });
+});

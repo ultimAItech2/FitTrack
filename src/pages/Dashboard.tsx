@@ -6,10 +6,12 @@ import { Sparkline } from '../components/Sparkline';
 import {
   buildInsights,
   buildProgress,
+  lastWorkout,
   metric,
   recordEvents,
   summarize,
   trendOf,
+  workoutsInWeek,
   type ExerciseProgress,
   type InsightKind,
   type Trend,
@@ -113,6 +115,8 @@ export function Dashboard() {
 
   const progress = useMemo(() => buildProgress(state), [state]);
   const summary = useMemo(() => summarize(state, currentWeek), [state, currentWeek]);
+  const latest = useMemo(() => lastWorkout(state), [state]);
+  const thisWeekDays = useMemo(() => workoutsInWeek(state, currentWeek), [state, currentWeek]);
   const insights = useMemo(
     () => buildInsights(progress, summary, (kg) => `${formatWeight(kg, unit)} ${unit}`),
     [progress, summary, unit],
@@ -173,7 +177,17 @@ export function Dashboard() {
     value: toDisplay(w.volume, unit),
     soft: w.weekKey === currentWeek,
   }));
-  const delta = summary.likeForLikePct;
+  /** "+10% vs last time", with the direction in an icon too. */
+  const changeLine = (pct: number | null, previous: { weekKey: string } | null) =>
+    pct === null ? (
+      <span className="tile-sub">{previous ? 'no volume to compare' : 'first time logged'}</span>
+    ) : (
+      <span className={`tile-sub ${pct > 1 ? 'is-up' : pct < -1 ? 'is-down' : ''}`}>
+        <Icon name={pct > 1 ? 'trendUp' : pct < -1 ? 'trendDown' : 'flat'} size={14} />
+        {pct > 0 ? '+' : pct < 0 ? '−' : ''}
+        {formatPct(pct)} vs {previous ? relativeWeek(previous.weekKey, currentWeek).toLowerCase() : 'last time'}
+      </span>
+    );
 
   return (
     <>
@@ -194,22 +208,19 @@ export function Dashboard() {
             ))}
           </div>
         </div>
-        <div className="tile">
-          <span className="tile-label">Volume lifted</span>
-          <span className="tile-value">
-            {formatCompact(toDisplay(summary.volumeThisWeek, unit))}
-            <small> {unit}</small>
-          </span>
-          {delta !== null ? (
-            <span className={`tile-sub ${delta > 1 ? 'is-up' : delta < -1 ? 'is-down' : ''}`}>
-              <Icon name={delta > 1 ? 'trendUp' : delta < -1 ? 'trendDown' : 'flat'} size={14} />
-              {delta > 0 ? '+' : delta < 0 ? '−' : ''}
-              {formatPct(delta)} vs same days last week
+        {latest && (
+          <div className="tile">
+            <span className="tile-label">Last workout</span>
+            <span className="tile-value">
+              {formatCompact(toDisplay(latest.volume, unit))}
+              <small> {unit}</small>
             </span>
-          ) : (
-            <span className="tile-sub">last week {formatCompact(toDisplay(summary.volumeLastWeek, unit))} {unit}</span>
-          )}
-        </div>
+            <span className="tile-sub tile-day">
+              {latest.dayName} · {relativeWeek(latest.weekKey, currentWeek).toLowerCase()}
+            </span>
+            {changeLine(latest.changePct, latest.previous)}
+          </div>
+        )}
         <div className="tile">
           <span className="tile-label">Streak</span>
           <span className="tile-value">
@@ -268,6 +279,35 @@ export function Dashboard() {
           valueLabel={`Volume (${unit})`}
           ariaLabel={`Weekly volume for the last 12 weeks. This week ${volumeText(summary.volumeThisWeek)}`}
         />
+        <h3 className="day-volume-title">This week by day</h3>
+        {thisWeekDays.length === 0 ? (
+          <p className="card-note">No workout logged this week yet.</p>
+        ) : (
+          <ul className="day-volume">
+            {thisWeekDays.map((d) => (
+              <li key={d.dayId}>
+                <span className="day-volume-name">{d.dayName}</span>
+                <span className="day-volume-value">{volumeText(d.volume)}</span>
+                {d.changePct === null ? (
+                  <span className="day-volume-change">{d.previous ? '–' : 'first time'}</span>
+                ) : (
+                  <span
+                    className={`day-volume-change ${d.changePct > 1 ? 'is-up' : d.changePct < -1 ? 'is-down' : ''}`}
+                    title={`Compared with ${d.dayName} ${relativeWeek(d.previous!.weekKey, currentWeek).toLowerCase()}`}
+                  >
+                    <Icon name={d.changePct > 1 ? 'trendUp' : d.changePct < -1 ? 'trendDown' : 'flat'} size={14} />
+                    <span className="sr-only">{d.changePct > 1 ? 'up' : d.changePct < -1 ? 'down' : 'about the same'} </span>
+                    {d.changePct > 0 ? '+' : d.changePct < 0 ? '−' : ''}
+                    {formatPct(d.changePct)}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {thisWeekDays.length > 0 && (
+          <p className="card-note">Change against the same day the last time it was trained.</p>
+        )}
       </section>
 
       <BodyWeightCard entries={state.bodyWeights} unit={unit} />
