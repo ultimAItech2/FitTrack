@@ -1666,6 +1666,16 @@ main:focus {
   vertical-align: top;
 }
 
+/* The shared table style has no gap between columns; this table needs one on narrow phones. */
+.wow-table th:not(:last-child),
+.wow-table td:not(:last-child) {
+  padding-right: 12px;
+}
+
+.wow-table td:first-child {
+  white-space: nowrap;
+}
+
 .wow-date {
   display: block;
   font-size: 0.8125rem;

@@ -107,3 +107,38 @@ FÜR DEN TRAININGSALLTAG
 • Helles und dunkles Design
 
 FitTrack ist ein Trainingstagebuch und keine medizinische Beratung. Sprich vor einem neuen Trainingsprogramm mit einer Fachperson.
+
+## Release notes ("What's new" / Versionshinweise)
+
+Goes into the release, not the store listing: Test and release → Internal testing → Create new release → Release notes. Limit: 500 characters per language. Paste the whole block, tags included; Play shows each part to people with that language. If the app has only one language set up in Play, keep only that language's part.
+
+```
+<en-US>
+First test version of FitTrack.
+• Plan 1 to 7 training days and log weight and reps for every set
+• Rest timer on the lock screen that vibrates when the rest is over
+• Heaviest set per exercise week over week, volume per workout, records and trends
+• Body weight log
+• All data stays on your phone; export a backup any time
+</en-US>
+<de-DE>
+Erste Testversion von FitTrack.
+• 1 bis 7 Trainingstage planen und Gewicht und Wiederholungen jedes Satzes eintragen
+• Pausentimer auf dem Sperrbildschirm, der am Ende der Pause vibriert
+• Schwerster Satz pro Übung Woche für Woche, Volumen pro Training, Rekorde und Trends
+• Körpergewicht-Tagebuch
+• Alle Daten bleiben auf deinem Handy; Sicherung jederzeit exportierbar
+</de-DE>
+```
+
+## Graphics
+
+All in `docs/play-store/`, made from the app with sample data.
+
+| Play Console field | File | Size |
+|---|---|---|
+| App icon | `icon-512.png` | 512 × 512 PNG |
+| Feature graphic | `feature-graphic.jpg` | 1024 × 500 JPEG |
+| Phone screenshots (2 to 8) | `1-progress.jpg`, `2-log.jpg`, `3-week-over-week.jpg`, `4-volume.jpg`, `5-plan.jpg`; dark versions `*-dark.jpg` | 1080 × 1920 JPEG |
+
+Suggested upload order for the 8 phone screenshots: 1-progress, 2-log, 3-week-over-week, 4-volume, 5-plan, 1-progress-dark, 2-log-dark, 3-week-over-week-dark.
