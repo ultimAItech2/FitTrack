@@ -18,7 +18,7 @@ The package name, `io.github.ultimaitech2.fittrack`, is taken from the first upl
 1. Test and release → Testing → **Internal testing**.
 2. Testers tab: create an email list with your own Google account and save.
 3. Releases tab → **Create new release**.
-4. App signing: accept **Play App Signing** (Google generates and keeps the key that signs installs). The key used by the GitHub build becomes the *upload key*. Its SHA-256 fingerprint is `C8:1A:B7:DA:03:94:23:59:07:EC:DB:E3:D2:70:B5:30:3C:A1:C0:E3:54:D2:0B:63:67:D0:EC:3B:3C:12:57:8F`.
+4. App signing: accept **Play App Signing** (Google generates and keeps the key that signs installs). The key the GitHub build signs `FitTrack.aab` with becomes the *upload key*: RSA 4096, SHA-256 fingerprint `3D:5C:12:B2:1F:7A:A6:3F:BA:76:25:AD:53:35:9F:D8:4D:00:F2:3C:AA:5B:A2:3E:18:1C:E6:DE:E0:1F:1D:3C`. (Play only accepts RSA upload keys; the first bundles, signed with the EC key the APK uses, were rejected with "Die Signatur deines Android App Bundle ist ungültig".)
 5. Upload `FitTrack.aab` from the newest GitHub release (`android-v1.0.N`).
 6. Release name: leave the default. Release notes: optional.
 7. Save → Review release → **Start rollout to Internal testing**.

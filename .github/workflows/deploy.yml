@@ -45,23 +45,28 @@ jobs:
         uses: actions/deploy-pages@v4
 
   android:
-    # Builds the Android App Bundle for Google Play from the default branch.
-    # With the signing key (the Play upload key) in the repository secrets it
-    # publishes a GitHub release holding FitTrack.aab, which is uploaded to the
-    # Play Console by hand. Without the key it only checks that the app builds.
-    # The release also holds FitTrack.apk, signed with the same key, for phones
-    # that still run the version installed from a file. Drop it once every
-    # phone has moved to the Play version.
+    # Builds the Android app from the default branch and publishes a GitHub
+    # release with two files, signed with two different keys:
+    # - FitTrack.apk, signed with ANDROID_KEYSTORE_BASE64 (EC key). Phones that
+    #   installed the app from a file can only update with this exact key.
+    # - FitTrack.aab, signed with ANDROID_UPLOAD_KEYSTORE_BASE64 (RSA 4096), the
+    #   Google Play upload key; Play does not accept EC keys. Uploaded by hand.
+    # Without a key the matching file is skipped; without both, only a build check runs.
     if: github.ref_name == github.event.repository.default_branch
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
-      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-      # The key file is the secret. This only unlocks the container it is in.
-      ANDROID_KEYSTORE_PASSWORD: fittrack-key
-      ANDROID_KEY_ALIAS: fittrack
+      APK_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+      # The key files are the secrets. These only unlock the containers they are in.
+      APK_KEYSTORE_PASSWORD: fittrack-key
+      APK_KEY_ALIAS: fittrack
+      UPLOAD_KEYSTORE_PASSWORD: fittrack-upload
+      UPLOAD_KEY_ALIAS: upload
+      # SHA-256 of the APK key's certificate. Installed apps only accept updates signed with it.
+      APK_CERT_SHA256: C8:1A:B7:DA:03:94:23:59:07:EC:DB:E3:D2:70:B5:30:3C:A1:C0:E3:54:D2:0B:63:67:D0:EC:3B:3C:12:57:8F
       # Play needs a higher version code for every upload; the run number always grows.
       VERSION_NAME: 1.0.${{ github.run_number }}
     steps:
@@ -78,49 +83,89 @@ jobs:
       - run: npm ci
       - run: npm run build:android
 
-      - name: Prepare signing key
-        id: key
+      - name: Prepare signing keys
+        id: keys
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret. Building an unsigned check only; nothing is published."
-            echo "signed=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          unpack() { # base64 text, file, password, alias
+            printf '%s' "$1" | tr -d '[:space:]' | base64 -d > "$2"
+            keytool -list -keystore "$2" -storepass "$3" -alias "$4" > /dev/null
+          }
+          if [ -n "$APK_KEYSTORE_BASE64" ]; then
+            unpack "$APK_KEYSTORE_BASE64" "$RUNNER_TEMP/apk.p12" "$APK_KEYSTORE_PASSWORD" "$APK_KEY_ALIAS"
+            echo "apk=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: no APK is published."
+            echo "apk=false" >> "$GITHUB_OUTPUT"
           fi
-          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/fittrack.p12"
-          keytool -list -keystore "$RUNNER_TEMP/fittrack.p12" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > /dev/null
-          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/fittrack.p12" >> "$GITHUB_ENV"
-          echo "signed=true" >> "$GITHUB_OUTPUT"
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ]; then
+            unpack "$UPLOAD_KEYSTORE_BASE64" "$RUNNER_TEMP/upload.p12" "$UPLOAD_KEYSTORE_PASSWORD" "$UPLOAD_KEY_ALIAS"
+            echo "aab=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No ANDROID_UPLOAD_KEYSTORE_BASE64 secret: no Play bundle is published."
+            echo "aab=false" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Build app bundle and APK
+      - name: Build APK
+        if: steps.keys.outputs.apk == 'true'
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/apk.p12
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.APK_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ env.APK_KEY_ALIAS }}
         run: |
-          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then tasks="bundleRelease assembleRelease"; else tasks=bundleDebug; fi
-          ./gradlew $tasks --no-daemon \
+          ./gradlew assembleRelease --no-daemon \
             -PappVersionCode=${{ github.run_number }} \
             -PappVersionName="$VERSION_NAME"
-          cp app/build/outputs/bundle/*/app-*.aab "$RUNNER_TEMP/FitTrack.aab"
-          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then
-            cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/FitTrack.apk"
-          fi
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/FitTrack.apk"
 
-      - name: Check bundle
+      - name: Build Play bundle
+        if: steps.keys.outputs.aab == 'true'
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.p12
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.UPLOAD_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ env.UPLOAD_KEY_ALIAS }}
         run: |
-          # Native libraries would have to support 16 KB memory pages for Play;
-          # this app ships none, so any that appear need a look first.
-          if unzip -l "$RUNNER_TEMP/FitTrack.aab" | grep -E '/lib/.*\.so$'; then
-            echo "::error::The bundle now contains native libraries. Check 16 KB page-size support before uploading to Play."
-            exit 1
+          ./gradlew bundleRelease --no-daemon \
+            -PappVersionCode=${{ github.run_number }} \
+            -PappVersionName="$VERSION_NAME"
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/FitTrack.aab"
+
+      - name: Build check without keys
+        if: steps.keys.outputs.apk != 'true' && steps.keys.outputs.aab != 'true'
+        working-directory: android
+        run: ./gradlew bundleDebug --no-daemon
+
+      - name: Check files
+        run: |
+          if [ -f "$RUNNER_TEMP/FitTrack.apk" ]; then
+            # The APK must keep the original key, or installed apps refuse the update.
+            apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+            "$apksigner" verify --print-certs "$RUNNER_TEMP/FitTrack.apk" > "$RUNNER_TEMP/apk-certs.txt"
+            want=$(echo "$APK_CERT_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
+            grep -q "SHA-256 digest: $want" "$RUNNER_TEMP/apk-certs.txt" || { echo "::error::FitTrack.apk is not signed with the original key."; cat "$RUNNER_TEMP/apk-certs.txt"; exit 1; }
           fi
-          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then
+          if [ -f "$RUNNER_TEMP/FitTrack.aab" ]; then
+            # Native libraries would have to support 16 KB memory pages for Play;
+            # this app ships none, so any that appear need a look first.
+            if unzip -l "$RUNNER_TEMP/FitTrack.aab" | grep -E '/lib/.*\.so$'; then
+              echo "::error::The bundle now contains native libraries. Check 16 KB page-size support before uploading to Play."
+              exit 1
+            fi
             jarsigner -verify "$RUNNER_TEMP/FitTrack.aab" > /dev/null
+            # Play only accepts an RSA upload key.
+            keytool -printcert -jarfile "$RUNNER_TEMP/FitTrack.aab" | grep -q "RSA" || { echo "::error::FitTrack.aab is not signed with an RSA key."; exit 1; }
           fi
 
       - name: Publish release
-        if: steps.key.outputs.signed == 'true'
+        if: steps.keys.outputs.apk == 'true' || steps.keys.outputs.aab == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "android-v$VERSION_NAME" "$RUNNER_TEMP/FitTrack.aab" "$RUNNER_TEMP/FitTrack.apk" \
+          files=()
+          [ -f "$RUNNER_TEMP/FitTrack.aab" ] && files+=("$RUNNER_TEMP/FitTrack.aab")
+          [ -f "$RUNNER_TEMP/FitTrack.apk" ] && files+=("$RUNNER_TEMP/FitTrack.apk")
+          gh release create "android-v$VERSION_NAME" "${files[@]}" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "FitTrack $VERSION_NAME for Android" \
