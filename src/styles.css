@@ -885,6 +885,14 @@ main:focus {
   margin-top: 10px;
 }
 
+.empty .btn + .btn {
+  margin-top: 0;
+}
+
+.empty .empty-note {
+  font-size: 0.875rem;
+}
+
 .empty-mark {
   display: grid;
   place-items: center;
@@ -1122,12 +1130,20 @@ main:focus {
 
 .plan-day-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 2px;
 }
 
+/* With large text the move and delete buttons wrap below the name instead of overflowing. */
+.plan-day-tools {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
 .day-name {
-  flex: 1;
+  flex: 1 1 7rem;
   min-width: 0;
   min-height: var(--target);
   margin: 0 4px 0 8px;
@@ -1145,6 +1161,15 @@ main:focus {
   outline: 3px solid var(--primary-wash);
   outline-offset: 0;
   border-color: var(--primary);
+}
+
+/* Where supported, the name keeps its full width and the buttons wrap only when it does not fit. */
+@supports (field-sizing: content) {
+  .day-name {
+    field-sizing: content;
+    flex-basis: auto;
+    max-width: 100%;
+  }
 }
 
 @media (hover: hover) {

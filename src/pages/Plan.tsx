@@ -1,16 +1,25 @@
-import { useState, type FormEvent } from 'react';
-import { Icon } from '../components/Icon';
-import { RestSelect } from '../components/RestSelect';
-import { SetsStepper } from '../components/SetsStepper';
-import { ConfirmSheet, Sheet, useSheetDismiss } from '../components/Sheet';
-import { newId } from '../lib/ids';
-import { useStore } from '../lib/store';
-import { MAX_DAYS, MIN_DAYS, type AppState, type Day, type Exercise } from '../lib/types';
+import { useState, type FormEvent } from "react";
+import { Icon } from "../components/Icon";
+import { RestSelect } from "../components/RestSelect";
+import { SetsStepper } from "../components/SetsStepper";
+import { ConfirmSheet, Sheet, useSheetDismiss } from "../components/Sheet";
+import { newId } from "../lib/ids";
+import { FIVE_DAY_SPLIT, templateDays } from "../lib/templates";
+import { useStore } from "../lib/store";
+import {
+  MAX_DAYS,
+  MIN_DAYS,
+  type AppState,
+  type Day,
+  type Exercise,
+} from "../lib/types";
 
 const DEFAULT_SETS = 3;
 
 function hasHistory(state: AppState, exerciseIds: string[]): boolean {
-  return Object.values(state.sessions).some((s) => exerciseIds.some((id) => id in s.entries));
+  return Object.values(state.sessions).some((s) =>
+    exerciseIds.some((id) => id in s.entries),
+  );
 }
 
 interface EditorProps {
@@ -23,7 +32,10 @@ interface EditorProps {
 function ExerciseEditor(props: EditorProps) {
   const { day, exercise, onClose } = props;
   return (
-    <Sheet title={exercise ? 'Edit exercise' : `Add exercise to ${day.name}`} onClose={onClose}>
+    <Sheet
+      title={exercise ? "Edit exercise" : `Add exercise to ${day.name}`}
+      onClose={onClose}
+    >
       <EditorForm {...props} />
     </Sheet>
   );
@@ -32,11 +44,13 @@ function ExerciseEditor(props: EditorProps) {
 function EditorForm({ day, exercise, onDelete }: EditorProps) {
   const { state, dispatch } = useStore();
   const dismiss = useSheetDismiss();
-  const [name, setName] = useState(exercise?.name ?? '');
+  const [name, setName] = useState(exercise?.name ?? "");
   const [sets, setSets] = useState(exercise?.targetSets ?? DEFAULT_SETS);
-  const [reps, setReps] = useState(exercise?.targetReps ?? '');
-  const [note, setNote] = useState(exercise?.note ?? '');
-  const [rest, setRest] = useState<number | null>(exercise?.restSeconds ?? null);
+  const [reps, setReps] = useState(exercise?.targetReps ?? "");
+  const [note, setNote] = useState(exercise?.note ?? "");
+  const [rest, setRest] = useState<number | null>(
+    exercise?.restSeconds ?? null,
+  );
   const [bodyweight, setBodyweight] = useState(exercise?.bodyweight === true);
 
   const submit = (e: FormEvent) => {
@@ -54,8 +68,8 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
     if (bodyweight) next.bodyweight = true;
     dispatch(
       exercise
-        ? { type: 'updateExercise', dayId: day.id, exercise: next }
-        : { type: 'addExercise', dayId: day.id, exercise: next },
+        ? { type: "updateExercise", dayId: day.id, exercise: next }
+        : { type: "addExercise", dayId: day.id, exercise: next },
     );
     dismiss();
   };
@@ -93,7 +107,8 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
         </label>
       </div>
       <p className="field-hint" id="reps-hint">
-        With a target such as 8–12, the log tells you when it is time to add weight.
+        With a target such as 8–12, the log tells you when it is time to add
+        weight.
       </p>
       <label className="field">
         <span>Note (optional)</span>
@@ -106,20 +121,38 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
           autoComplete="off"
         />
       </label>
-      <RestSelect label="Rest between sets" value={rest} onChange={setRest} defaultSeconds={state.settings.restSeconds} />
+      <RestSelect
+        label="Rest between sets"
+        value={rest}
+        onChange={setRest}
+        defaultSeconds={state.settings.restSeconds}
+      />
       <label className="check">
-        <input type="checkbox" name="bodyweight" checked={bodyweight} onChange={(e) => setBodyweight(e.target.checked)} />
+        <input
+          type="checkbox"
+          name="bodyweight"
+          checked={bodyweight}
+          onChange={(e) => setBodyweight(e.target.checked)}
+        />
         <span>
-          Body weight exercise, such as pull-ups or dips. Your body weight counts as load, and the weight you enter is
-          what you add on top.
+          Body weight exercise, such as pull-ups or dips. Your body weight
+          counts as load, and the weight you enter is what you add on top.
         </span>
       </label>
       <div className="sheet-actions">
-        <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
-          {exercise ? 'Save' : 'Add exercise'}
+        <button
+          type="submit"
+          className="btn btn-primary"
+          disabled={!name.trim()}
+        >
+          {exercise ? "Save" : "Add exercise"}
         </button>
         {exercise && (
-          <button type="button" className="btn btn-danger-quiet" onClick={() => onDelete(exercise)}>
+          <button
+            type="button"
+            className="btn btn-danger-quiet"
+            onClick={() => onDelete(exercise)}
+          >
             <Icon name="trash" size={18} />
             Delete exercise
           </button>
@@ -130,9 +163,10 @@ function EditorForm({ day, exercise, onDelete }: EditorProps) {
 }
 
 type Dialog =
-  | { kind: 'edit'; dayId: string; exerciseId: string | null }
-  | { kind: 'deleteExercise'; dayId: string; exercise: Exercise }
-  | { kind: 'deleteDay'; dayId: string };
+  | { kind: "edit"; dayId: string; exerciseId: string | null }
+  | { kind: "deleteExercise"; dayId: string; exercise: Exercise }
+  | { kind: "deleteDay"; dayId: string }
+  | { kind: "template" };
 
 export function PlanPage() {
   const { state, dispatch } = useStore();
@@ -145,13 +179,25 @@ export function PlanPage() {
     setDialog(next);
   };
   const close = () => setDialog(null);
-  const addDay = () => dispatch({ type: 'addDay', id: newId(), name: `Day ${days.length + 1}` });
-  const dialogDay = dialog ? days.find((d) => d.id === dialog.dayId) : undefined;
+  const addDay = () =>
+    dispatch({ type: "addDay", id: newId(), name: `Day ${days.length + 1}` });
+  const dialogDay =
+    dialog && "dayId" in dialog
+      ? days.find((d) => d.id === dialog.dayId)
+      : undefined;
+  const loadTemplate = () =>
+    dispatch({ type: "loadPlan", days: templateDays(FIVE_DAY_SPLIT, newId) });
 
   const historyChoice = (
     <label className="check">
-      <input type="checkbox" checked={alsoHistory} onChange={(e) => setAlsoHistory(e.target.checked)} />
-      <span>Also delete the logged history. Otherwise it stays on the Progress page.</span>
+      <input
+        type="checkbox"
+        checked={alsoHistory}
+        onChange={(e) => setAlsoHistory(e.target.checked)}
+      />
+      <span>
+        Also delete the logged history. Otherwise it stays on the Progress page.
+      </span>
     </label>
   );
 
@@ -161,7 +207,7 @@ export function PlanPage() {
         <h1>Plan</h1>
         <p className="muted">
           {days.length === 0
-            ? 'Between 1 and 7 training days per week.'
+            ? "Between 1 and 7 training days per week."
             : `${days.length} of ${MAX_DAYS} training days. Tap an exercise to change it.`}
         </p>
       </header>
@@ -172,10 +218,20 @@ export function PlanPage() {
             <Icon name="plan" size={28} />
           </div>
           <h2>Build your week</h2>
-          <p>Add a day for each workout you do in a week, then fill it with exercises.</p>
+          <p>
+            Add a day for each workout you do in a week, then fill it with
+            exercises.
+          </p>
           <button type="button" className="btn btn-primary" onClick={addDay}>
             Add first day
           </button>
+          <button type="button" className="btn" onClick={loadTemplate}>
+            Use the 5-day split
+          </button>
+          <p className="empty-note">
+            Chest &amp; triceps, back &amp; biceps, legs &amp; shoulders, upper
+            body, lower body. 3 sets of 8–12 each.
+          </p>
         </section>
       )}
 
@@ -192,39 +248,60 @@ export function PlanPage() {
               value={day.name}
               maxLength={40}
               placeholder={`Day ${dayIndex + 1}`}
-              onChange={(e) => dispatch({ type: 'renameDay', dayId: day.id, name: e.target.value })}
+              onChange={(e) =>
+                dispatch({
+                  type: "renameDay",
+                  dayId: day.id,
+                  name: e.target.value,
+                })
+              }
               onBlur={(e) => {
-                if (!e.target.value.trim()) dispatch({ type: 'renameDay', dayId: day.id, name: `Day ${dayIndex + 1}` });
+                if (!e.target.value.trim())
+                  dispatch({
+                    type: "renameDay",
+                    dayId: day.id,
+                    name: `Day ${dayIndex + 1}`,
+                  });
               }}
             />
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={`Move ${day.name} up`}
-              disabled={dayIndex === 0}
-              onClick={() => dispatch({ type: 'moveDay', dayId: day.id, dir: -1 })}
-            >
-              <Icon name="up" />
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={`Move ${day.name} down`}
-              disabled={dayIndex === days.length - 1}
-              onClick={() => dispatch({ type: 'moveDay', dayId: day.id, dir: 1 })}
-            >
-              <Icon name="down" />
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={`Delete ${day.name}`}
-              disabled={days.length <= MIN_DAYS}
-              title={days.length <= MIN_DAYS ? 'A plan needs at least one day' : undefined}
-              onClick={() => open({ kind: 'deleteDay', dayId: day.id })}
-            >
-              <Icon name="trash" />
-            </button>
+            <div className="plan-day-tools">
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={`Move ${day.name} up`}
+                disabled={dayIndex === 0}
+                onClick={() =>
+                  dispatch({ type: "moveDay", dayId: day.id, dir: -1 })
+                }
+              >
+                <Icon name="up" />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={`Move ${day.name} down`}
+                disabled={dayIndex === days.length - 1}
+                onClick={() =>
+                  dispatch({ type: "moveDay", dayId: day.id, dir: 1 })
+                }
+              >
+                <Icon name="down" />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={`Delete ${day.name}`}
+                disabled={days.length <= MIN_DAYS}
+                title={
+                  days.length <= MIN_DAYS
+                    ? "A plan needs at least one day"
+                    : undefined
+                }
+                onClick={() => open({ kind: "deleteDay", dayId: day.id })}
+              >
+                <Icon name="trash" />
+              </button>
+            </div>
           </div>
 
           {day.exercises.length === 0 ? (
@@ -236,13 +313,20 @@ export function PlanPage() {
                   <button
                     type="button"
                     className="plan-item"
-                    onClick={() => open({ kind: 'edit', dayId: day.id, exerciseId: exercise.id })}
+                    onClick={() =>
+                      open({
+                        kind: "edit",
+                        dayId: day.id,
+                        exerciseId: exercise.id,
+                      })
+                    }
                   >
                     <span className="row-title">{exercise.name}</span>
                     <span className="row-sub">
-                      {exercise.targetSets} {exercise.targetSets === 1 ? 'set' : 'sets'}
-                      {exercise.targetReps ? ` × ${exercise.targetReps}` : ''}
-                      {exercise.note ? ` · ${exercise.note}` : ''}
+                      {exercise.targetSets}{" "}
+                      {exercise.targetSets === 1 ? "set" : "sets"}
+                      {exercise.targetReps ? ` × ${exercise.targetReps}` : ""}
+                      {exercise.note ? ` · ${exercise.note}` : ""}
                     </span>
                   </button>
                   <button
@@ -250,7 +334,14 @@ export function PlanPage() {
                     className="icon-btn"
                     aria-label={`Move ${exercise.name} up`}
                     disabled={i === 0}
-                    onClick={() => dispatch({ type: 'moveExercise', dayId: day.id, exerciseId: exercise.id, dir: -1 })}
+                    onClick={() =>
+                      dispatch({
+                        type: "moveExercise",
+                        dayId: day.id,
+                        exerciseId: exercise.id,
+                        dir: -1,
+                      })
+                    }
                   >
                     <Icon name="up" size={18} />
                   </button>
@@ -259,7 +350,14 @@ export function PlanPage() {
                     className="icon-btn"
                     aria-label={`Move ${exercise.name} down`}
                     disabled={i === day.exercises.length - 1}
-                    onClick={() => dispatch({ type: 'moveExercise', dayId: day.id, exerciseId: exercise.id, dir: 1 })}
+                    onClick={() =>
+                      dispatch({
+                        type: "moveExercise",
+                        dayId: day.id,
+                        exerciseId: exercise.id,
+                        dir: 1,
+                      })
+                    }
                   >
                     <Icon name="down" size={18} />
                   </button>
@@ -268,7 +366,13 @@ export function PlanPage() {
             </ul>
           )}
 
-          <button type="button" className="btn btn-quiet" onClick={() => open({ kind: 'edit', dayId: day.id, exerciseId: null })}>
+          <button
+            type="button"
+            className="btn btn-quiet"
+            onClick={() =>
+              open({ kind: "edit", dayId: day.id, exerciseId: null })
+            }
+          >
             <Icon name="plus" size={18} />
             Add exercise
           </button>
@@ -276,22 +380,54 @@ export function PlanPage() {
       ))}
 
       {days.length > 0 && (
-        <button type="button" className="btn" onClick={addDay} disabled={days.length >= MAX_DAYS}>
+        <button
+          type="button"
+          className="btn"
+          onClick={addDay}
+          disabled={days.length >= MAX_DAYS}
+        >
           <Icon name="plus" size={18} />
-          {days.length >= MAX_DAYS ? 'All 7 days in use' : 'Add day'}
+          {days.length >= MAX_DAYS ? "All 7 days in use" : "Add day"}
         </button>
       )}
 
-      {dialog?.kind === 'edit' && dialogDay && (
-        <ExerciseEditor
-          day={dialogDay}
-          exercise={dialogDay.exercises.find((e) => e.id === dialog.exerciseId) ?? null}
+      {days.length > 0 && (
+        <button
+          type="button"
+          className="btn btn-quiet"
+          onClick={() => open({ kind: "template" })}
+        >
+          Use the 5-day split
+        </button>
+      )}
+
+      {dialog?.kind === "template" && (
+        <ConfirmSheet
+          title="Use the 5-day split?"
+          message={`Replaces your ${days.length} ${days.length === 1 ? "day" : "days"} with five days: chest & triceps, back & biceps, legs & shoulders, upper body and lower body. Every exercise is 3 sets of 8–12. Your logged workouts stay on the Progress page.`}
+          confirmLabel="Replace plan"
           onClose={close}
-          onDelete={(exercise) => open({ kind: 'deleteExercise', dayId: dialogDay.id, exercise })}
+          onConfirm={() => {
+            loadTemplate();
+            close();
+          }}
         />
       )}
 
-      {dialog?.kind === 'deleteExercise' && (
+      {dialog?.kind === "edit" && dialogDay && (
+        <ExerciseEditor
+          day={dialogDay}
+          exercise={
+            dialogDay.exercises.find((e) => e.id === dialog.exerciseId) ?? null
+          }
+          onClose={close}
+          onDelete={(exercise) =>
+            open({ kind: "deleteExercise", dayId: dialogDay.id, exercise })
+          }
+        />
+      )}
+
+      {dialog?.kind === "deleteExercise" && (
         <ConfirmSheet
           title={`Delete ${dialog.exercise.name}?`}
           message="The exercise is removed from your plan."
@@ -299,7 +435,7 @@ export function PlanPage() {
           onClose={close}
           onConfirm={() => {
             dispatch({
-              type: 'deleteExercise',
+              type: "deleteExercise",
               dayId: dialog.dayId,
               exerciseId: dialog.exercise.id,
               deleteHistory: alsoHistory,
@@ -311,22 +447,29 @@ export function PlanPage() {
         </ConfirmSheet>
       )}
 
-      {dialog?.kind === 'deleteDay' && dialogDay && (
+      {dialog?.kind === "deleteDay" && dialogDay && (
         <ConfirmSheet
           title={`Delete ${dialogDay.name}?`}
           message={
             dialogDay.exercises.length === 0
-              ? 'The day is removed from your plan.'
-              : `The day and its ${dialogDay.exercises.length} ${dialogDay.exercises.length === 1 ? 'exercise' : 'exercises'} are removed from your plan.`
+              ? "The day is removed from your plan."
+              : `The day and its ${dialogDay.exercises.length} ${dialogDay.exercises.length === 1 ? "exercise" : "exercises"} are removed from your plan.`
           }
           confirmLabel="Delete day"
           onClose={close}
           onConfirm={() => {
-            dispatch({ type: 'deleteDay', dayId: dialogDay.id, deleteHistory: alsoHistory });
+            dispatch({
+              type: "deleteDay",
+              dayId: dialogDay.id,
+              deleteHistory: alsoHistory,
+            });
             close();
           }}
         >
-          {hasHistory(state, dialogDay.exercises.map((e) => e.id)) && historyChoice}
+          {hasHistory(
+            state,
+            dialogDay.exercises.map((e) => e.id),
+          ) && historyChoice}
         </ConfirmSheet>
       )}
     </>

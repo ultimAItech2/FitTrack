@@ -19,6 +19,7 @@ export type Action =
   | { type: 'renameDay'; dayId: string; name: string }
   | { type: 'moveDay'; dayId: string; dir: -1 | 1 }
   | { type: 'deleteDay'; dayId: string; deleteHistory: boolean }
+  | { type: 'loadPlan'; days: Day[] }
   | { type: 'addExercise'; dayId: string; exercise: Exercise }
   | { type: 'updateExercise'; dayId: string; exercise: Exercise }
   | { type: 'moveExercise'; dayId: string; exerciseId: string; dir: -1 | 1 }
@@ -121,6 +122,12 @@ export function reducer(state: AppState, action: Action): AppState {
       if (!day || state.plan.days.length <= MIN_DAYS) return state;
       const next = retire(state, day, day.exercises, action.deleteHistory);
       return { ...next, plan: { days: state.plan.days.filter((d) => d.id !== day.id) } };
+    }
+    case 'loadPlan': {
+      if (action.days.length < MIN_DAYS || action.days.length > MAX_DAYS) return state;
+      // Old exercises with logs are archived, so their history stays on the Progress page.
+      const next = state.plan.days.reduce((acc, day) => retire(acc, day, day.exercises, false), state);
+      return { ...next, plan: { days: action.days } };
     }
     case 'addExercise':
       return mapDay(state, action.dayId, (d) => ({ ...d, exercises: [...d.exercises, action.exercise] }));
