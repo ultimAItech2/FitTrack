@@ -49,73 +49,56 @@
         margin: 0.5rem 0;
         text-wrap: pretty;
       }
-      .muted {
-        color: var(--text-2);
-      }
       a {
         color: var(--link);
       }
-      button {
+      ul {
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        margin: 0.25rem 0;
+      }
+      li a {
+        display: inline-block;
         min-height: 2.75rem;
-        padding: 0 1.25rem;
-        border: 0;
-        border-radius: 8px;
-        background: #2563eb;
-        color: #fff;
-        font: inherit;
+        line-height: 2.75rem;
         font-weight: 600;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+      header img {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 12px;
+      }
+      header h1 {
+        margin: 0;
       }
     </style>
   </head>
   <body>
     <main>
       <article>
-        <h1>FitTrack is now an Android app</h1>
+        <header>
+          <img src="icon.svg" alt="" />
+          <h1>FitTrack</h1>
+        </header>
         <p>
-          The web version of FitTrack has been retired. FitTrack continues as an app for Android phones, available
-          from the Google Play Store.
+          A workout tracker for Android phones. Plan your training week, log every set, and see your progress week over
+          week. Your data stays on your phone: no account, no server.
         </p>
-        <div id="rescue" hidden>
-          <p>
-            <strong>Your workouts from the web version are still in this browser.</strong> Download them as a backup
-            file, then open the Android app and choose Settings → Import backup.
-          </p>
-          <p><button type="button" id="download">Download my data</button></p>
-        </div>
-        <p id="none">
-          If you used the web version, open this page in the browser you used it in: it offers your data there as a
-          backup file. A backup you exported earlier works too: in the Android app, choose Settings → Import backup.
-        </p>
-        <p class="muted"><a href="privacy.html">Privacy policy</a></p>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=io.github.ultimaitech2.fittrack">Get it on Google Play</a></li>
+          <li><a href="https://github.com/ultimAItech2/FitTrack/releases/latest">Download FitTrack.apk</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
       </article>
     </main>
-    <script>
-      // The web version kept everything under this key; the notice page has the same address, so it can read it.
-      (function () {
-        var raw = null;
-        try {
-          raw = localStorage.getItem('fittrack:v1');
-        } catch (e) {}
-        if (!raw) return;
-        document.getElementById('rescue').hidden = false;
-        document.getElementById('none').hidden = true;
-        document.getElementById('download').addEventListener('click', function () {
-          var text = raw;
-          try {
-            text = JSON.stringify(JSON.parse(raw), null, 2);
-          } catch (e) {}
-          var d = new Date();
-          var pad = function (n) {
-            return String(n).padStart(2, '0');
-          };
-          var link = document.createElement('a');
-          link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-          link.download = 'fittrack-backup-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-        });
-      })();
-    </script>
   </body>
 </html>

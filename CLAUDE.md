@@ -33,7 +33,7 @@ The workflow builds a `.aab` signed with the RSA upload key (`ANDROID_UPLOAD_KEY
 
 ## Website
 
-Retired. GitHub Pages serves only `site/` (privacy policy for Play, a notice page that offers the web version's leftover browser data as a backup file, and a `sw.js` that removes the old offline copy). Keep `privacy.html` at its address: the Play listing links to it.
+Retired. GitHub Pages serves only `site/`: the privacy policy for Play and a short page about the app with links to Google Play, the latest `FitTrack.apk` and the policy. Keep `privacy.html` at its address: the Play listing links to it.
 
 ## Skills in this repo
 

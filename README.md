@@ -91,7 +91,7 @@ This can only be checked on a real phone:
 
 ## Website
 
-The web version is retired. GitHub Pages now serves only `site/`: the privacy policy that Google Play links to, a notice page at the old address, and a `sw.js` that removes the old offline copy from browsers that installed it. The notice page reads the data the web version left in that browser and offers it as a backup file, which the Android app can import.
+The web version is retired. GitHub Pages now serves only `site/`: the privacy policy that Google Play links to (keep it at `privacy.html`), and a short page about the app at the root with links to Google Play, the latest `FitTrack.apk` and the privacy policy.
 
 ## Deployment
 
