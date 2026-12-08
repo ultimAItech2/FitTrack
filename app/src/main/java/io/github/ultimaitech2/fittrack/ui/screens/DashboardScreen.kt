@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -310,11 +311,14 @@ fun DashboardScreen(nav: Nav) {
             if (thisWeekDays.isEmpty()) {
                 CardNote("No workout logged this week yet.")
             } else {
+                // With large text the day name gets its own line, so it does not break inside words.
+                val stacked = LocalDensity.current.fontScale >= 1.5f
                 thisWeekDays.forEach { d ->
                     Divider()
-                    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(d.dayName, style = FitType.strong, color = c.text, modifier = Modifier.weight(1f))
+                    val volume = @Composable {
                         Text(volumeText(d.volume), style = FitType.body.copy(fontFeatureSettings = "tnum"), color = c.text)
+                    }
+                    val change = @Composable {
                         val pct = d.changePct
                         if (pct == null) {
                             Text(if (d.previous != null) "–" else "first time", style = FitType.strong, color = c.text2, modifier = Modifier.widthIn(min = 72.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
@@ -330,6 +334,21 @@ fun DashboardScreen(nav: Nav) {
                                 Icon(changeIcon(pct), changeColor(pct), size = 14.dp)
                                 Text("${sign(pct)}${formatPct(pct)}", style = FitType.strong.copy(fontFeatureSettings = "tnum"), color = changeColor(pct))
                             }
+                        }
+                    }
+                    if (stacked) {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(d.dayName, style = FitType.strong, color = c.text)
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                volume()
+                                change()
+                            }
+                        }
+                    } else {
+                        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(d.dayName, style = FitType.strong, color = c.text, modifier = Modifier.weight(1f))
+                            volume()
+                            change()
                         }
                     }
                 }

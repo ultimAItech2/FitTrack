@@ -5,6 +5,8 @@ import io.github.ultimaitech2.fittrack.domain.addWeeks
 import io.github.ultimaitech2.fittrack.domain.currentWeekKey
 import io.github.ultimaitech2.fittrack.domain.dateKeyFromIndex
 import io.github.ultimaitech2.fittrack.domain.dayIndex
+import io.github.ultimaitech2.fittrack.domain.fromDisplay
+import io.github.ultimaitech2.fittrack.domain.toDisplay
 import io.github.ultimaitech2.fittrack.domain.isoTimestamp
 import io.github.ultimaitech2.fittrack.domain.templateDays
 import io.github.ultimaitech2.fittrack.domain.todayDateKey
@@ -77,8 +79,10 @@ object SampleData {
                         start >= 80 -> 5.0
                         else -> 2.5
                     }
+                    // In pounds, as typed: the nearest 5 lb, stored in kg like the app does.
+                    val stored = if (unit == WeightUnit.LB) fromDisplay(Math.round(toDisplay(kg, unit) / 5) * 5.0, unit) else kg
                     entries[ex.id] = List(ex.targetSets) { s ->
-                        SetEntry(if (ex.bodyweight) null else kg, reps - if (s == ex.targetSets - 1) 1 else 0)
+                        SetEntry(if (ex.bodyweight) null else stored, reps - if (s == ex.targetSets - 1) 1 else 0)
                     }
                 }
                 val at = minOf(now, (weekStartDay(weekKey) + d) * DAY_MS + 18 * 3_600_000L)
