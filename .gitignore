@@ -3,3 +3,7 @@ dist
 dev-dist
 *.local
 .DS_Store
+.gradle/
+build/
+local.properties
+.kotlin/

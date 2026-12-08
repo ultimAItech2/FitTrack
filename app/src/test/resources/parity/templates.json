@@ -1,0 +1,250 @@
+[
+ {
+  "id": "t0",
+  "name": "Chest & Triceps",
+  "exercises": [
+   {
+    "id": "t1",
+    "name": "Barbell bench press",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "",
+    "restSeconds": 120
+   },
+   {
+    "id": "t2",
+    "name": "Incline dumbbell press",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t3",
+    "name": "Cable fly",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t4",
+    "name": "Dips",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "Add weight once all 3 sets reach 12",
+    "bodyweight": true
+   },
+   {
+    "id": "t5",
+    "name": "Overhead cable triceps extension",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t6",
+    "name": "Triceps pushdown",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t7",
+  "name": "Back & Biceps",
+  "exercises": [
+   {
+    "id": "t8",
+    "name": "Pull-up",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "Add weight once all 3 sets reach 12",
+    "bodyweight": true
+   },
+   {
+    "id": "t9",
+    "name": "Barbell row",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "",
+    "restSeconds": 120
+   },
+   {
+    "id": "t10",
+    "name": "Lat pulldown",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t11",
+    "name": "Seated cable row",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t12",
+    "name": "Barbell curl",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t13",
+    "name": "Hammer curl",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t14",
+  "name": "Legs & Shoulders",
+  "exercises": [
+   {
+    "id": "t15",
+    "name": "Back squat",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "",
+    "restSeconds": 120
+   },
+   {
+    "id": "t16",
+    "name": "Romanian deadlift",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "",
+    "restSeconds": 120
+   },
+   {
+    "id": "t17",
+    "name": "Leg press",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t18",
+    "name": "Overhead press",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "",
+    "restSeconds": 120
+   },
+   {
+    "id": "t19",
+    "name": "Lateral raise",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t20",
+    "name": "Rear delt fly",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t21",
+  "name": "Upper Body",
+  "exercises": [
+   {
+    "id": "t22",
+    "name": "Dumbbell bench press",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t23",
+    "name": "One-arm dumbbell row",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "Per arm"
+   },
+   {
+    "id": "t24",
+    "name": "Seated dumbbell shoulder press",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t25",
+    "name": "Neutral-grip lat pulldown",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t26",
+    "name": "EZ-bar curl",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t27",
+    "name": "Skull crusher",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t28",
+  "name": "Lower Body",
+  "exercises": [
+   {
+    "id": "t29",
+    "name": "Deadlift",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "",
+    "restSeconds": 120
+   },
+   {
+    "id": "t30",
+    "name": "Bulgarian split squat",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": "Per leg"
+   },
+   {
+    "id": "t31",
+    "name": "Hip thrust",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t32",
+    "name": "Lying leg curl",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t33",
+    "name": "Leg extension",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   },
+   {
+    "id": "t34",
+    "name": "Standing calf raise",
+    "targetSets": 3,
+    "targetReps": "8-12",
+    "note": ""
+   }
+  ]
+ }
+]

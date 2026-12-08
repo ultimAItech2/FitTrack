@@ -12,27 +12,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-java@v5
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - name: Upload site
-        if: github.ref_name == github.event.repository.default_branch
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon
 
-  deploy:
-    # Only the default branch is published.
+  pages:
+    # The website is retired. Pages keeps the privacy policy that Google Play
+    # links to, and a notice at the old address (site/).
     if: github.ref_name == github.event.repository.default_branch
-    needs: build
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -41,6 +36,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
 
@@ -53,7 +52,7 @@ jobs:
     #   Google Play upload key; Play does not accept EC keys. Uploaded by hand.
     # Without a key the matching file is skipped; without both, only a build check runs.
     if: github.ref_name == github.event.repository.default_branch
-    needs: build
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -68,20 +67,15 @@ jobs:
       # SHA-256 of the APK key's certificate. Installed apps only accept updates signed with it.
       APK_CERT_SHA256: C8:1A:B7:DA:03:94:23:59:07:EC:DB:E3:D2:70:B5:30:3C:A1:C0:E3:54:D2:0B:63:67:D0:EC:3B:3C:12:57:8F
       # Play needs a higher version code for every upload; the run number always grows.
-      VERSION_NAME: 1.0.${{ github.run_number }}
+      # 2.0 marks the native rewrite (the Capacitor versions were 1.0.x).
+      VERSION_NAME: 2.0.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
-          cache: gradle
-      - run: npm ci
-      - run: npm run build:android
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Prepare signing keys
         id: keys
@@ -107,7 +101,6 @@ jobs:
 
       - name: Build APK
         if: steps.keys.outputs.apk == 'true'
-        working-directory: android
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/apk.p12
           ANDROID_KEYSTORE_PASSWORD: ${{ env.APK_KEYSTORE_PASSWORD }}
@@ -120,7 +113,6 @@ jobs:
 
       - name: Build Play bundle
         if: steps.keys.outputs.aab == 'true'
-        working-directory: android
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.p12
           ANDROID_KEYSTORE_PASSWORD: ${{ env.UPLOAD_KEYSTORE_PASSWORD }}
@@ -133,7 +125,6 @@ jobs:
 
       - name: Build check without keys
         if: steps.keys.outputs.apk != 'true' && steps.keys.outputs.aab != 'true'
-        working-directory: android
         run: ./gradlew bundleDebug --no-daemon
 
       - name: Check files
@@ -169,4 +160,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "FitTrack $VERSION_NAME for Android" \
-            --notes "FitTrack.aab is for Google Play: upload it in the Play Console under Test and release → Internal testing → Create new release. It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept."
+            --notes "FitTrack.aab is for Google Play: upload it in the Play Console under Test and release → Production → Create new release (see docs/play-console.md). It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept: on its first start, version 2.0 moves the data of the earlier versions into its own storage."

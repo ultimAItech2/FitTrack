@@ -1,0 +1,584 @@
+{
+ "numbers": [
+  {
+   "n": 0,
+   "weightKg": "0",
+   "weightLb": "0",
+   "weightKg1": "0",
+   "weightLb1": "0",
+   "signedKg": "0",
+   "signedLb": "0",
+   "int": "0",
+   "compact": "0",
+   "pct": "0%",
+   "toLb": 0,
+   "fromLb": 0
+  },
+  {
+   "n": 0.004,
+   "weightKg": "0",
+   "weightLb": "0.01",
+   "weightKg1": "0",
+   "weightLb1": "0",
+   "signedKg": "0",
+   "signedLb": "0",
+   "int": "0",
+   "compact": "0",
+   "pct": "0%",
+   "toLb": 0.0088184904872,
+   "fromLb": 0.0018143694800401417
+  },
+  {
+   "n": 0.005,
+   "weightKg": "0.01",
+   "weightLb": "0.01",
+   "weightKg1": "0",
+   "weightLb1": "0",
+   "signedKg": "0",
+   "signedLb": "0",
+   "int": "0",
+   "compact": "0",
+   "pct": "0%",
+   "toLb": 0.011023113109000001,
+   "fromLb": 0.002267961850050177
+  },
+  {
+   "n": 0.1,
+   "weightKg": "0.1",
+   "weightLb": "0.22",
+   "weightKg1": "0.1",
+   "weightLb1": "0.2",
+   "signedKg": "+0.1",
+   "signedLb": "+0.2",
+   "int": "0",
+   "compact": "0",
+   "pct": "0.1%",
+   "toLb": 0.22046226218,
+   "fromLb": 0.04535923700100355
+  },
+  {
+   "n": 1,
+   "weightKg": "1",
+   "weightLb": "2.2",
+   "weightKg1": "1",
+   "weightLb1": "2.2",
+   "signedKg": "+1",
+   "signedLb": "+2.2",
+   "int": "1",
+   "compact": "1",
+   "pct": "1%",
+   "toLb": 2.2046226218,
+   "fromLb": 0.45359237001003544
+  },
+  {
+   "n": 2.5,
+   "weightKg": "2.5",
+   "weightLb": "5.51",
+   "weightKg1": "2.5",
+   "weightLb1": "5.5",
+   "signedKg": "+2.5",
+   "signedLb": "+5.5",
+   "int": "3",
+   "compact": "3",
+   "pct": "2.5%",
+   "toLb": 5.5115565545,
+   "fromLb": 1.1339809250250885
+  },
+  {
+   "n": 9.999,
+   "weightKg": "10",
+   "weightLb": "22.04",
+   "weightKg1": "10",
+   "weightLb1": "22",
+   "signedKg": "+10",
+   "signedLb": "+22",
+   "int": "10",
+   "compact": "10",
+   "pct": "10%",
+   "toLb": 22.0440215953782,
+   "fromLb": 4.535470107730345
+  },
+  {
+   "n": 12.95,
+   "weightKg": "12.95",
+   "weightLb": "28.55",
+   "weightKg1": "13",
+   "weightLb1": "28.5",
+   "signedKg": "+13",
+   "signedLb": "+28.5",
+   "int": "13",
+   "compact": "13",
+   "pct": "13%",
+   "toLb": 28.549862952309997,
+   "fromLb": 5.874021191629958
+  },
+  {
+   "n": 82.5,
+   "weightKg": "82.5",
+   "weightLb": "181.88",
+   "weightKg1": "82.5",
+   "weightLb1": "181.9",
+   "signedKg": "+82.5",
+   "signedLb": "+181.9",
+   "int": "83",
+   "compact": "83",
+   "pct": "83%",
+   "toLb": 181.8813662985,
+   "fromLb": 37.421370525827925
+  },
+  {
+   "n": 99.995,
+   "weightKg": "100",
+   "weightLb": "220.45",
+   "weightKg1": "100",
+   "weightLb1": "220.5",
+   "signedKg": "+100",
+   "signedLb": "+220.5",
+   "int": "100",
+   "compact": "100",
+   "pct": "100%",
+   "toLb": 220.45123906689102,
+   "fromLb": 45.3569690391535
+  },
+  {
+   "n": 100,
+   "weightKg": "100",
+   "weightLb": "220.46",
+   "weightKg1": "100",
+   "weightLb1": "220.5",
+   "signedKg": "+100",
+   "signedLb": "+220.5",
+   "int": "100",
+   "compact": "100",
+   "pct": "100%",
+   "toLb": 220.46226218,
+   "fromLb": 45.35923700100354
+  },
+  {
+   "n": 1284,
+   "weightKg": "1284",
+   "weightLb": "2830.74",
+   "weightKg1": "1284",
+   "weightLb1": "2830.7",
+   "signedKg": "+1284",
+   "signedLb": "+2830.7",
+   "int": "1,284",
+   "compact": "1,284",
+   "pct": "1284%",
+   "toLb": 2830.7354463912,
+   "fromLb": 582.4126030928854
+  },
+  {
+   "n": 9999,
+   "weightKg": "9999",
+   "weightLb": "22044.02",
+   "weightKg1": "9999",
+   "weightLb1": "22044",
+   "signedKg": "+9999",
+   "signedLb": "+22044",
+   "int": "9,999",
+   "compact": "9,999",
+   "pct": "9999%",
+   "toLb": 22044.0215953782,
+   "fromLb": 4535.470107730344
+  },
+  {
+   "n": 10000,
+   "weightKg": "10000",
+   "weightLb": "22046.23",
+   "weightKg1": "10000",
+   "weightLb1": "22046.2",
+   "signedKg": "+10000",
+   "signedLb": "+22046.2",
+   "int": "10,000",
+   "compact": "10K",
+   "pct": "10000%",
+   "toLb": 22046.226218,
+   "fromLb": 4535.923700100354
+  },
+  {
+   "n": 12949,
+   "weightKg": "12949",
+   "weightLb": "28547.66",
+   "weightKg1": "12949",
+   "weightLb1": "28547.7",
+   "signedKg": "+12949",
+   "signedLb": "+28547.7",
+   "int": "12,949",
+   "compact": "12.9K",
+   "pct": "12949%",
+   "toLb": 28547.6583296882,
+   "fromLb": 5873.567599259949
+  },
+  {
+   "n": 12950,
+   "weightKg": "12950",
+   "weightLb": "28549.86",
+   "weightKg1": "12950",
+   "weightLb1": "28549.9",
+   "signedKg": "+12950",
+   "signedLb": "+28549.9",
+   "int": "12,950",
+   "compact": "13K",
+   "pct": "12950%",
+   "toLb": 28549.86295231,
+   "fromLb": 5874.021191629959
+  },
+  {
+   "n": 99999,
+   "weightKg": "99999",
+   "weightLb": "220460.06",
+   "weightKg1": "99999",
+   "weightLb1": "220460.1",
+   "signedKg": "+99999",
+   "signedLb": "+220460.1",
+   "int": "99,999",
+   "compact": "100K",
+   "pct": "99999%",
+   "toLb": 220460.0575573782,
+   "fromLb": 45358.783408633535
+  },
+  {
+   "n": 999949,
+   "weightKg": "999949",
+   "weightLb": "2204510.19",
+   "weightKg1": "999949",
+   "weightLb1": "2204510.2",
+   "signedKg": "+999949",
+   "signedLb": "+2204510.2",
+   "int": "999,949",
+   "compact": "999.9K",
+   "pct": "999949%",
+   "toLb": 2204510.1860462883,
+   "fromLb": 453569.2367991649
+  },
+  {
+   "n": 999950,
+   "weightKg": "999950",
+   "weightLb": "2204512.39",
+   "weightKg1": "999950",
+   "weightLb1": "2204512.4",
+   "signedKg": "+999950",
+   "signedLb": "+2204512.4",
+   "int": "999,950",
+   "compact": "1,000K",
+   "pct": "999950%",
+   "toLb": 2204512.39066891,
+   "fromLb": 453569.69039153494
+  },
+  {
+   "n": 1000000,
+   "weightKg": "1000000",
+   "weightLb": "2204622.62",
+   "weightKg1": "1000000",
+   "weightLb1": "2204622.6",
+   "signedKg": "+1000000",
+   "signedLb": "+2204622.6",
+   "int": "1,000,000",
+   "compact": "1M",
+   "pct": "1000000%",
+   "toLb": 2204622.6218,
+   "fromLb": 453592.3700100354
+  },
+  {
+   "n": 4250000,
+   "weightKg": "4250000",
+   "weightLb": "9369646.14",
+   "weightKg1": "4250000",
+   "weightLb1": "9369646.1",
+   "signedKg": "+4250000",
+   "signedLb": "+9369646.1",
+   "int": "4,250,000",
+   "compact": "4.3M",
+   "pct": "4250000%",
+   "toLb": 9369646.14265,
+   "fromLb": 1927767.5725426506
+  },
+  {
+   "n": 123456789,
+   "weightKg": "123456789",
+   "weightLb": "272175629.84",
+   "weightKg1": "123456789",
+   "weightLb1": "272175629.8",
+   "signedKg": "+123456789",
+   "signedLb": "+272175629.8",
+   "int": "123,456,789",
+   "compact": "123.5M",
+   "pct": "123456789%",
+   "toLb": 272175629.8441894,
+   "fromLb": 55999057.51633887
+  },
+  {
+   "n": -1,
+   "weightKg": "-1",
+   "weightLb": "-2.2",
+   "weightKg1": "-1",
+   "weightLb1": "-2.2",
+   "signedKg": "−1",
+   "signedLb": "−2.2",
+   "int": "-1",
+   "compact": "-1",
+   "pct": "1%",
+   "toLb": -2.2046226218,
+   "fromLb": -0.45359237001003544
+  },
+  {
+   "n": -0.04,
+   "weightKg": "-0.04",
+   "weightLb": "-0.09",
+   "weightKg1": "0",
+   "weightLb1": "-0.1",
+   "signedKg": "0",
+   "signedLb": "−0.1",
+   "int": "-0",
+   "compact": "-0",
+   "pct": "0%",
+   "toLb": -0.08818490487200001,
+   "fromLb": -0.018143694800401417
+  },
+  {
+   "n": -0.05,
+   "weightKg": "-0.05",
+   "weightLb": "-0.11",
+   "weightKg1": "0",
+   "weightLb1": "-0.1",
+   "signedKg": "0",
+   "signedLb": "−0.1",
+   "int": "-0",
+   "compact": "-0",
+   "pct": "0.1%",
+   "toLb": -0.11023113109,
+   "fromLb": -0.022679618500501774
+  },
+  {
+   "n": -12.95,
+   "weightKg": "-12.95",
+   "weightLb": "-28.55",
+   "weightKg1": "-12.9",
+   "weightLb1": "-28.5",
+   "signedKg": "−12.9",
+   "signedLb": "−28.5",
+   "int": "-13",
+   "compact": "-13",
+   "pct": "13%",
+   "toLb": -28.549862952309997,
+   "fromLb": -5.874021191629958
+  },
+  {
+   "n": -12345,
+   "weightKg": "-12345",
+   "weightLb": "-27216.07",
+   "weightKg1": "-12345",
+   "weightLb1": "-27216.1",
+   "signedKg": "−12345",
+   "signedLb": "−27216.1",
+   "int": "-12,345",
+   "compact": "-12.3K",
+   "pct": "12345%",
+   "toLb": -27216.066266121,
+   "fromLb": -5599.597807773887
+  },
+  {
+   "n": 0.3333333333333333,
+   "weightKg": "0.33",
+   "weightLb": "0.73",
+   "weightKg1": "0.3",
+   "weightLb1": "0.7",
+   "signedKg": "+0.3",
+   "signedLb": "+0.7",
+   "int": "0",
+   "compact": "0",
+   "pct": "0.3%",
+   "toLb": 0.7348742072666666,
+   "fromLb": 0.1511974566700118
+  },
+  {
+   "n": 45.359237,
+   "weightKg": "45.36",
+   "weightLb": "100",
+   "weightKg1": "45.4",
+   "weightLb1": "100",
+   "signedKg": "+45.4",
+   "signedLb": "+100",
+   "int": "45",
+   "compact": "45",
+   "pct": "45%",
+   "toLb": 99.99999999778757,
+   "fromLb": 20.57460381267689
+  }
+ ],
+ "parse": [
+  {
+   "text": "",
+   "result": null
+  },
+  {
+   "text": " ",
+   "result": null
+  },
+  {
+   "text": "82.5",
+   "result": 82.5
+  },
+  {
+   "text": "82,5",
+   "result": 82.5
+  },
+  {
+   "text": " 7 ",
+   "result": 7
+  },
+  {
+   "text": "-1",
+   "result": null
+  },
+  {
+   "text": "abc",
+   "result": null
+  },
+  {
+   "text": "1e3",
+   "result": 1000
+  },
+  {
+   "text": "0",
+   "result": 0
+  },
+  {
+   "text": ".5",
+   "result": 0.5
+  },
+  {
+   "text": "5.",
+   "result": 5
+  },
+  {
+   "text": "Infinity",
+   "result": null
+  },
+  {
+   "text": "0x10",
+   "result": 16
+  },
+  {
+   "text": "1,000",
+   "result": 1
+  }
+ ],
+ "ticks": [
+  {
+   "min": 0,
+   "max": 1,
+   "count": 3,
+   "result": [
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "min": 0,
+   "max": 1234,
+   "count": 3,
+   "result": [
+    0,
+    500,
+    1000,
+    1500
+   ]
+  },
+  {
+   "min": 0,
+   "max": 999.9,
+   "count": 3,
+   "result": [
+    0,
+    500,
+    1000
+   ]
+  },
+  {
+   "min": 55,
+   "max": 62.5,
+   "count": 3,
+   "result": [
+    55,
+    60,
+    65
+   ]
+  },
+  {
+   "min": 80,
+   "max": 80,
+   "count": 3,
+   "result": [
+    75,
+    80,
+    85
+   ]
+  },
+  {
+   "min": 0,
+   "max": 0,
+   "count": 3,
+   "result": [
+    -1,
+    0,
+    1
+   ]
+  },
+  {
+   "min": -3,
+   "max": 7,
+   "count": 4,
+   "result": [
+    -5,
+    0,
+    5,
+    10
+   ]
+  },
+  {
+   "min": 0.001,
+   "max": 0.009,
+   "count": 3,
+   "result": [
+    0,
+    0.005,
+    0.01
+   ]
+  },
+  {
+   "min": 8,
+   "max": 14,
+   "count": 3,
+   "result": [
+    5,
+    10,
+    15
+   ]
+  },
+  {
+   "min": 12000,
+   "max": 48500,
+   "count": 3,
+   "result": [
+    0,
+    20000,
+    40000,
+    60000
+   ]
+  },
+  {
+   "min": 93.3,
+   "max": 117.1,
+   "count": 3,
+   "result": [
+    90,
+    100,
+    110,
+    120
+   ]
+  }
+ ]
+}

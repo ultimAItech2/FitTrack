@@ -1,8 +1,8 @@
 # FitTrack
 
-A mobile-first web app for planning workouts, logging sets every week and watching progress.
+An Android app for planning workouts, logging sets every week and watching progress. Written in Kotlin with Jetpack Compose; distributed on Google Play.
 
-- **Plan** – 1 to 7 training days. Add, rename, reorder and delete days and exercises. "Use the 5-day split" loads a ready plan (chest & triceps, back & biceps, legs & shoulders, upper body, lower body; 6 exercises each, 3 sets of 8–12) from `src/lib/templates.ts`. It replaces only the plan: logged exercises are archived and stay on the Progress page.
+- **Plan** – 1 to 7 training days. Add, rename, reorder and delete days and exercises. "Use the 5-day split" loads a ready plan (chest & triceps, back & biceps, legs & shoulders, upper body, lower body; 6 exercises each, 3 sets of 8–12) from `domain/Templates.kt`. It replaces only the plan: logged exercises are archived and stay on the Progress page.
 - **Log** – each week, enter weight and reps for every set. Last week's numbers are shown and can be filled in with one tap. Earlier weeks can be opened and corrected.
   - A **suggestion** per exercise says whether to add weight or reps today.
   - A **rest timer** starts when a set gets its reps.
@@ -12,9 +12,9 @@ A mobile-first web app for planning workouts, logging sets every week and watchi
 
 ## Where the data lives
 
-Everything is stored in the browser on the device (`localStorage`). There is no account and no server. Use **Settings → Export backup** to keep a copy or to move to another phone.
+Everything is stored on the phone, in one JSON file in the app's private storage (`files/fittrack-v1.json`, the same format as a backup). There is no account and no server, and the app has no internet permission. Use **Settings → Export backup** (share sheet) to keep a copy or to move to another phone; **Import backup** reads a file from Android's file picker. Backups made by the earlier web and Capacitor versions import unchanged, and those versions can import backups made by this one.
 
-On iPhone, add the app to the Home Screen: Safari may clear the storage of ordinary websites that are not visited for a while, but not of installed apps.
+Android's own backup (`allowBackup`) also covers the data file.
 
 ## How progress is calculated
 
@@ -31,50 +31,68 @@ On iPhone, add the app to the Home Screen: Safari may clear the storage of ordin
 ## Suggestions, rest timer and body weight
 
 - **Suggestion.** Needs target reps that read as a number or a range ("8", "8–12"). It looks at the sets of the last time the exercise was logged: when every planned set reached the top of the range, it suggests more weight (2.5 kg or 5 lb; 1 kg or 2.5 lb up to 10 kg / 20 lb); when a set was below the bottom of the range, it says to stay until every set reaches it; otherwise it says to add a rep.
-- **Rest timer.** Starts when a set in the current week gets its reps, not when an earlier week is corrected. The default time is in Settings (90 seconds, or off) and each exercise can have its own. When the rest is over the bar turns blue and counts up, with a short tone (optional) and a vibration where the device supports them. While a rest counts down the app asks the phone to keep the screen on. In the **Android app** the rest also shows on the lock screen: an ongoing notification whose countdown Android draws itself, so it keeps running when the app is closed or the screen is off (on Android 16 it can appear as a Live Update). At the end an alarm replaces it with "Rest over" and vibrates, without sound. This needs the notification permission (asked at the first rest) and, for an on-time vibration while locked, "Alarms & reminders"; Settings → Rest timer shows both. Native code: `android/app/src/main/java/io/github/ultimaitech2/fittrack/RestTimer*.java`. On the website the timer only works while the page is open.
+- **Rest timer.** Starts when a set in the current week gets its reps, not when an earlier week is corrected. The default time is in Settings (90 seconds, or off) and each exercise can have its own. When the rest is over the bar turns blue and counts up, with a short tone (optional) and a vibration where the device supports them. While a rest counts down the app keeps the screen on. The rest also shows on the lock screen: an ongoing notification whose countdown Android draws itself, so it keeps running when the app is closed or the screen is off (on Android 16 it can appear as a Live Update). At the end an alarm replaces it with "Rest over" and vibrates, without sound. This needs the notification permission (asked at the first rest) and, for an on-time vibration while locked, "Alarms & reminders"; Settings → Rest timer shows both. Code: `rest/` and `RestTimerReceiver.kt`.
 - **Swapped and added exercises.** They are stored with the logged day, not in the plan. A stand-in counts as its planned exercise for "day done". A planned exercise can only be swapped while it has no sets logged that week, so nothing that was entered is ever hidden.
 - **Body weight.** One entry per calendar day. A set without a weight counts body weight × reps towards volume. For an exercise marked as a body weight exercise in the plan, the entered weight is added on top (a pull-up with 10 kg counts body weight + 10). Each week uses the latest entry up to the end of that week; weeks before the first entry use the first entry. Estimated one-rep max and records keep using the entered weight only.
 
 ## Design
 
-The look follows a generated design system: blue on slate, Barlow and Barlow Condensed type, bold colour blocks. Green appears only on "improved" and "done" markers. `design-system/fittrack/MASTER.md` holds the generated system and `IMPLEMENTATION.md` next to it records how the app applies it and where it differs. Light and dark themes are both supported, text sizes follow the device's text size setting, and motion is reduced when the device asks for it.
+The look follows a generated design system: blue on slate, Barlow and Barlow Condensed type, bold colour blocks. Green appears only on "improved" and "done" markers. `design-system/fittrack/MASTER.md` holds the generated system and `IMPLEMENTATION.md` next to it records how the app applies it and where it differs. The tokens are in `ui/theme/Theme.kt`. Light and dark themes are both supported, text sizes follow the phone's font size setting, and animations follow the phone's animation setting.
+
+## Code
+
+All sources are under `app/src/main/java/io/github/ultimaitech2/fittrack/`:
+
+- `model/` – the data types (plan, sessions, settings, body weight).
+- `domain/` – everything that is computed: the state reducer, analysis, suggestions, weeks and dates, units and number formatting, backup parsing and writing. Plain Kotlin without Android, fully unit-tested.
+- `data/` – `Store` (state in memory, written to disk in the background) and `LegacyImport` (see below).
+- `rest/` – the in-app rest timer, the lock-screen notification and alarm, the end tone.
+- `ui/` – Compose: theme, components (charts, fields, sheets), one file per screen, and `FitTrackApp.kt` with navigation and the tab bar.
+
+The domain code is a port of the earlier TypeScript version. `app/src/test/resources/parity/` holds outputs recorded from the TypeScript code; `ParityTest` checks that the Kotlin code gives the same results, and the unit tests are ports of the old Vitest suites.
 
 ## Development
 
+You need JDK 21 and the Android SDK (platform 37.2, build tools 37).
+
 ```sh
-npm install
-npm run dev      # local dev server
-npm test         # unit tests (Vitest)
-npm run build    # type-check and build to dist/
-npm run preview  # serve the production build
+./gradlew testDebugUnitTest      # unit, parity and Robolectric tests
+./gradlew assembleDebug          # debug APK in app/build/outputs/apk/debug/
+./gradlew installDebug           # install on a connected phone
+./gradlew recordRoborazziDebug   # screenshots of every screen into app/build/outputs/roborazzi/
 ```
 
-Built with Vite, React and TypeScript. Charts are hand-written SVG. Fonts are bundled so the app works offline. `vite-plugin-pwa` generates the manifest and service worker for offline use.
+`ScreenshotTest` renders every screen with sample data in both themes, at 320 dp and at 200 % font size. Look at them after any layout change.
 
 ## Android app
 
-The same app is wrapped as an Android app with [Capacitor](https://capacitorjs.com). The Android project is in `android/`; the web files are copied into it at build time, so the app works offline and makes no network requests.
-
-- **Distribution:** Google Play, internal testing track. Play installs and updates the app. Earlier versions were sideloaded APKs with an in-app updater; that was dropped because Play Protect flags self-updating apps from outside the store.
-- **Sideloaded APK:** every release also carries `FitTrack.apk` on purpose, next to the Play bundle. It is signed with the original key, so it installs over the sideloaded version and keeps the data. A phone on 1.0.7 or older is offered it by its built-in updater once; from then on the app no longer updates itself, and a newer `FitTrack.apk` has to be downloaded from the release page and opened by hand. The Play version is signed by Google and cannot replace a sideloaded one in place: export a backup, uninstall, install from Play, import.
-- **Releasing:** every push to the default branch builds a signed Android App Bundle and publishes it as `FitTrack.aab` (next to `FitTrack.apk`) in a GitHub release (`android-v1.0.N`). Upload that file in the Play Console. Step-by-step answers for the console are in `docs/play-console.md`.
+- **Distribution:** Google Play, production track, from the owner's company developer account. Step-by-step answers for the console, including moving the app to the company account, are in `docs/play-console.md`; the store listing is in `docs/play-store-listing.md`.
+- **Sideloaded APK:** every release also carries `FitTrack.apk` on purpose, next to the Play bundle. It is signed with the original key, so it installs over a sideloaded version and keeps the data. The app does not update itself; a newer `FitTrack.apk` has to be downloaded from the release page and opened by hand. The Play version is signed by Google and cannot replace a sideloaded one in place: export a backup, uninstall, install from Play, import.
+- **Releasing:** every push to the default branch builds a signed Android App Bundle and publishes it as `FitTrack.aab` (next to `FitTrack.apk`) in a GitHub release (`android-v2.0.N`). Upload that file in the Play Console. The version code is the workflow run number, so it always grows.
 - **Signing:** two keys, both base64-encoded PKCS12 keystores in repository secrets.
   - `ANDROID_KEYSTORE_BASE64` (EC key, alias `fittrack`) signs `FitTrack.apk`. Phones that installed the app from a file only accept updates signed with this exact key, so it must never change.
   - `ANDROID_UPLOAD_KEYSTORE_BASE64` (RSA 4096, alias `upload`) signs `FitTrack.aab`. It is the Play *upload key*; Play requires RSA and rejects EC keys. Google signs what it installs from Play with its own app signing key.
   - If a secret is missing, the workflow skips that file. It checks both signatures before publishing.
-- **Permissions:** `INTERNET` (required by the Capacitor WebView; the app makes no requests), and for the rest timer `VIBRATE`, `POST_NOTIFICATIONS` (asked at the first rest), `SCHEDULE_EXACT_ALARM` ("Alarms & reminders", off until the user allows it) and `POST_PROMOTED_NOTIFICATIONS` (Android 16 Live Updates).
-- **Data:** the app keeps its own data, separate from the browser version. Move data with **Settings → Export backup** and **Import backup**. In the app, Export backup opens the share sheet.
-- **Privacy policy:** `public/privacy.html`, served at `https://ultimaitech2.github.io/FitTrack/privacy.html`.
+- **Permissions:** for the rest timer only: `VIBRATE`, `POST_NOTIFICATIONS` (asked at the first rest), `SCHEDULE_EXACT_ALARM` ("Alarms & reminders", off until the user allows it) and `POST_PROMOTED_NOTIFICATIONS` (Android 16 Live Updates). No `INTERNET`.
+- **Privacy policy:** `site/privacy.html`, served at `https://ultimaitech2.github.io/FitTrack/privacy.html`.
 
-To build locally you need the Android SDK and JDK 21:
+### Moving from 1.x to 2.0
 
-```sh
-npm run build:android          # build the web files and copy them into android/
-cd android && ./gradlew bundleDebug
-```
+Versions 1.x were the web app inside a Capacitor web view, with the data in the web view's `localStorage` (key `fittrack:v1`, origin `https://localhost`). On its first start, 2.0 opens an invisible web view on that same origin (no network request is made), reads the stored data, and saves it in its own file (`data/LegacyImport.kt`). A flag records that this was done. If the web view cannot be read within 5 seconds, the app starts empty and tries again at the next start. Data that cannot be parsed is kept aside in `files/legacy-localstorage.json`. The rest-timer receiver keeps its class name, so an alarm set by 1.x still arrives. Keep the import until no phone runs 1.x any more.
 
-App icons and splash screens are generated from `assets/` with `npx @capacitor/assets generate --android`.
+### Checking the move to 2.0
+
+This can only be checked on a real phone:
+
+1. Install the last 1.x `FitTrack.apk` (from the GitHub releases), log a workout and a body weight.
+2. Install the new `FitTrack.apk` over it. The app should open with everything there.
+3. Start a rest, lock the phone: the countdown shows and the phone vibrates at the end.
+4. Export a backup through the share sheet and import it again.
+
+## Website
+
+The web version is retired. GitHub Pages now serves only `site/`: the privacy policy that Google Play links to, a notice page at the old address, and a `sw.js` that removes the old offline copy from browsers that installed it. The notice page reads the data the web version left in that browser and offers it as a backup file, which the Android app can import.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs the tests and the build on every push, publishes the default branch to GitHub Pages and builds the Android app bundle for Google Play. In the repository settings, Pages must be set to **Source: GitHub Actions**.
+`.github/workflows/deploy.yml` runs the tests, lint and a debug build on every push. On the default branch it publishes `site/` to GitHub Pages and builds the signed Android files. In the repository settings, Pages must be set to **Source: GitHub Actions**.

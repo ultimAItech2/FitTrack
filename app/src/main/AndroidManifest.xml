@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- No INTERNET: the app makes no network requests (see site/privacy.html). -->
+    <!-- Lets the rest timer vibrate when the rest is over. Granted at install, no prompt. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Rest timer on the lock screen: the countdown notification (asked at the first rest), an
+         on-time end even when the phone sleeps ("Alarms & reminders"), and Android 16 Live Updates. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <application
+        android:name=".FitTrackApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FitTrack.Starting">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Hands backup files from the app's cache to the share sheet. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Ends the rest timer: vibrates and shows "Rest over". Same class name as before 2.0,
+             so an alarm set by the old version still arrives after the update. -->
+        <receiver android:name=".RestTimerReceiver" android:exported="false" />
+    </application>
+</manifest>

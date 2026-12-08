@@ -1,16 +1,14 @@
 <en-US>
-First test version of FitTrack.
+FitTrack 2.0 is a new, fully native Android app.
 • Plan 1 to 7 training days and log weight and reps for every set
 • Rest timer on the lock screen that vibrates when the rest is over
-• Heaviest set per exercise week over week, volume per workout, records and trends
-• Body weight log
-• All data stays on your phone; export a backup any time
+• Progress week over week, records and trends; body weight log
+• Your data moves over by itself on the first start and stays on your phone
 </en-US>
 <de-DE>
-Erste Testversion von FitTrack.
-• 1 bis 7 Trainingstage planen und Gewicht und Wiederholungen jedes Satzes eintragen
+FitTrack 2.0 ist eine neue, vollständig native Android-App.
+• 1 bis 7 Trainingstage planen, Gewicht und Wiederholungen jedes Satzes eintragen
 • Pausentimer auf dem Sperrbildschirm, der am Ende der Pause vibriert
-• Schwerster Satz pro Übung Woche für Woche, Volumen pro Training, Rekorde und Trends
-• Körpergewicht-Tagebuch
-• Alle Daten bleiben auf deinem Handy; Sicherung jederzeit exportierbar
+• Fortschritt Woche für Woche, Rekorde und Trends; Körpergewicht
+• Deine Daten werden beim ersten Start übernommen und bleiben auf deinem Handy
 </de-DE>

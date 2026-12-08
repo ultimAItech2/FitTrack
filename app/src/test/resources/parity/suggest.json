@@ -1,0 +1,7542 @@
+{
+ "cases": [
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 8 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 10.07 kg.",
+    "weight": 10.07
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 8 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 10.07 kg.",
+    "weight": 10.07
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 8 kg until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 9.07 kg and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 5 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 5 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 9 kg.",
+    "weight": 9
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 10.07 kg.",
+    "weight": 10.07
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 5 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 62.5 kg.",
+    "weight": 62.5
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 9 kg.",
+    "weight": 9
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 10.07 kg.",
+    "weight": 10.07
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "kg",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 8 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 22.5 lb.",
+    "weight": 10.205828325225797
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 8 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 8 reps. Add weight: try 22.5 lb.",
+    "weight": 10.205828325225797
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 8 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8-12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "8–12",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": " 8 — 12 reps",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 12 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 12 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep going until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 17.64 lb until every set reaches 8 reps."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Stay at 20 lb and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "12 to 8",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Keep these weights and add a rep where you can. Add weight once every set reaches 12."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "AMRAP",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "0-5",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 2 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 5 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 5 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 20.14 lb.",
+    "weight": 9.135350332002114
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 22.5 lb.",
+    "weight": 10.205828325225797
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "Both sets reached 5 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 137.28 lb.",
+    "weight": 62.26916055497767
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add a little weight to each set."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight or pick a harder variation."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 20.14 lb.",
+    "weight": 9.135350332002114
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": {
+    "kind": "raise",
+    "text": "All 3 sets reached 5 reps. Add weight: try 22.5 lb.",
+    "weight": 10.205828325225797
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "5 rep",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": {
+    "kind": "hold",
+    "text": "Do all 3 sets with 5 reps before making it harder."
+   }
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 2,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 13
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 60,
+     "reps": 12
+    },
+    {
+     "weight": 62.5,
+     "reps": 12
+    },
+    {
+     "weight": 60,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    },
+    {
+     "weight": 0,
+     "reps": 12
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 0,
+     "reps": 7
+    },
+    {
+     "weight": 0,
+     "reps": 9
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 8,
+     "reps": 9
+    },
+    {
+     "weight": 8,
+     "reps": 10
+    },
+    {
+     "weight": 8,
+     "reps": 6
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    },
+    {
+     "weight": 9.07,
+     "reps": 10
+    }
+   ],
+   "result": null
+  },
+  {
+   "unit": "lb",
+   "targetReps": "1000",
+   "targetSets": 3,
+   "previous": [
+    {
+     "weight": 100,
+     "reps": 9
+    },
+    {
+     "weight": 95,
+     "reps": 9
+    }
+   ],
+   "result": null
+  }
+ ],
+ "parseTarget": [
+  {
+   "text": "8",
+   "result": {
+    "min": 8,
+    "max": 8
+   }
+  },
+  {
+   "text": "8-12",
+   "result": {
+    "min": 8,
+    "max": 12
+   }
+  },
+  {
+   "text": "8–12",
+   "result": {
+    "min": 8,
+    "max": 12
+   }
+  },
+  {
+   "text": " 8 — 12 reps",
+   "result": {
+    "min": 8,
+    "max": 12
+   }
+  },
+  {
+   "text": "12 to 8",
+   "result": {
+    "min": 8,
+    "max": 12
+   }
+  },
+  {
+   "text": "AMRAP",
+   "result": null
+  },
+  {
+   "text": "0-5",
+   "result": null
+  },
+  {
+   "text": "",
+   "result": null
+  },
+  {
+   "text": "5 rep",
+   "result": {
+    "min": 5,
+    "max": 5
+   }
+  },
+  {
+   "text": "1000",
+   "result": null
+  }
+ ],
+ "nextWeight": [
+  {
+   "kg": 0,
+   "unit": "kg",
+   "result": 1
+  },
+  {
+   "kg": 0,
+   "unit": "lb",
+   "result": 1.1339809250250885
+  },
+  {
+   "kg": 5,
+   "unit": "kg",
+   "result": 6
+  },
+  {
+   "kg": 5,
+   "unit": "lb",
+   "result": 6.132568842535679
+  },
+  {
+   "kg": 9,
+   "unit": "kg",
+   "result": 10
+  },
+  {
+   "kg": 9,
+   "unit": "lb",
+   "result": 10.133253546024191
+  },
+  {
+   "kg": 10,
+   "unit": "kg",
+   "result": 11
+  },
+  {
+   "kg": 10,
+   "unit": "lb",
+   "result": 12.269673608771459
+  },
+  {
+   "kg": 10.5,
+   "unit": "kg",
+   "result": 13
+  },
+  {
+   "kg": 10.5,
+   "unit": "lb",
+   "result": 12.768625215782496
+  },
+  {
+   "kg": 20,
+   "unit": "kg",
+   "result": 22.5
+  },
+  {
+   "kg": 20,
+   "unit": "lb",
+   "result": 22.26684944379264
+  },
+  {
+   "kg": 60,
+   "unit": "kg",
+   "result": 62.5
+  },
+  {
+   "kg": 60,
+   "unit": "lb",
+   "result": 62.26916055497767
+  },
+  {
+   "kg": 61.23,
+   "unit": "kg",
+   "result": 63.73
+  },
+  {
+   "kg": 61.23,
+   "unit": "lb",
+   "result": 63.498395877704866
+  },
+  {
+   "kg": 9.07,
+   "unit": "kg",
+   "result": 10.07
+  },
+  {
+   "kg": 9.07,
+   "unit": "lb",
+   "result": 10.205828325225797
+  },
+  {
+   "kg": 100,
+   "unit": "kg",
+   "result": 102.5
+  },
+  {
+   "kg": 100,
+   "unit": "lb",
+   "result": 102.26693574246259
+  }
+ ]
+}

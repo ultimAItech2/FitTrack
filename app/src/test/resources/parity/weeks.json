@@ -1,0 +1,470 @@
+{
+ "isWeekKey": [
+  {
+   "key": "2026-W48",
+   "result": true
+  },
+  {
+   "key": "2026-W01",
+   "result": true
+  },
+  {
+   "key": "2020-W53",
+   "result": true
+  },
+  {
+   "key": "2021-W53",
+   "result": false
+  },
+  {
+   "key": "2027-W52",
+   "result": true
+  },
+  {
+   "key": "2026-W00",
+   "result": false
+  },
+  {
+   "key": "2026-W54",
+   "result": false
+  },
+  {
+   "key": "26-W01",
+   "result": false
+  },
+  {
+   "key": "x",
+   "result": false
+  },
+  {
+   "key": "2015-W53",
+   "result": true
+  },
+  {
+   "key": "2024-W01",
+   "result": true
+  },
+  {
+   "key": "2025-W01",
+   "result": true
+  },
+  {
+   "key": "2026-W09",
+   "result": true
+  },
+  {
+   "key": "2026-W36",
+   "result": true
+  },
+  {
+   "key": "2026-W40",
+   "result": true
+  },
+  {
+   "key": "2026-W49",
+   "result": true
+  },
+  {
+   "key": "2026-W53",
+   "result": true
+  }
+ ],
+ "weeks": [
+  {
+   "key": "2026-W48",
+   "start": "2026-11-23",
+   "index": 2968,
+   "fromIndex": "2026-W48",
+   "plus1": "2026-W49",
+   "minus60": "2025-W40",
+   "number": 48,
+   "short": "23 Nov",
+   "long": "23 Nov 2026",
+   "range": "23–29 Nov",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2026-W01",
+   "start": "2025-12-29",
+   "index": 2921,
+   "fromIndex": "2026-W01",
+   "plus1": "2026-W02",
+   "minus60": "2024-W45",
+   "number": 1,
+   "short": "29 Dec",
+   "long": "29 Dec 2025",
+   "range": "29 Dec – 4 Jan",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2020-W53",
+   "start": "2020-12-28",
+   "index": 2660,
+   "fromIndex": "2020-W53",
+   "plus1": "2021-W01",
+   "minus60": "2019-W45",
+   "number": 53,
+   "short": "28 Dec",
+   "long": "28 Dec 2020",
+   "range": "28 Dec – 3 Jan",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2027-W52",
+   "start": "2027-12-27",
+   "index": 3025,
+   "fromIndex": "2027-W52",
+   "plus1": "2028-W01",
+   "minus60": "2026-W45",
+   "number": 52,
+   "short": "27 Dec",
+   "long": "27 Dec 2027",
+   "range": "27 Dec – 2 Jan",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2015-W53",
+   "start": "2015-12-28",
+   "index": 2399,
+   "fromIndex": "2015-W53",
+   "plus1": "2016-W01",
+   "minus60": "2014-W45",
+   "number": 53,
+   "short": "28 Dec",
+   "long": "28 Dec 2015",
+   "range": "28 Dec – 3 Jan",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2024-W01",
+   "start": "2024-01-01",
+   "index": 2817,
+   "fromIndex": "2024-W01",
+   "plus1": "2024-W02",
+   "minus60": "2022-W45",
+   "number": 1,
+   "short": "1 Jan",
+   "long": "1 Jan 2024",
+   "range": "1–7 Jan",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2025-W01",
+   "start": "2024-12-30",
+   "index": 2869,
+   "fromIndex": "2025-W01",
+   "plus1": "2025-W02",
+   "minus60": "2023-W45",
+   "number": 1,
+   "short": "30 Dec",
+   "long": "30 Dec 2024",
+   "range": "30 Dec – 5 Jan",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2026-W09",
+   "start": "2026-02-23",
+   "index": 2929,
+   "fromIndex": "2026-W09",
+   "plus1": "2026-W10",
+   "minus60": "2025-W01",
+   "number": 9,
+   "short": "23 Feb",
+   "long": "23 Feb 2026",
+   "range": "23 Feb – 1 Mar",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2026-W36",
+   "start": "2026-08-31",
+   "index": 2956,
+   "fromIndex": "2026-W36",
+   "plus1": "2026-W37",
+   "minus60": "2025-W28",
+   "number": 36,
+   "short": "31 Aug",
+   "long": "31 Aug 2026",
+   "range": "31 Aug – 6 Sept",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2026-W40",
+   "start": "2026-09-28",
+   "index": 2960,
+   "fromIndex": "2026-W40",
+   "plus1": "2026-W41",
+   "minus60": "2025-W32",
+   "number": 40,
+   "short": "28 Sept",
+   "long": "28 Sept 2026",
+   "range": "28 Sept – 4 Oct",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2026-W49",
+   "start": "2026-11-30",
+   "index": 2969,
+   "fromIndex": "2026-W49",
+   "plus1": "2026-W50",
+   "minus60": "2025-W41",
+   "number": 49,
+   "short": "30 Nov",
+   "long": "30 Nov 2026",
+   "range": "30 Nov – 6 Dec",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  },
+  {
+   "key": "2026-W53",
+   "start": "2026-12-28",
+   "index": 2973,
+   "fromIndex": "2026-W53",
+   "plus1": "2027-W01",
+   "minus60": "2025-W45",
+   "number": 53,
+   "short": "28 Dec",
+   "long": "28 Dec 2026",
+   "range": "28 Dec – 3 Jan",
+   "relative": [
+    "3 weeks ago",
+    "Last week",
+    "This week",
+    "Next week",
+    "In 2 weeks",
+    "In 7 weeks"
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "date": "2026-11-30",
+   "week": "2026-W49",
+   "weekOfDate": "2026-W49",
+   "dayIndex": 20787,
+   "back": "2026-11-30",
+   "short": "30 Nov",
+   "long": "30 Nov 2026",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "30 Nov 2026",
+    "30 Nov 2026"
+   ]
+  },
+  {
+   "date": "2026-01-01",
+   "week": "2026-W01",
+   "weekOfDate": "2026-W01",
+   "dayIndex": 20454,
+   "back": "2026-01-01",
+   "short": "1 Jan",
+   "long": "1 Jan 2026",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "1 Jan 2026",
+    "1 Jan 2026"
+   ]
+  },
+  {
+   "date": "2025-12-29",
+   "week": "2026-W01",
+   "weekOfDate": "2026-W01",
+   "dayIndex": 20451,
+   "back": "2025-12-29",
+   "short": "29 Dec",
+   "long": "29 Dec 2025",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "29 Dec 2025",
+    "29 Dec 2025"
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "week": "2026-W53",
+   "weekOfDate": "2026-W53",
+   "dayIndex": 20821,
+   "back": "2027-01-03",
+   "short": "3 Jan",
+   "long": "3 Jan 2027",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "3 Jan 2027",
+    "3 Jan 2027"
+   ]
+  },
+  {
+   "date": "2024-02-29",
+   "week": "2024-W09",
+   "weekOfDate": "2024-W09",
+   "dayIndex": 19782,
+   "back": "2024-02-29",
+   "short": "29 Feb",
+   "long": "29 Feb 2024",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "29 Feb 2024",
+    "29 Feb 2024"
+   ]
+  },
+  {
+   "date": "2020-12-31",
+   "week": "2020-W53",
+   "weekOfDate": "2020-W53",
+   "dayIndex": 18627,
+   "back": "2020-12-31",
+   "short": "31 Dec",
+   "long": "31 Dec 2020",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "31 Dec 2020",
+    "31 Dec 2020"
+   ]
+  },
+  {
+   "date": "2021-01-03",
+   "week": "2020-W53",
+   "weekOfDate": "2020-W53",
+   "dayIndex": 18630,
+   "back": "2021-01-03",
+   "short": "3 Jan",
+   "long": "3 Jan 2021",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "3 Jan 2021",
+    "3 Jan 2021"
+   ]
+  },
+  {
+   "date": "2026-09-07",
+   "week": "2026-W37",
+   "weekOfDate": "2026-W37",
+   "dayIndex": 20703,
+   "back": "2026-09-07",
+   "short": "7 Sept",
+   "long": "7 Sept 2026",
+   "relative": [
+    "Today",
+    "Yesterday",
+    "7 Sept 2026",
+    "7 Sept 2026"
+   ]
+  }
+ ],
+ "isDateKey": [
+  {
+   "date": "2026-11-30",
+   "result": true
+  },
+  {
+   "date": "2026-02-29",
+   "result": false
+  },
+  {
+   "date": "2024-02-29",
+   "result": true
+  },
+  {
+   "date": "1899-12-31",
+   "result": false
+  },
+  {
+   "date": "2026-13-01",
+   "result": false
+  },
+  {
+   "date": "2026-1-1",
+   "result": false
+  },
+  {
+   "date": "x",
+   "result": false
+  },
+  {
+   "date": "2026-04-31",
+   "result": false
+  }
+ ]
+}

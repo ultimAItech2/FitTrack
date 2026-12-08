@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>FitTrack</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f1f5f9;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --text-2: #475569;
+        --link: #1d4ed8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --surface: #192134;
+          --text: #f8fafc;
+          --text-2: #94a3b8;
+          --link: #60a5fa;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 1rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 2rem 1rem 3rem;
+      }
+      article {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 1.25rem 1.25rem 1.5rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0.5rem 0;
+        text-wrap: pretty;
+      }
+      .muted {
+        color: var(--text-2);
+      }
+      a {
+        color: var(--link);
+      }
+      button {
+        min-height: 2.75rem;
+        padding: 0 1.25rem;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <h1>FitTrack is now an Android app</h1>
+        <p>
+          The web version of FitTrack has been retired. FitTrack continues as an app for Android phones, available
+          from the Google Play Store.
+        </p>
+        <div id="rescue" hidden>
+          <p>
+            <strong>Your workouts from the web version are still in this browser.</strong> Download them as a backup
+            file, then open the Android app and choose Settings → Import backup.
+          </p>
+          <p><button type="button" id="download">Download my data</button></p>
+        </div>
+        <p id="none">
+          If you used the web version, open this page in the browser you used it in: it offers your data there as a
+          backup file. A backup you exported earlier works too: in the Android app, choose Settings → Import backup.
+        </p>
+        <p class="muted"><a href="privacy.html">Privacy policy</a></p>
+      </article>
+    </main>
+    <script>
+      // The web version kept everything under this key; the notice page has the same address, so it can read it.
+      (function () {
+        var raw = null;
+        try {
+          raw = localStorage.getItem('fittrack:v1');
+        } catch (e) {}
+        if (!raw) return;
+        document.getElementById('rescue').hidden = false;
+        document.getElementById('none').hidden = true;
+        document.getElementById('download').addEventListener('click', function () {
+          var text = raw;
+          try {
+            text = JSON.stringify(JSON.parse(raw), null, 2);
+          } catch (e) {}
+          var d = new Date();
+          var pad = function (n) {
+            return String(n).padStart(2, '0');
+          };
+          var link = document.createElement('a');
+          link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+          link.download = 'fittrack-backup-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        });
+      })();
+    </script>
+  </body>
+</html>
