@@ -4,27 +4,18 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.ultimaitech2.fittrack.data.Store
 import io.github.ultimaitech2.fittrack.domain.Action
-import io.github.ultimaitech2.fittrack.domain.FIVE_DAY_SPLIT
-import io.github.ultimaitech2.fittrack.domain.addWeeks
-import io.github.ultimaitech2.fittrack.domain.currentWeekKey
-import io.github.ultimaitech2.fittrack.domain.dateKeyFromIndex
-import io.github.ultimaitech2.fittrack.domain.dayIndex
-import io.github.ultimaitech2.fittrack.domain.isoTimestamp
-import io.github.ultimaitech2.fittrack.domain.templateDays
-import io.github.ultimaitech2.fittrack.domain.todayDateKey
 import io.github.ultimaitech2.fittrack.model.AppState
-import io.github.ultimaitech2.fittrack.model.BodyWeightEntry
 import io.github.ultimaitech2.fittrack.model.Plan
-import io.github.ultimaitech2.fittrack.model.Session
-import io.github.ultimaitech2.fittrack.model.SetEntry
 import io.github.ultimaitech2.fittrack.model.Settings
 import io.github.ultimaitech2.fittrack.model.Theme
 import io.github.ultimaitech2.fittrack.model.WeightUnit
-import io.github.ultimaitech2.fittrack.model.sessionKey
 import io.github.ultimaitech2.fittrack.rest.Rest
 import io.github.ultimaitech2.fittrack.rest.RestPlatform
 import io.github.ultimaitech2.fittrack.rest.RestTimer
@@ -43,7 +34,8 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Every screen with realistic data, in both themes, at 320dp and at 200 % text.
+ * Every screen with realistic data (SampleData), in both themes, at 320dp and at 200 % text,
+ * plus the Google Play phone screenshots (play/, 1080 × 1920 px).
  * Run `./gradlew recordRoborazziDebug`; the images land in app/build/outputs/roborazzi.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -53,45 +45,9 @@ class ScreenshotTest {
     @get:Rule val compose = createComposeRule()
     @get:Rule val tmp = TemporaryFolder()
 
-    private val week = currentWeekKey()
-
-    private fun plan() = run {
-        var n = 0
-        templateDays(FIVE_DAY_SPLIT) { "id${++n}" }
-    }
-
-    private fun dayId(i: Int) = plan()[i].id
-
-    private fun seeded(theme: Theme, unit: WeightUnit = WeightUnit.KG): AppState {
-        val days = plan()
-        val sessions = LinkedHashMap<String, Session>()
-        // Ten weeks of training, the weights slowly rising, this week half done.
-        for (back in 9 downTo 0) {
-            val weekKey = addWeeks(week, -back)
-            val trainedDays = if (back == 0) days.take(2) else if (back == 4) days.take(3) else days
-            for ((d, day) in trainedDays.withIndex()) {
-                val entries = LinkedHashMap<String, List<SetEntry>>()
-                for ((e, ex) in day.exercises.withIndex()) {
-                    if (back == 0 && d == 1 && e > 2) continue
-                    val base = 20.0 + e * 7.5 + d * 5
-                    val kg = base + (9 - back) * 2.5
-                    val reps = 8.0 + ((back + e) % 4)
-                    entries[ex.id] = List(ex.targetSets) { s -> SetEntry(if (ex.bodyweight) null else kg, reps - s.coerceAtMost(1)) }
-                }
-                sessions[sessionKey(weekKey, day.id)] = Session(weekKey, day.id, isoTimestamp(1_700_000_000_000L + back), entries)
-            }
-        }
-        val today = dayIndex(todayDateKey())
-        val weights = (0 until 14).map { i -> BodyWeightEntry(dateKeyFromIndex(today - 60 + i * 4.toLong() + 8), 82.4 - i * 0.3) }
-            .filter { dayIndex(it.date) <= today }
-        return AppState(
-            plan = Plan(days),
-            sessions = sessions,
-            archived = emptyList(),
-            bodyWeights = weights,
-            settings = Settings(unit = unit, theme = theme),
-        )
-    }
+    private val week = SampleData.week
+    private fun dayId(i: Int) = SampleData.dayId(i)
+    private fun seeded(theme: Theme, unit: WeightUnit = WeightUnit.KG) = SampleData.state(theme, unit)
 
     private object Platform : RestPlatform {
         override fun now() = System.currentTimeMillis()
@@ -120,7 +76,11 @@ class ScreenshotTest {
         }
         compose.waitForIdle()
         if (scrollTo != null) {
-            compose.onAllNodesWithText(scrollTo).onFirst().performScrollTo()
+            // Scroll the page so that this text sits near the top of the screen.
+            val top = compose.onAllNodesWithText(scrollTo).onFirst().fetchSemanticsNode().boundsInRoot.top
+            val wanted = with(compose.density) { 56.dp.toPx() }
+            compose.onAllNodes(hasScrollAction()).onFirst()
+                .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, top - wanted) }
             compose.waitForIdle()
         }
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/$name.png")
