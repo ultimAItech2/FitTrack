@@ -51,7 +51,7 @@ object SampleData {
     )
 
     /**
-     * Each exercise adds weight every six weeks and holds it in
+     * Each exercise adds weight every few weeks and holds it in
      * between; the blocks are staggered so the exercises set records in
      * different weeks. The last set loses a rep.
      */
@@ -69,9 +69,11 @@ object SampleData {
             for ((d, day) in trainedDays.withIndex()) {
                 val entries = LinkedHashMap<String, List<SetEntry>>()
                 for ((e, ex) in day.exercises.withIndex()) {
-                    val step = (9 - back) + e * 2 + d + 1
-                    val block = step / 6
-                    val reps = listOf(8.0, 7.0, 8.0, 8.0, 7.0, 8.0)[step % 6]
+                    val step = (9 - back) + e * 2 + d + 4
+                    // The day's main lift moves up every two weeks, the rest every six.
+                    val weeks = if (e == 0) 2 else 6
+                    val block = step / weeks
+                    val reps = listOf(8.0, 7.0, 8.0, 8.0, 7.0, 8.0)[step % weeks]
                     val start = START[ex.name] ?: 20.0
                     val kg = start + block * when {
                         start < 15 -> 1.0

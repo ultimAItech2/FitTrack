@@ -77,7 +77,8 @@ class ScreenshotTest {
         compose.waitForIdle()
         if (scrollTo != null) {
             // Scroll the page so that this text sits near the top of the screen.
-            val top = compose.onAllNodesWithText(scrollTo).onFirst().fetchSemanticsNode().boundsInRoot.top
+            // positionInRoot, not boundsInRoot: the bounds are clipped to the screen.
+            val top = compose.onAllNodesWithText(scrollTo).onFirst().fetchSemanticsNode().positionInRoot.y
             val wanted = with(compose.density) { 56.dp.toPx() }
             compose.onAllNodes(hasScrollAction()).onFirst()
                 .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, top - wanted) }
