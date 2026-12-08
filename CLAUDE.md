@@ -34,4 +34,5 @@ Targets: current iPhone Safari and the Android System WebView inside the Android
 ## Skills in this repo
 
 - `.claude/skills/ui-ux-pro-max` – design recommendations and a UX checklist (local Python search, no network).
+- `.claude/skills/mobile-app-design` – iOS/Android/accessibility design guidance and local check scripts (contrast, touch targets). Written for React Native: translate its `accessibilityLabel`/`FlatList`-style advice to the web equivalents used here, and where it disagrees with `design-system/fittrack/`, the project design system wins.
 - `.claude/skills/modern-web-guidance` – current web platform guidance via `npx modern-web-guidance`. Its CLI sends anonymous usage data, including search queries, unless `DISABLE_TELEMETRY=1` is set; `.claude/settings.json` sets it for this project. Keep it set, and keep queries generic (no personal or project details).
