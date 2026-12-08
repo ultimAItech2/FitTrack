@@ -21,7 +21,15 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
-      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon
+      # ScreenshotTest draws every screen; the images are kept as an artifact
+      # (layout review and the Play listing screenshots in docs/play-store/).
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug -Proborazzi.test.record=true --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: app/build/outputs/roborazzi/
+          if-no-files-found: ignore
 
   pages:
     # The website is retired. Pages keeps the privacy policy that Google Play
@@ -135,14 +143,25 @@ jobs:
             "$apksigner" verify --print-certs "$RUNNER_TEMP/FitTrack.apk" > "$RUNNER_TEMP/apk-certs.txt"
             want=$(echo "$APK_CERT_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
             grep -q "SHA-256 digest: $want" "$RUNNER_TEMP/apk-certs.txt" || { echo "::error::FitTrack.apk is not signed with the original key."; cat "$RUNNER_TEMP/apk-certs.txt"; exit 1; }
+            # Native libraries in the APK must sit on 16 KB boundaries.
+            zipalign=$(ls "$ANDROID_HOME"/build-tools/*/zipalign | sort -V | tail -1)
+            "$zipalign" -c -P 16 4 "$RUNNER_TEMP/FitTrack.apk" || { echo "::error::FitTrack.apk is not aligned for 16 KB memory pages."; exit 1; }
           fi
           if [ -f "$RUNNER_TEMP/FitTrack.aab" ]; then
-            # Native libraries would have to support 16 KB memory pages for Play;
-            # this app ships none, so any that appear need a look first.
-            if unzip -l "$RUNNER_TEMP/FitTrack.aab" | grep -E '/lib/.*\.so$'; then
-              echo "::error::The bundle now contains native libraries. Check 16 KB page-size support before uploading to Play."
-              exit 1
-            fi
+            # Play requires native libraries that support 16 KB memory pages.
+            # Compose ships one small library (libandroidx.graphics.path.so);
+            # every LOAD segment of every library must be aligned to 16 KB or more.
+            libs="$RUNNER_TEMP/aab-libs"
+            rm -rf "$libs" && mkdir "$libs"
+            unzip -q "$RUNNER_TEMP/FitTrack.aab" 'base/lib/*' -d "$libs" || true
+            for so in $(find "$libs" -name '*.so'); do
+              for align in $(readelf -lW "$so" | awk '$1 == "LOAD" { print $NF }'); do
+                if (( align < 16384 )); then
+                  echo "::error::${so#$libs/} in FitTrack.aab is aligned to $align bytes; Play needs 16 KB memory page support."
+                  exit 1
+                fi
+              done
+            done
             jarsigner -verify "$RUNNER_TEMP/FitTrack.aab" > /dev/null
             # Play only accepts an RSA upload key.
             keytool -printcert -jarfile "$RUNNER_TEMP/FitTrack.aab" | grep -q "RSA" || { echo "::error::FitTrack.aab is not signed with an RSA key."; exit 1; }

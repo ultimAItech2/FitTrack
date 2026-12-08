@@ -62,7 +62,7 @@ You need JDK 21 and the Android SDK (platform 37.2, build tools 37).
 ./gradlew recordRoborazziDebug   # screenshots of every screen into app/build/outputs/roborazzi/
 ```
 
-`ScreenshotTest` renders every screen with sample data in both themes, at 320 dp and at 200 % font size. Look at them after any layout change.
+`ScreenshotTest` renders every screen with sample data in both themes, at 320 dp and at 200 % font size, plus the Google Play phone screenshots (1080 × 1920, in `play/`). Look at them after any layout change. The workflow's test job keeps the same images as the `screenshots` artifact of each run.
 
 ## Android app
 
