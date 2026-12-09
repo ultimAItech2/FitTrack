@@ -169,4 +169,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "FitTrack $VERSION_NAME for Android" \
-            --notes "FitTrack.aab is for Google Play: upload it in the Play Console under Test and release → Internal testing → Create new release. It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept."
+            --notes "FitTrack.aab is for Google Play: upload it in the Play Console under Test and release → Production → Create new release. It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept."

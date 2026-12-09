@@ -1,6 +1,6 @@
 # Google Play Console: what to enter
 
-FitTrack is distributed on the **internal testing** track only. These are the answers for the forms the Play Console may ask for. Internal testing does not need a public store listing, but Play can still ask for some of the "App content" declarations before the first rollout.
+FitTrack was first distributed on the **internal testing** track. The developer account is now an organization account, which can release to **production** directly (the 12-testers/14-days closed test only applies to personal accounts created after November 2023). These are the answers for the forms the Play Console may ask for. Internal testing does not need a public store listing, but Play can still ask for some of the "App content" declarations before the first rollout.
 
 ## Create the app
 
@@ -25,6 +25,16 @@ The package name, `io.github.ultimaitech2.fittrack`, is taken from the first upl
 8. Testers tab → copy the **opt-in link**, open it on the phone, accept, then install from the Play Store.
 
 For later versions only steps 3, 5 and 7 are needed. Play rejects a bundle whose version code was already uploaded; every GitHub build has a higher one.
+
+## Release to production
+
+The same `FitTrack.aab` serves every track; nothing in the build changes.
+
+1. Test and release → **Production** → Releases tab → **Create new release**.
+2. Upload `FitTrack.aab` from the newest GitHub release, or **Add from library** to promote the bundle already on internal testing.
+3. Release notes: `docs/play-store/` has them. Save → Review release.
+4. Before the first production rollout Play needs the full store listing (`docs/play-store-listing.md`, graphics in `docs/play-store/`), every App content declaration below, and Countries/regions under Production. Fix whatever the review page lists.
+5. **Start rollout to Production**. Google reviews the first production release, usually within a few days.
 
 ## App content declarations
 
