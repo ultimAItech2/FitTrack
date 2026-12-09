@@ -36,6 +36,19 @@ The same `FitTrack.aab` serves every track; nothing in the build changes.
 4. Before the first production rollout Play needs the full store listing (`docs/play-store-listing.md`, graphics in `docs/play-store/`), every App content declaration below, and Countries/regions under Production. Fix whatever the review page lists.
 5. **Start rollout to Production**. Google reviews the first production release, usually within a few days.
 
+## Automatic upload
+
+With the GitHub secret `PLAY_SERVICE_ACCOUNT_JSON` set, every build of the default branch uploads `FitTrack.aab` to the **production** track as a **draft** with the notes from `docs/play-store/release-notes.txt` (update them before merging). Nothing reaches users until you press **Start rollout to Production** in the Play Console. The GitHub release with the `.aab` and the `.apk` is still created.
+
+One-time setup:
+
+1. [Google Cloud Console](https://console.cloud.google.com/): create a project (or pick one) and enable the **Google Play Android Developer API** (APIs & Services → Library).
+2. IAM & Admin → Service accounts → **Create service account** (name e.g. `fittrack-play-upload`, no roles needed). Open it → Keys → Add key → **JSON**. A `.json` file downloads.
+3. Play Console → **Users and permissions** → Invite new users → the service account's email (`…@….iam.gserviceaccount.com`). App permissions → add FitTrack with **Release to production, exclude devices, and use Play App Signing** and **Release apps to testing tracks**. Invite. It can take up to a day before the account can upload.
+4. GitHub → repository Settings → Secrets and variables → Actions → **New repository secret**: name `PLAY_SERVICE_ACCOUNT_JSON`, value the whole content of the JSON file. Then delete the downloaded file.
+
+Without the secret, the upload steps are skipped and the bundle has to be uploaded by hand as above.
+
 ## App content declarations
 
 | Section | Answer |

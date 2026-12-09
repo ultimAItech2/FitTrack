@@ -60,6 +60,9 @@ jobs:
     env:
       APK_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+      # JSON key of a Google Cloud service account invited in the Play Console
+      # (docs/play-console.md). Without it the bundle is not uploaded to Play.
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
       # The key files are the secrets. These only unlock the containers they are in.
       APK_KEYSTORE_PASSWORD: fittrack-key
       APK_KEY_ALIAS: fittrack
@@ -157,6 +160,30 @@ jobs:
             keytool -printcert -jarfile "$RUNNER_TEMP/FitTrack.aab" | grep -q "RSA" || { echo "::error::FitTrack.aab is not signed with an RSA key."; exit 1; }
           fi
 
+      - name: Prepare Play release notes
+        if: env.PLAY_SERVICE_ACCOUNT_JSON != '' && steps.keys.outputs.aab == 'true'
+        run: |
+          # docs/play-store/release-notes.txt holds <en-US>…</en-US> blocks; Play wants one file per language.
+          mkdir -p "$RUNNER_TEMP/whatsnew"
+          for lang in $(grep -oE '^<[a-zA-Z-]+>$' docs/play-store/release-notes.txt | tr -d '<>'); do
+            sed -n "/^<$lang>$/,/^<\/$lang>$/p" docs/play-store/release-notes.txt | sed '1d;$d' > "$RUNNER_TEMP/whatsnew/whatsnew-$lang"
+          done
+          ls "$RUNNER_TEMP/whatsnew"
+
+      - name: Upload to Google Play
+        # Lands as a draft on the production track: nothing reaches users until
+        # "Start rollout to Production" is pressed in the Play Console.
+        if: env.PLAY_SERVICE_ACCOUNT_JSON != '' && steps.keys.outputs.aab == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: io.github.ultimaitech2.fittrack
+          releaseFiles: ${{ runner.temp }}/FitTrack.aab
+          track: production
+          status: draft
+          releaseName: ${{ env.VERSION_NAME }}
+          whatsNewDirectory: ${{ runner.temp }}/whatsnew
+
       - name: Publish release
         if: steps.keys.outputs.apk == 'true' || steps.keys.outputs.aab == 'true'
         env:
@@ -169,4 +196,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "FitTrack $VERSION_NAME for Android" \
-            --notes "FitTrack.aab is for Google Play: upload it in the Play Console under Test and release → Production → Create new release. It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept."
+            --notes "FitTrack.aab is for Google Play. With the PLAY_SERVICE_ACCOUNT_JSON secret set it is already uploaded as a draft production release: open Test and release → Production in the Play Console and start the rollout. Without it, upload it there under Create new release. It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept."
