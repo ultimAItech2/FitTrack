@@ -9,7 +9,6 @@ import { BodyWeightPage } from './pages/BodyWeight';
 import { Dashboard } from './pages/Dashboard';
 import { ExerciseDetail } from './pages/ExerciseDetail';
 import { Log } from './pages/Log';
-import { LogDay } from './pages/LogDay';
 import { PlanPage } from './pages/Plan';
 import { SettingsPage } from './pages/Settings';
 import './styles.css';
@@ -37,7 +36,7 @@ const router = createHashRouter([
       { path: '/body', element: <BodyWeightPage /> },
       { path: '/log', element: <Log /> },
       { path: '/log/:weekKey', element: <Log /> },
-      { path: '/log/:weekKey/:dayId', element: <LogDay /> },
+      { path: '/log/:weekKey/:dayId', element: <Log /> },
       { path: '/plan', element: <PlanPage /> },
       { path: '/settings', element: <SettingsPage /> },
       { path: '*', element: <Navigate to="/" replace /> },

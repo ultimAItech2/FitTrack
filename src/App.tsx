@@ -15,7 +15,7 @@ const TABS: { to: string; label: string; icon: IconName }[] = [
 /** How deep a screen sits below its tab: tab roots are 1, their sub-screens 2. */
 function depth(pathname: string): number {
   const parts = pathname.split('/').filter(Boolean);
-  return parts[0] === 'exercise' || parts[0] === 'body' || (parts[0] === 'log' && parts.length >= 3) ? 2 : 1;
+  return parts[0] === 'exercise' || parts[0] === 'body' ? 2 : 1;
 }
 
 export function App() {

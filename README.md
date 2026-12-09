@@ -2,8 +2,8 @@
 
 A mobile-first web app for planning workouts, logging sets every week and watching progress.
 
-- **Plan** – 1 to 7 training days. Add, rename, reorder and delete days and exercises. "Use the 5-day split" loads a ready plan (chest & triceps, back & biceps, legs & shoulders, upper body, lower body; 6 exercises each, 3 sets of 8–12) from `src/lib/templates.ts`. It replaces only the plan: logged exercises are archived and stay on the Progress page.
-- **Log** – each week, enter weight and reps for every set. Last week's numbers are shown and can be filled in with one tap. Earlier weeks can be opened and corrected.
+- **Plan** – 1 to 7 training days, folded by default: tap a day to open it, Save folds it again. Add, rename, reorder and delete days and exercises. "Use the 5-day split" loads a ready plan (chest & triceps, back & biceps, legs & shoulders, upper body, lower body; 6 exercises each, 3 sets of 8–12) from `src/lib/templates.ts`. It replaces only the plan: logged exercises are archived and stay on the Progress page.
+- **Log** – each week, tap a day to fold it open and enter weight and reps for every set; Save folds it again. Last week's numbers are shown and can be filled in with one tap. Earlier weeks can be opened and corrected.
   - A **suggestion** per exercise says whether to add weight or reps today.
   - A **rest timer** starts when a set gets its reps.
   - An exercise can be **swapped** for another one, or an extra one **added**, for a single workout without touching the plan.

@@ -1,12 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { NumberField } from '../components/NumberField';
 import { SetsStepper } from '../components/SetsStepper';
 import { ConfirmSheet, Sheet, useSheetDismiss } from '../components/Sheet';
 import {
   completeSets,
-  dayStatus,
   e1rm,
   exerciseTemplates,
   lastPerformance,
@@ -25,13 +23,14 @@ import {
   MAX_EXTRAS,
   MAX_SETS,
   sessionKey,
+  type Day,
   type Exercise,
   type SessionExercise,
   type SetEntry,
   type Unit,
 } from '../lib/types';
 import { formatWeight, fromDisplay, toDisplay } from '../lib/units';
-import { isWeekKey, relativeWeek, weekNumber, weekRange } from '../lib/weeks';
+import { relativeWeek } from '../lib/weeks';
 
 const DEFAULT_SETS = 3;
 const MAX_SUGGESTIONS = 6;
@@ -108,7 +107,7 @@ function ExerciseLog({ slot, stored, previous, previousLabel, unit, onChange, on
   return (
     <section className="card log-card">
       <div className="log-head">
-        <h2 className="card-title">{exercise.name}</h2>
+        <h3 className="card-title">{exercise.name}</h3>
         <span className="muted">
           {exercise.targetReps ? `${exercise.targetSets} × ${exercise.targetReps}` : `${exercise.targetSets} ${exercise.targetSets === 1 ? 'set' : 'sets'}`}
         </span>
@@ -356,53 +355,43 @@ type Dialog =
   | { kind: 'swap'; planned: Exercise }
   | { kind: 'remove'; slot: Slot; sets: number };
 
-export function LogDay() {
-  const { weekKey = '', dayId = '' } = useParams();
+interface DayLogProps {
+  weekKey: string;
+  day: Day;
+  /** Folds the day away again. Everything is already stored by then. */
+  onSave: () => void;
+}
+
+/** The sets of one day in one week, shown when the day is opened on the Log page. */
+export function DayLog({ weekKey, day, onSave }: DayLogProps) {
   const { state, dispatch } = useStore();
   const currentWeek = useCurrentWeek();
   const restTimer = useRestTimer();
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const unit = state.settings.unit;
-  const day = state.plan.days.find((d) => d.id === dayId);
-  const validWeek = isWeekKey(weekKey);
-  const session = day ? state.sessions[sessionKey(weekKey, day.id)] : undefined;
+  const session = state.sessions[sessionKey(weekKey, day.id)];
   const extras = session?.extras;
 
-  const slots = useMemo(() => (day ? sessionSlots(day, session) : []), [day, session]);
+  const slots = useMemo(() => sessionSlots(day, session), [day, session]);
 
   const previous = useMemo(() => {
     const map = new Map<string, LastPerformance | null>();
-    if (validWeek) for (const slot of slots) map.set(slot.exercise.id, lastPerformance(state, slot.exercise.id, weekKey));
+    for (const slot of slots) map.set(slot.exercise.id, lastPerformance(state, slot.exercise.id, weekKey));
     return map;
     // Earlier weeks do not change while this week is being edited, so this only
     // has to follow the list of exercises.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day, validWeek, weekKey, extras]);
+  }, [day, weekKey, extras]);
 
   const templates = useMemo(() => exerciseTemplates(state), [state]);
 
-  if (!day || !validWeek) return <Navigate to="/log" replace />;
-
   const at = () => new Date().toISOString();
-  const backTo = weekKey === currentWeek ? '/log' : `/log/${weekKey}`;
-  const status = dayStatus(state, weekKey, day);
   const taken = new Set(slots.map((slot) => nameKey(slot.exercise.name)));
   const close = () => setDialog(null);
   const remove = (slot: Slot) => dispatch({ type: 'removeExtra', weekKey, dayId: day.id, exerciseId: slot.exercise.id, at: at() });
 
   return (
     <>
-      <Link viewTransition className="back" to={backTo}>
-        <Icon name="back" size={18} />
-        {relativeWeek(weekKey, currentWeek)}
-      </Link>
-      <header className="page-head">
-        <h1>{day.name}</h1>
-        <p className="muted">
-          Week {weekNumber(weekKey)} · {weekRange(weekKey)} · {status.done} of {status.total} logged
-        </p>
-      </header>
-
       {slots.map((slot) => {
         const { exercise } = slot;
         const prev = previous.get(exercise.id) ?? null;
@@ -441,9 +430,9 @@ export function LogDay() {
       </button>
 
       <p className="muted saved-note">Leave the weight empty for bodyweight exercises. Saved automatically.</p>
-      <Link viewTransition className="btn btn-primary" to={backTo}>
-        Done
-      </Link>
+      <button type="button" className="btn btn-primary" onClick={onSave}>
+        Save
+      </button>
 
       {(dialog?.kind === 'add' || dialog?.kind === 'swap') && (
         <Sheet title={dialog.kind === 'swap' ? `Swap ${dialog.planned.name}` : 'Add exercise'} onClose={close}>
