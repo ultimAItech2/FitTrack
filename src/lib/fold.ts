@@ -16,7 +16,7 @@ export function useOpenDay(initial: string | null = null) {
     pending.current = null;
     const head = heads.current.get(next.id);
     if (!head) return;
-    head.scrollIntoView({ block: 'nearest' });
+    reveal(head);
     if (next.focus) head.focus({ preventScroll: true });
   }, [openId]);
 
@@ -43,4 +43,25 @@ export function useOpenDay(initial: string | null = null) {
   );
 
   return { openId, toggle, save, headRef };
+}
+
+/**
+ * Brings a day's header into view. Folded days are sticky and pile up near the
+ * top (`.day-stack` in styles.css), so a folded day scrolled past sits in that
+ * pile under the days after it, where scrollIntoView sees it as visible. Such a
+ * day is scrolled to rest exactly at its sticky offset, where nothing covers it.
+ */
+function reveal(head: HTMLElement) {
+  const day = head.closest<HTMLElement>('.day-stack > *');
+  if (!day || getComputedStyle(day).position !== 'sticky') {
+    head.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  const stickAt = parseFloat(getComputedStyle(day).top) || 0;
+  // Where the day would be without sticky positioning.
+  day.style.position = 'static';
+  const top = day.getBoundingClientRect().top;
+  day.style.position = '';
+  if (top < stickAt) window.scrollBy(0, top - stickAt);
+  else head.scrollIntoView({ block: 'nearest' });
 }

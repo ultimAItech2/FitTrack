@@ -100,6 +100,8 @@
   --on-bad: #ffffff;
   --bad-wash: rgb(220 38 38 / 0.1);
   --scrim: rgb(15 23 42 / 0.5);
+  /* How far a day covered in the stack on Plan and Log darkens */
+  --stack-dim: 0.94;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px rgb(0 0 0 / 0.15);
@@ -126,6 +128,7 @@
     --bad: #fca5a5;
     --bad-wash: rgb(220 38 38 / 0.2);
     --scrim: rgb(0 0 0 / 0.6);
+    --stack-dim: 0.7;
     --shadow-sm: none;
     --shadow-md: none;
     --grid: #2b3650;
@@ -155,6 +158,7 @@
   --bad: #fca5a5;
   --bad-wash: rgb(220 38 38 / 0.2);
   --scrim: rgb(0 0 0 / 0.6);
+  --stack-dim: 0.7;
   --shadow-sm: none;
   --shadow-md: none;
   --grid: #2b3650;
@@ -684,6 +688,87 @@ main:focus {
 
 .day-fold > .plan-day {
   margin-top: var(--space-sm);
+}
+
+/* ---------- Stacking days (Plan and Log) ---------- */
+/*
+ * Folded days stick near the top as the page scrolls, each one step lower than
+ * the day before, so they pile up into a deck that the next day slides over.
+ * The deck leaves with the end of the list. The open day stays in the flow on
+ * the page colour: it slides over the deck, and nothing ever covers the sets
+ * being entered. Sticky positioning works everywhere; the receding effect below
+ * is an extra where scroll-driven animations exist.
+ */
+.day-stack-plan {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.day-stack > * {
+  --stack-top: calc(env(safe-area-inset-top, 0px) + 12px + var(--i, 0) * var(--space-sm));
+  position: sticky;
+  top: var(--stack-top);
+}
+
+.day-stack > .is-open {
+  position: relative;
+  top: auto;
+  background: var(--bg);
+}
+
+/* A day reached with the keyboard comes to the front, so its focus ring is never covered. */
+.day-stack > :focus-visible,
+.day-stack > :has(:focus-visible) {
+  z-index: 1;
+}
+
+/*
+ * A covered day shrinks back and darkens a little while the next one slides
+ * over it. Each day runs on the view timeline of the day after it, over that
+ * day's last row height (4.5rem) before it lands on the stack: the bottom inset
+ * puts the entry range there. Entry is used because the timeline of a sticky
+ * element stretches its exit side over the time it stays stuck. A plan has at
+ * most 7 days, hence the named timelines below.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes stack-recede {
+      to {
+        /* transform, not scale: scale is the press feedback on the empty-day rows */
+        transform: scale(0.94);
+        filter: brightness(var(--stack-dim));
+      }
+    }
+
+    .day-stack {
+      timeline-scope: --stack-2, --stack-3, --stack-4, --stack-5, --stack-6, --stack-7;
+    }
+
+    .day-stack > * {
+      view-timeline-inset: 0px calc(100% - var(--stack-top) - 4.5rem);
+    }
+
+    .day-stack > :nth-child(2) { view-timeline-name: --stack-2; }
+    .day-stack > :nth-child(3) { view-timeline-name: --stack-3; }
+    .day-stack > :nth-child(4) { view-timeline-name: --stack-4; }
+    .day-stack > :nth-child(5) { view-timeline-name: --stack-5; }
+    .day-stack > :nth-child(6) { view-timeline-name: --stack-6; }
+    .day-stack > :nth-child(7) { view-timeline-name: --stack-7; }
+
+    .day-stack > :not(.is-open, :last-child) {
+      transform-origin: 50% 0;
+      animation: stack-recede linear forwards;
+      animation-range: entry;
+    }
+
+    /* After the shorthand above, which would reset them */
+    .day-stack > :nth-child(1) { animation-timeline: --stack-2; }
+    .day-stack > :nth-child(2) { animation-timeline: --stack-3; }
+    .day-stack > :nth-child(3) { animation-timeline: --stack-4; }
+    .day-stack > :nth-child(4) { animation-timeline: --stack-5; }
+    .day-stack > :nth-child(5) { animation-timeline: --stack-6; }
+    .day-stack > :nth-child(6) { animation-timeline: --stack-7; }
+  }
 }
 
 .status {

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { DayLog } from './DayLog';
@@ -61,10 +62,12 @@ export function Log() {
           </Link>
         </section>
       ) : (
-        <div className="row-list">
+        <div className="row-list day-stack">
           {days.map((day, i) => {
             const st = dayStatus(state, weekKey, day);
             const empty = day.exercises.length === 0;
+            // Position in the stack: each day sticks a little lower than the one before.
+            const stackStyle = { '--i': i } as CSSProperties;
             const marker = (
               <span className={`status status-${st.status}`} aria-hidden="true">
                 {st.status === 'done' ? <Icon name="check" size={18} /> : i + 1}
@@ -72,7 +75,7 @@ export function Log() {
             );
             if (empty) {
               return (
-                <Link viewTransition key={day.id} className="row-card day-row is-disabled" to="/plan">
+                <Link viewTransition key={day.id} className="row-card day-row is-disabled" style={stackStyle} to="/plan">
                   {marker}
                   <div className="row-main">
                     <span className="row-title">{day.name}</span>
@@ -85,7 +88,7 @@ export function Log() {
             const isOpen = openId === day.id;
             const bodyId = `log-day-${day.id}`;
             return (
-              <section key={day.id} className={`day-fold${isOpen ? ' is-open' : ''}`}>
+              <section key={day.id} className={`day-fold${isOpen ? ' is-open' : ''}`} style={stackStyle}>
                 <h2 className="day-fold-head">
                   <button
                     type="button"

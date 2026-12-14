@@ -18,6 +18,7 @@
 - **Rest timer bar.** Sits on top of the tab bar on every screen while a rest runs: card colour with a thin blue progress line while counting down, a solid block of the accent blue once the time is up. Blue rather than green, because green stays reserved for "improved" and "done".
 - **Suggestion line in the log.** A muted block on the card; when it says to add weight it uses the blue wash with blue text (the same pair as the "saved" notice) and a solid blue chip for the suggested weight.
 - **Body weight change.** Shown in the neutral badge, never green or red: whether up or down is good depends on the person's goal.
+- **Stacking days on Plan and Log.** Folded days are sticky, each 8px lower than the one before, so scrolling piles them into a deck near the top that the next day slides over. Where scroll-driven animations exist and motion is not reduced, a covered day shrinks to 94% and darkens a little (`--stack-dim`). The open day stays in the flow on the page colour and slides over the deck, so nothing covers the sets being entered; Save scrolls the folded day to rest uncovered at its place in the deck.
 
 ## Deliberate differences
 

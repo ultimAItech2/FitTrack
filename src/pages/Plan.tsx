@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { Icon } from "../components/Icon";
 import { RestSelect } from "../components/RestSelect";
 import { SetsStepper } from "../components/SetsStepper";
@@ -241,192 +241,198 @@ export function PlanPage() {
         </section>
       )}
 
-      {days.map((day, dayIndex) => {
-        const isOpen = openId === day.id;
-        const bodyId = `plan-day-${day.id}`;
-        const count = day.exercises.length;
-        return (
-          <section
-            className={`day-fold${isOpen ? " is-open" : ""}`}
-            key={day.id}
-          >
-            <h2 className="day-fold-head">
-              <button
-                type="button"
-                ref={headRef(day.id)}
-                className="row-card day-row"
-                aria-expanded={isOpen}
-                aria-controls={isOpen ? bodyId : undefined}
-                onClick={() => toggle(day.id)}
+      {days.length > 0 && (
+        <div className="day-stack day-stack-plan">
+          {days.map((day, dayIndex) => {
+            const isOpen = openId === day.id;
+            const bodyId = `plan-day-${day.id}`;
+            const count = day.exercises.length;
+            return (
+              <section
+                className={`day-fold${isOpen ? " is-open" : ""}`}
+                key={day.id}
+                // Position in the stack: each day sticks a little lower than the one before.
+                style={{ "--i": dayIndex } as CSSProperties}
               >
-                <span className="status status-open" aria-hidden="true">
-                  {dayIndex + 1}
-                </span>
-                <span className="row-main">
-                  <span className="row-title">
-                    {day.name || `Day ${dayIndex + 1}`}
-                  </span>
-                  <span className="row-sub">
-                    {count === 0
-                      ? "No exercises yet"
-                      : `${count} ${count === 1 ? "exercise" : "exercises"}`}
-                  </span>
-                </span>
-                <Icon name={isOpen ? "up" : "down"} size={18} />
-              </button>
-            </h2>
-            {isOpen && (
-              <div className="card plan-day" id={bodyId}>
-                <div className="plan-day-head">
-                  <input
-                    className="day-name"
-                    type="text"
-                    aria-label={`Name of day ${dayIndex + 1}`}
-                    value={day.name}
-                    maxLength={40}
-                    placeholder={`Day ${dayIndex + 1}`}
-                    onChange={(e) =>
-                      dispatch({
-                        type: "renameDay",
-                        dayId: day.id,
-                        name: e.target.value,
-                      })
-                    }
-                    onBlur={(e) => {
-                      if (!e.target.value.trim())
-                        dispatch({
-                          type: "renameDay",
-                          dayId: day.id,
-                          name: `Day ${dayIndex + 1}`,
-                        });
-                    }}
-                  />
-                  <div className="plan-day-tools">
+                <h2 className="day-fold-head">
+                  <button
+                    type="button"
+                    ref={headRef(day.id)}
+                    className="row-card day-row"
+                    aria-expanded={isOpen}
+                    aria-controls={isOpen ? bodyId : undefined}
+                    onClick={() => toggle(day.id)}
+                  >
+                    <span className="status status-open" aria-hidden="true">
+                      {dayIndex + 1}
+                    </span>
+                    <span className="row-main">
+                      <span className="row-title">
+                        {day.name || `Day ${dayIndex + 1}`}
+                      </span>
+                      <span className="row-sub">
+                        {count === 0
+                          ? "No exercises yet"
+                          : `${count} ${count === 1 ? "exercise" : "exercises"}`}
+                      </span>
+                    </span>
+                    <Icon name={isOpen ? "up" : "down"} size={18} />
+                  </button>
+                </h2>
+                {isOpen && (
+                  <div className="card plan-day" id={bodyId}>
+                    <div className="plan-day-head">
+                      <input
+                        className="day-name"
+                        type="text"
+                        aria-label={`Name of day ${dayIndex + 1}`}
+                        value={day.name}
+                        maxLength={40}
+                        placeholder={`Day ${dayIndex + 1}`}
+                        onChange={(e) =>
+                          dispatch({
+                            type: "renameDay",
+                            dayId: day.id,
+                            name: e.target.value,
+                          })
+                        }
+                        onBlur={(e) => {
+                          if (!e.target.value.trim())
+                            dispatch({
+                              type: "renameDay",
+                              dayId: day.id,
+                              name: `Day ${dayIndex + 1}`,
+                            });
+                        }}
+                      />
+                      <div className="plan-day-tools">
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          aria-label={`Move ${day.name} up`}
+                          disabled={dayIndex === 0}
+                          onClick={() =>
+                            dispatch({ type: "moveDay", dayId: day.id, dir: -1 })
+                          }
+                        >
+                          <Icon name="up" />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          aria-label={`Move ${day.name} down`}
+                          disabled={dayIndex === days.length - 1}
+                          onClick={() =>
+                            dispatch({ type: "moveDay", dayId: day.id, dir: 1 })
+                          }
+                        >
+                          <Icon name="down" />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          aria-label={`Delete ${day.name}`}
+                          disabled={days.length <= MIN_DAYS}
+                          title={
+                            days.length <= MIN_DAYS
+                              ? "A plan needs at least one day"
+                              : undefined
+                          }
+                          onClick={() => open({ kind: "deleteDay", dayId: day.id })}
+                        >
+                          <Icon name="trash" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {day.exercises.length === 0 ? (
+                      <p className="muted plan-empty">No exercises yet.</p>
+                    ) : (
+                      <ul className="plan-list">
+                        {day.exercises.map((exercise, i) => (
+                          <li key={exercise.id}>
+                            <button
+                              type="button"
+                              className="plan-item"
+                              onClick={() =>
+                                open({
+                                  kind: "edit",
+                                  dayId: day.id,
+                                  exerciseId: exercise.id,
+                                })
+                              }
+                            >
+                              <span className="row-title">{exercise.name}</span>
+                              <span className="row-sub">
+                                {exercise.targetSets}{" "}
+                                {exercise.targetSets === 1 ? "set" : "sets"}
+                                {exercise.targetReps
+                                  ? ` × ${exercise.targetReps}`
+                                  : ""}
+                                {exercise.note ? ` · ${exercise.note}` : ""}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              className="icon-btn"
+                              aria-label={`Move ${exercise.name} up`}
+                              disabled={i === 0}
+                              onClick={() =>
+                                dispatch({
+                                  type: "moveExercise",
+                                  dayId: day.id,
+                                  exerciseId: exercise.id,
+                                  dir: -1,
+                                })
+                              }
+                            >
+                              <Icon name="up" size={18} />
+                            </button>
+                            <button
+                              type="button"
+                              className="icon-btn"
+                              aria-label={`Move ${exercise.name} down`}
+                              disabled={i === day.exercises.length - 1}
+                              onClick={() =>
+                                dispatch({
+                                  type: "moveExercise",
+                                  dayId: day.id,
+                                  exerciseId: exercise.id,
+                                  dir: 1,
+                                })
+                              }
+                            >
+                              <Icon name="down" size={18} />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
                     <button
                       type="button"
-                      className="icon-btn"
-                      aria-label={`Move ${day.name} up`}
-                      disabled={dayIndex === 0}
+                      className="btn btn-quiet"
                       onClick={() =>
-                        dispatch({ type: "moveDay", dayId: day.id, dir: -1 })
+                        open({ kind: "edit", dayId: day.id, exerciseId: null })
                       }
                     >
-                      <Icon name="up" />
+                      <Icon name="plus" size={18} />
+                      Add exercise
                     </button>
                     <button
                       type="button"
-                      className="icon-btn"
-                      aria-label={`Move ${day.name} down`}
-                      disabled={dayIndex === days.length - 1}
-                      onClick={() =>
-                        dispatch({ type: "moveDay", dayId: day.id, dir: 1 })
-                      }
+                      className="btn btn-primary"
+                      onClick={() => save(day.id)}
                     >
-                      <Icon name="down" />
-                    </button>
-                    <button
-                      type="button"
-                      className="icon-btn"
-                      aria-label={`Delete ${day.name}`}
-                      disabled={days.length <= MIN_DAYS}
-                      title={
-                        days.length <= MIN_DAYS
-                          ? "A plan needs at least one day"
-                          : undefined
-                      }
-                      onClick={() => open({ kind: "deleteDay", dayId: day.id })}
-                    >
-                      <Icon name="trash" />
+                      Save
                     </button>
                   </div>
-                </div>
-
-                {day.exercises.length === 0 ? (
-                  <p className="muted plan-empty">No exercises yet.</p>
-                ) : (
-                  <ul className="plan-list">
-                    {day.exercises.map((exercise, i) => (
-                      <li key={exercise.id}>
-                        <button
-                          type="button"
-                          className="plan-item"
-                          onClick={() =>
-                            open({
-                              kind: "edit",
-                              dayId: day.id,
-                              exerciseId: exercise.id,
-                            })
-                          }
-                        >
-                          <span className="row-title">{exercise.name}</span>
-                          <span className="row-sub">
-                            {exercise.targetSets}{" "}
-                            {exercise.targetSets === 1 ? "set" : "sets"}
-                            {exercise.targetReps
-                              ? ` × ${exercise.targetReps}`
-                              : ""}
-                            {exercise.note ? ` · ${exercise.note}` : ""}
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          aria-label={`Move ${exercise.name} up`}
-                          disabled={i === 0}
-                          onClick={() =>
-                            dispatch({
-                              type: "moveExercise",
-                              dayId: day.id,
-                              exerciseId: exercise.id,
-                              dir: -1,
-                            })
-                          }
-                        >
-                          <Icon name="up" size={18} />
-                        </button>
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          aria-label={`Move ${exercise.name} down`}
-                          disabled={i === day.exercises.length - 1}
-                          onClick={() =>
-                            dispatch({
-                              type: "moveExercise",
-                              dayId: day.id,
-                              exerciseId: exercise.id,
-                              dir: 1,
-                            })
-                          }
-                        >
-                          <Icon name="down" size={18} />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
                 )}
-
-                <button
-                  type="button"
-                  className="btn btn-quiet"
-                  onClick={() =>
-                    open({ kind: "edit", dayId: day.id, exerciseId: null })
-                  }
-                >
-                  <Icon name="plus" size={18} />
-                  Add exercise
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => save(day.id)}
-                >
-                  Save
-                </button>
-              </div>
-            )}
-          </section>
-        );
-      })}
+              </section>
+            );
+          })}
+        </div>
+      )}
 
       {days.length > 0 && (
         <button
