@@ -6,7 +6,7 @@
 
 ---
 
-**Project:** FitTrack
+**Project:** Repstead
 **Generated:** 2026-11-29 19:33:21
 **Category:** Fitness/Gym App
 **Design Dials:** Density 6/10 (Standard)

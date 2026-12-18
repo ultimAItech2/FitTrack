@@ -49,7 +49,7 @@ jobs:
     # release with two files, signed with two different keys:
     # - FitTrack.apk, signed with ANDROID_KEYSTORE_BASE64 (EC key). Phones that
     #   installed the app from a file can only update with this exact key.
-    # - FitTrack.aab, signed with ANDROID_UPLOAD_KEYSTORE_BASE64 (RSA 4096), the
+    # - Repstead.aab, signed with ANDROID_UPLOAD_KEYSTORE_BASE64 (RSA 4096), the
     #   Google Play upload key; Play does not accept EC keys. Uploaded by hand.
     # Without a key the matching file is skipped; without both, only a build check runs.
     if: github.ref_name == github.event.repository.default_branch
@@ -129,7 +129,7 @@ jobs:
           ./gradlew bundleRelease --no-daemon \
             -PappVersionCode=${{ github.run_number }} \
             -PappVersionName="$VERSION_NAME"
-          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/FitTrack.aab"
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/Repstead.aab"
 
       - name: Build check without keys
         if: steps.keys.outputs.apk != 'true' && steps.keys.outputs.aab != 'true'
@@ -145,16 +145,16 @@ jobs:
             want=$(echo "$APK_CERT_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
             grep -q "SHA-256 digest: $want" "$RUNNER_TEMP/apk-certs.txt" || { echo "::error::FitTrack.apk is not signed with the original key."; cat "$RUNNER_TEMP/apk-certs.txt"; exit 1; }
           fi
-          if [ -f "$RUNNER_TEMP/FitTrack.aab" ]; then
+          if [ -f "$RUNNER_TEMP/Repstead.aab" ]; then
             # Native libraries would have to support 16 KB memory pages for Play;
             # this app ships none, so any that appear need a look first.
-            if unzip -l "$RUNNER_TEMP/FitTrack.aab" | grep -E '/lib/.*\.so$'; then
+            if unzip -l "$RUNNER_TEMP/Repstead.aab" | grep -E '/lib/.*\.so$'; then
               echo "::error::The bundle now contains native libraries. Check 16 KB page-size support before uploading to Play."
               exit 1
             fi
-            jarsigner -verify "$RUNNER_TEMP/FitTrack.aab" > /dev/null
+            jarsigner -verify "$RUNNER_TEMP/Repstead.aab" > /dev/null
             # Play only accepts an RSA upload key.
-            keytool -printcert -jarfile "$RUNNER_TEMP/FitTrack.aab" | grep -q "RSA" || { echo "::error::FitTrack.aab is not signed with an RSA key."; exit 1; }
+            keytool -printcert -jarfile "$RUNNER_TEMP/Repstead.aab" | grep -q "RSA" || { echo "::error::Repstead.aab is not signed with an RSA key."; exit 1; }
           fi
 
       - name: Publish release
@@ -163,10 +163,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           files=()
-          [ -f "$RUNNER_TEMP/FitTrack.aab" ] && files+=("$RUNNER_TEMP/FitTrack.aab")
+          [ -f "$RUNNER_TEMP/Repstead.aab" ] && files+=("$RUNNER_TEMP/Repstead.aab")
           [ -f "$RUNNER_TEMP/FitTrack.apk" ] && files+=("$RUNNER_TEMP/FitTrack.apk")
           gh release create "android-v$VERSION_NAME" "${files[@]}" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "FitTrack $VERSION_NAME for Android" \
-            --notes "FitTrack.aab is for Google Play: upload it in the Play Console under Test and release → Production → Create new release. It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept."
+            --title "Repstead $VERSION_NAME for Android" \
+            --notes "Repstead.aab is for Google Play: upload it in the Play Console under Test and release → Production → Create new release. It cannot be installed directly. FitTrack.apk is for a phone that has the version installed from a file: download it there and open it to update. Your data is kept."

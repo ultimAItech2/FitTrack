@@ -1,5 +1,5 @@
 <en-US>
-First test version of FitTrack.
+FitTrack is now called Repstead.
 • Plan 1 to 7 training days and log weight and reps for every set
 • Rest timer on the lock screen that vibrates when the rest is over
 • Heaviest set per exercise week over week, volume per workout, records and trends
@@ -7,7 +7,7 @@ First test version of FitTrack.
 • All data stays on your phone; export a backup any time
 </en-US>
 <de-DE>
-Erste Testversion von FitTrack.
+FitTrack heißt jetzt Repstead.
 • 1 bis 7 Trainingstage planen und Gewicht und Wiederholungen jedes Satzes eintragen
 • Pausentimer auf dem Sperrbildschirm, der am Ende der Pause vibriert
 • Schwerster Satz pro Übung Woche für Woche, Volumen pro Training, Rekorde und Trends

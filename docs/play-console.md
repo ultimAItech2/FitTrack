@@ -1,12 +1,12 @@
 # Google Play Console: what to enter
 
-FitTrack was first distributed on the **internal testing** track. The developer account is now an organization account, which can release to **production** directly (the 12-testers/14-days closed test only applies to personal accounts created after November 2023). These are the answers for the forms the Play Console may ask for. Internal testing does not need a public store listing, but Play can still ask for some of the "App content" declarations before the first rollout.
+The app (then called FitTrack) was first distributed on the **internal testing** track. The developer account is now an organization account, which can release to **production** directly (the 12-testers/14-days closed test only applies to personal accounts created after November 2023). These are the answers for the forms the Play Console may ask for. Internal testing does not need a public store listing, but Play can still ask for some of the "App content" declarations before the first rollout.
 
 ## Create the app
 
 | Field | Answer |
 |---|---|
-| App name | FitTrack |
+| App name | Repstead |
 | Default language | English |
 | App or game | App |
 | Free or paid | Free |
@@ -18,8 +18,8 @@ The package name, `io.github.ultimaitech2.fittrack`, is taken from the first upl
 1. Test and release → Testing → **Internal testing**.
 2. Testers tab: create an email list with your own Google account and save.
 3. Releases tab → **Create new release**.
-4. App signing: accept **Play App Signing** (Google generates and keeps the key that signs installs). The key the GitHub build signs `FitTrack.aab` with becomes the *upload key*: RSA 4096, SHA-256 fingerprint `3D:5C:12:B2:1F:7A:A6:3F:BA:76:25:AD:53:35:9F:D8:4D:00:F2:3C:AA:5B:A2:3E:18:1C:E6:DE:E0:1F:1D:3C`. (Play only accepts RSA upload keys; the first bundles, signed with the EC key the APK uses, were rejected with "Die Signatur deines Android App Bundle ist ungültig".)
-5. Upload `FitTrack.aab` from the newest GitHub release (`android-v1.0.N`).
+4. App signing: accept **Play App Signing** (Google generates and keeps the key that signs installs). The key the GitHub build signs `Repstead.aab` with becomes the *upload key*: RSA 4096, SHA-256 fingerprint `3D:5C:12:B2:1F:7A:A6:3F:BA:76:25:AD:53:35:9F:D8:4D:00:F2:3C:AA:5B:A2:3E:18:1C:E6:DE:E0:1F:1D:3C`. (Play only accepts RSA upload keys; the first bundles, signed with the EC key the APK uses, were rejected with "Die Signatur deines Android App Bundle ist ungültig".)
+5. Upload `Repstead.aab` from the newest GitHub release (`android-v1.0.N`).
 6. Release name: leave the default. Release notes: optional.
 7. Save → Review release → **Start rollout to Internal testing**.
 8. Testers tab → copy the **opt-in link**, open it on the phone, accept, then install from the Play Store.
@@ -28,10 +28,10 @@ For later versions only steps 3, 5 and 7 are needed. Play rejects a bundle whose
 
 ## Release to production
 
-The same `FitTrack.aab` serves every track; nothing in the build changes.
+The same `Repstead.aab` serves every track; nothing in the build changes.
 
 1. Test and release → **Production** → Releases tab → **Create new release**.
-2. Upload `FitTrack.aab` from the newest GitHub release, or **Add from library** to promote the bundle already on internal testing.
+2. Upload `Repstead.aab` from the newest GitHub release, or **Add from library** to promote the bundle already on internal testing.
 3. Release notes: `docs/play-store/` has them. Save → Review release.
 4. Before the first production rollout Play needs the full store listing (`docs/play-store-listing.md`, graphics in `docs/play-store/`), every App content declaration below, and Countries/regions under Production. Fix whatever the review page lists.
 5. **Start rollout to Production**. Google reviews the first production release, usually within a few days.

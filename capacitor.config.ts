@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'io.github.ultimaitech2.fittrack',
-  appName: 'FitTrack',
+  appName: 'Repstead',
   webDir: 'dist',
   backgroundColor: '#0f172a',
   plugins: {

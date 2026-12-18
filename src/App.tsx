@@ -42,7 +42,7 @@ export function App() {
     // Let screen-reader and keyboard users start at the new screen's content.
     main.current?.focus({ preventScroll: true });
     const heading = main.current?.querySelector('h1')?.textContent;
-    document.title = heading ? `${heading} · FitTrack` : 'FitTrack';
+    document.title = heading ? `${heading} · Repstead` : 'Repstead';
   }, [pathname, navigationType]);
 
   return (
