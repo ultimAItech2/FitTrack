@@ -1,4 +1,4 @@
-# FitTrack
+# Repstead
 
 A mobile-first web app for planning workouts, logging sets every week and watching progress.
 
@@ -57,13 +57,14 @@ The same app is wrapped as an Android app with [Capacitor](https://capacitorjs.c
 
 - **Distribution:** Google Play, internal testing track. Play installs and updates the app. Earlier versions were sideloaded APKs with an in-app updater; that was dropped because Play Protect flags self-updating apps from outside the store.
 - **Sideloaded APK:** every release also carries `FitTrack.apk` on purpose, next to the Play bundle. It is signed with the original key, so it installs over the sideloaded version and keeps the data. A phone on 1.0.7 or older is offered it by its built-in updater once; from then on the app no longer updates itself, and a newer `FitTrack.apk` has to be downloaded from the release page and opened by hand. The Play version is signed by Google and cannot replace a sideloaded one in place: export a backup, uninstall, install from Play, import.
-- **Releasing:** every push to the default branch builds a signed Android App Bundle and publishes it as `FitTrack.aab` (next to `FitTrack.apk`) in a GitHub release (`android-v1.0.N`). Upload that file in the Play Console. Step-by-step answers for the console are in `docs/play-console.md`.
+- **Releasing:** every push to the default branch builds a signed Android App Bundle and publishes it as `Repstead.aab` (next to `FitTrack.apk`) in a GitHub release (`android-v1.0.N`). Upload that file in the Play Console. Step-by-step answers for the console are in `docs/play-console.md`.
 - **Signing:** two keys, both base64-encoded PKCS12 keystores in repository secrets.
   - `ANDROID_KEYSTORE_BASE64` (EC key, alias `fittrack`) signs `FitTrack.apk`. Phones that installed the app from a file only accept updates signed with this exact key, so it must never change.
-  - `ANDROID_UPLOAD_KEYSTORE_BASE64` (RSA 4096, alias `upload`) signs `FitTrack.aab`. It is the Play *upload key*; Play requires RSA and rejects EC keys. Google signs what it installs from Play with its own app signing key.
+  - `ANDROID_UPLOAD_KEYSTORE_BASE64` (RSA 4096, alias `upload`) signs `Repstead.aab`. It is the Play *upload key*; Play requires RSA and rejects EC keys. Google signs what it installs from Play with its own app signing key.
   - If a secret is missing, the workflow skips that file. It checks both signatures before publishing.
 - **Permissions:** `INTERNET` (required by the Capacitor WebView; the app makes no requests), and for the rest timer `VIBRATE`, `POST_NOTIFICATIONS` (asked at the first rest), `SCHEDULE_EXACT_ALARM` ("Alarms & reminders", off until the user allows it) and `POST_PROMOTED_NOTIFICATIONS` (Android 16 Live Updates).
 - **Data:** the app keeps its own data, separate from the browser version. Move data with **Settings → Export backup** and **Import backup**. In the app, Export backup opens the share sheet.
+- **Old name:** the app was called FitTrack until December 2026; Play rejected that name. A few identifiers keep the old name on purpose, because changing them would break existing installs or data: the package id `io.github.ultimaitech2.fittrack` (Play and installed copies identify the app by it), the storage key `fittrack:v1`, the release file `FitTrack.apk` (the in-app updater in 1.0.7 and older looks for that exact name), the signing key alias `fittrack`, and the repository name and GitHub Pages path.
 - **Privacy policy:** `public/privacy.html`, served at `https://ultimaitech2.github.io/FitTrack/privacy.html`.
 
 To build locally you need the Android SDK and JDK 21:

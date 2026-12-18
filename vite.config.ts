@@ -18,8 +18,8 @@ export default defineConfig({
       // Fonts and icons are needed offline too, not just scripts and styles.
       workbox: { globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
       manifest: {
-        name: 'FitTrack',
-        short_name: 'FitTrack',
+        name: 'Repstead',
+        short_name: 'Repstead',
         description: 'Workout plan, weekly logging and progress dashboard.',
         start_url: '.',
         scope: '.',

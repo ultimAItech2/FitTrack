@@ -8,7 +8,7 @@ Category: **Health & Fitness**. Tags, if asked: Workout tracker, Fitness.
 
 **App name** (8/30)
 
-FitTrack
+Repstead
 
 **Short description** (76/80)
 
@@ -16,7 +16,7 @@ Plan your training week, log every set and see your progress week over week.
 
 **Full description**
 
-FitTrack is a simple workout log for people who train with a plan. Set up your training week once, log the weight and reps of every set, and FitTrack turns your log into clear progress, week after week.
+Repstead is a simple workout log for people who train with a plan. Set up your training week once, log the weight and reps of every set, and Repstead turns your log into clear progress, week after week.
 
 YOUR PLAN
 • 1 to 7 training days, each with its own exercises, target sets and reps
@@ -46,7 +46,7 @@ PROGRESS AT A GLANCE
 
 YOUR DATA STAYS ON YOUR PHONE
 • No account, no ads, no tracking
-• FitTrack makes no network requests; everything is stored on your device
+• Repstead makes no network requests; everything is stored on your device
 • Export a backup file whenever you like and import it on a new phone
 
 MADE FOR EVERYDAY USE
@@ -54,13 +54,13 @@ MADE FOR EVERYDAY USE
 • Kilograms or pounds
 • Light and dark theme
 
-FitTrack is a training log, not medical advice. Talk to a professional before starting a new training programme.
+Repstead is a training log, not medical advice. Talk to a professional before starting a new training programme.
 
 ## German (de-DE)
 
 **App name** (8/30)
 
-FitTrack
+Repstead
 
 **Kurzbeschreibung** (73/80)
 
@@ -68,7 +68,7 @@ Plane deine Trainingswoche, logge jeden Satz und sieh deinen Fortschritt.
 
 **Vollständige Beschreibung**
 
-FitTrack ist ein einfaches Trainingstagebuch für alle, die nach Plan trainieren. Du legst deine Trainingswoche einmal an, trägst Gewicht und Wiederholungen jedes Satzes ein, und FitTrack macht daraus einen klaren Fortschritt, Woche für Woche.
+Repstead ist ein einfaches Trainingstagebuch für alle, die nach Plan trainieren. Du legst deine Trainingswoche einmal an, trägst Gewicht und Wiederholungen jedes Satzes ein, und Repstead macht daraus einen klaren Fortschritt, Woche für Woche.
 
 DEIN PLAN
 • 1 bis 7 Trainingstage, jeder mit eigenen Übungen, Zielsätzen und Wiederholungen
@@ -98,7 +98,7 @@ FORTSCHRITT AUF EINEN BLICK
 
 DEINE DATEN BLEIBEN AUF DEINEM HANDY
 • Kein Konto, keine Werbung, kein Tracking
-• FitTrack stellt keine Internetverbindung her; alles wird auf deinem Gerät gespeichert
+• Repstead stellt keine Internetverbindung her; alles wird auf deinem Gerät gespeichert
 • Exportiere jederzeit eine Sicherungsdatei und importiere sie auf einem neuen Handy
 
 FÜR DEN TRAININGSALLTAG
@@ -106,7 +106,7 @@ FÜR DEN TRAININGSALLTAG
 • Kilogramm oder Pfund
 • Helles und dunkles Design
 
-FitTrack ist ein Trainingstagebuch und keine medizinische Beratung. Sprich vor einem neuen Trainingsprogramm mit einer Fachperson.
+Repstead ist ein Trainingstagebuch und keine medizinische Beratung. Sprich vor einem neuen Trainingsprogramm mit einer Fachperson.
 
 ## Release notes ("What's new" / Versionshinweise)
 
@@ -114,7 +114,7 @@ Goes into the release, not the store listing: Test and release → Internal test
 
 ```
 <en-US>
-First test version of FitTrack.
+FitTrack is now called Repstead.
 • Plan 1 to 7 training days and log weight and reps for every set
 • Rest timer on the lock screen that vibrates when the rest is over
 • Heaviest set per exercise week over week, volume per workout, records and trends
@@ -122,7 +122,7 @@ First test version of FitTrack.
 • All data stays on your phone; export a backup any time
 </en-US>
 <de-DE>
-Erste Testversion von FitTrack.
+FitTrack heißt jetzt Repstead.
 • 1 bis 7 Trainingstage planen und Gewicht und Wiederholungen jedes Satzes eintragen
 • Pausentimer auf dem Sperrbildschirm, der am Ende der Pause vibriert
 • Schwerster Satz pro Übung Woche für Woche, Volumen pro Training, Rekorde und Trends

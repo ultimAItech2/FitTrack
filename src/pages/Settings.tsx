@@ -130,7 +130,7 @@ export function SettingsPage() {
   const exportBackup = async () => {
     const d = new Date();
     const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const fileName = `fittrack-backup-${stamp}.json`;
+    const fileName = `repstead-backup-${stamp}.json`;
     if (isNative) {
       try {
         await shareBackup(fileName, serialize(state));
@@ -273,7 +273,7 @@ export function SettingsPage() {
         <section className="card">
           <h2 className="card-title">Use it like an app</h2>
           <p className="card-note">
-            Open the browser menu and choose “Add to Home Screen”. FitTrack then opens full screen, works without a
+            Open the browser menu and choose “Add to Home Screen”. Repstead then opens full screen, works without a
             connection, and the phone keeps its data for as long as the app stays installed.
           </p>
         </section>

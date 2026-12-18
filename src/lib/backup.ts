@@ -112,15 +112,15 @@ function readSession(raw: unknown): Session | null {
 
 /**
  * Turns unknown data (a backup file or whatever is in storage) into a valid
- * state. Throws a BackupError when it is not FitTrack data at all; individual
+ * state. Throws a BackupError when it is not Repstead data at all; individual
  * broken records are dropped rather than failing the whole import.
  */
 export function parseState(raw: unknown): AppState {
   if (!isObject(raw) || !isObject(raw.plan) || !Array.isArray(raw.plan.days)) {
-    throw new BackupError('This file is not a FitTrack backup.');
+    throw new BackupError('This file is not a Repstead backup.');
   }
   if (typeof raw.version === 'number' && raw.version > 1) {
-    throw new BackupError('This backup was made with a newer version of FitTrack.');
+    throw new BackupError('This backup was made with a newer version of Repstead.');
   }
 
   const state = emptyState();

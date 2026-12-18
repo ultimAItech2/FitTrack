@@ -1,6 +1,8 @@
-# FitTrack
+# Repstead
 
 Mobile-first workout tracker: plan (1–7 days), weekly per-set logging, progress dashboard. Vite + React + TypeScript, no backend; data lives in `localStorage`. Shipped as a website (GitHub Pages) and as an Android app (Capacitor, `android/`). See `README.md` for behaviour and formulas.
+
+The app was called FitTrack until Play rejected that name. Keep the old name where it is an identifier: the package id `io.github.ultimaitech2.fittrack`, the storage key `fittrack:v1`, the release file `FitTrack.apk`, the key alias `fittrack`, the repository and Pages path (README, "Old name"). Everything users read says Repstead.
 
 ## Commands
 

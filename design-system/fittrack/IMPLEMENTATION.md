@@ -1,4 +1,4 @@
-# How FitTrack applies the design system
+# How Repstead applies the design system
 
 `MASTER.md` is the output of the UI UX Pro Max skill for a "Fitness/Gym App", with its orange and green palette replaced on the owner's request by the skill's "Map dark + route blue" palette. It is written for a marketing site in dark mode. This file records how the app uses it, and where it deliberately differs. The tokens live at the top of `src/styles.css`.
 
@@ -26,7 +26,7 @@
 | Primary `#1E293B` is the brand colour, accent `#2563EB` the call to action | The accent blue is used for everything interactive or highlighted; `#1E293B` is not used as a fill | In an app without marketing surfaces, a slate brand colour would be indistinguishable from the cards. |
 | Border `rgba(255,255,255,0.08)` | `rgb(255 255 255 / 0.12)` in dark | Slightly stronger so dividers stay visible on cards. |
 | Muted foreground on the card colour only | Secondary text `#94A3B8` on background, card and muted | Measured on all three; it clears 4.5:1 on each. |
-| Page pattern "Feature-Rich Showcase", hero, CTA repetition, 48px+ section gaps, scroll-snap, animated background patterns | Not used | These describe a landing page. FitTrack is a tool with dense, repeated-use screens. |
+| Page pattern "Feature-Rich Showcase", hero, CTA repetition, 48px+ section gaps, scroll-snap, animated background patterns | Not used | These describe a landing page. Repstead is a tool with dense, repeated-use screens. |
 | Modal: white, 32px padding, centred | Bottom sheet on the card colour | Follows the theme and stays within thumb reach on a phone. |
 | "No gamification" is an anti-pattern | Streak, record counts and a segmented week meter on the lead tile | Enough to reward consistency without adding features. |
 | Chart colours from the palette | Charts keep blue `#257DE0` / `#338CED` | Chosen and validated for colour-blind safety earlier and re-checked against the new card colour. They sit close to the accent blue on purpose: one blue family for data and actions. |
